@@ -11,7 +11,7 @@ import { join } from 'node:path';
  *
  * Hasta el 14-oct-2026 tres de ellos corrían en el portátil de Kata: con el
  * portátil dormido no había CI, y ese ejecutor fue la causa de 15 de los 29
- * fallos de la tubería de noticias. Los pasos de Claude, además, tienen dos
+ * fallos de la tubería de noticias (retirada del blog el 27-nov-2026). Los pasos de Claude, además, tienen dos
  * reglas aprendidas en el ejecutor: permisos con ruta (una regla `Read` a
  * secas alcanza todo el disco) y `github_token` explícito (sin él la acción
  * puede saltarse el paso y darlo por bueno).
@@ -39,7 +39,7 @@ describe('dónde corren', () => {
   });
 
   test('cada job tiene un tope de tiempo', () => {
-    for (const { file, text } of WORKFLOWS.filter((w) => w.file !== 'noticias-diarias.yml')) {
+    for (const { file, text } of WORKFLOWS) {
       const jobs = text.match(/runs-on:/g)?.length ?? 0;
       const topes = text.match(/timeout-minutes:\s*\d+/g)?.length ?? 0;
       assert.equal(topes, jobs, `${file}: ${jobs} jobs y ${topes} topes.`);
@@ -51,14 +51,10 @@ describe('los pasos de Claude', () => {
   const pasos = WORKFLOWS.flatMap(({ file, text }) => pasosDeClaude(text).map((paso) => ({ file, paso })));
 
   test('hay pasos que comprobar', () => {
-    // Las noticias diarias ya no usan Claude (pasan por Gemini). Quedan los
-    // pasos de YouTube y de cualquier otro workflow que aún llame a la acción.
+    // Quedan los pasos de YouTube y de cualquier otro workflow que aún llame a la acción.
     assert.ok(pasos.length >= 1, 'si no queda ningún paso de Claude, esta suite sobra');
-    assert.equal(
-      WORKFLOWS.find((w) => w.file === 'noticias-diarias.yml')?.text.includes('anthropics/claude-code-action'),
-      false,
-      'noticias-diarias.yml volvió a Claude Code',
-    );
+    // Las noticias diarias se mudaron a kataivanovych.com el 27-nov-2026.
+    assert.equal(WORKFLOWS.some((w) => w.file === 'noticias-diarias.yml'), false, 'noticias-diarias.yml volvió al blog');
   });
 
   test('llevan github_token explícito y nunca id-token', () => {
@@ -106,19 +102,6 @@ describe('el modelo de los pasos de Claude', () => {
         assert.match(paso, /--setting-sources project/, `${file}: un paso de Claude que hereda los ajustes del ejecutor.`);
       }
     }
-  });
-});
-
-describe('las issues «Revisión Noticias»', () => {
-  const text = WORKFLOWS.find((w) => w.file === 'noticias-diarias.yml')!.text;
-
-  test('al abrir la de hoy se cierran las anteriores, sin borrarlas', () => {
-    const crear = text.indexOf('await github.rest.issues.create(');
-    const cerrar = text.indexOf("state: 'closed'");
-    assert.ok(crear > 0 && cerrar > crear, 'el cierre va después de crear la de hoy.');
-    assert.match(text, /startsWith\(prefijo\)/);
-    assert.match(text, /vieja\.pull_request/, 'las PR también salen en el listado de issues: no se tocan.');
-    assert.doesNotMatch(text, /issues\.delete|state: 'deleted'/);
   });
 });
 

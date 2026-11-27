@@ -2,7 +2,7 @@
  * IndexNow — which public URL a changed content file affects, if any.
  *
  * Pure, so tests/indexacion.test.ts can hold it to the same rule the site
- * applies (`esIndexable` in src/lib/posts.ts, the gate in
+ * applies (drafts and premium posts are not public; the gate in
  * src/lib/newsletter-archive.ts). The CLI in indexnow.mjs only adds git and the
  * network.
  *
@@ -29,8 +29,6 @@ export function publicUrlFor(file, text) {
 
   if (file.startsWith("content/posts/") && file.endsWith(".mdx")) {
     if (is(front, "draft", "true") || is(front, "premium", "true")) return null;
-    // An automated news piece is `noindex, follow` until a person reviews it.
-    if (is(front, "formato", "radar") && !is(front, "revisado", "true")) return null;
     return `/${file.slice("content/posts/".length).replace(/\.mdx$/, "")}`;
   }
 

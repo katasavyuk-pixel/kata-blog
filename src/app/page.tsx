@@ -10,7 +10,7 @@ import { NBI_DIAGNOSTICO, NBI_DIAGNOSTICO_TEXTO, nbiDiagnosticoUrl } from "@/con
 import { TITULO_HOME, TITULO_HOME_TARJETA, feedAlternates, siteConfig, withOpenGraph } from "@/config/site";
 import { ACTIVOS } from "@/lib/catalogo";
 import { websiteJsonLd, personJsonLd, organizationJsonLd } from "@/lib/jsonld";
-import { esIndexable, getEditoriales } from "@/lib/posts";
+import { getEditoriales } from "@/lib/posts";
 
 /**
  * The home's own canonical. `alternates` is replaced whole per segment, hence
@@ -40,7 +40,7 @@ export const revalidate = 3600;
  * NBI-WEB `nav.cta` and footer); nothing new is promised here.
  */
 export default function Home() {
-  const articulos = getEditoriales().filter(esIndexable).slice(0, 6);
+  const articulos = getEditoriales().slice(0, 6);
   const recursos = ACTIVOS.slice(0, 6);
 
   return (

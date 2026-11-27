@@ -12,10 +12,8 @@ import { ESTANTE_KEYS, TEMA_KEYS, type Estante, type Tema } from "@/config/taxon
  * Pure: the page passes the posts in.
  */
 
-/** Shelves the archive can show. News is never one of them: it has its own page. */
-export const TIPOS_DE_ARCHIVO = ESTANTE_KEYS.filter(
-  (estante): estante is Exclude<Estante, "noticias"> => estante !== "noticias",
-);
+/** Shelves the archive can show: all of them. */
+export const TIPOS_DE_ARCHIVO = ESTANTE_KEYS;
 
 export type TipoDeArchivo = (typeof TIPOS_DE_ARCHIVO)[number];
 

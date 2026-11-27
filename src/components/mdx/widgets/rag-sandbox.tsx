@@ -38,8 +38,8 @@ const CHUNKS: { text: string; source: string }[] = [
     source: "glosario",
   },
   {
-    text: "Las Noticias salen cada día con lo importante, verificado contra su fuente por un pipeline anti-alucinación.",
-    source: "noticias",
+    text: "El marketplace tiene skills en español para Claude, Codex y otros agentes, cada una con su ficha y cómo se instala.",
+    source: "marketplace",
   },
   {
     text: "Un token es la unidad mínima que procesa un modelo de lenguaje: trozos de palabra, no letras ni palabras enteras.",
@@ -66,7 +66,7 @@ const CHUNKS: { text: string; source: string }[] = [
 const PRESETS = [
   "¿Cuánto cuestan los tokens?",
   "¿Qué es una alucinación?",
-  "¿Cada cuánto salen las Noticias?",
+  "¿Qué skills hay en el marketplace?",
   "¿Qué hace MaitreAI?",
   "¿Qué es la temperatura?",
 ];

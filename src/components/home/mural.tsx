@@ -4,38 +4,29 @@ import Link from "next/link";
 import { MuralMovimiento } from "@/components/home/mural-movimiento";
 import { NuevoBadge } from "@/components/home/nuevo-badge";
 import "./mural.css";
-import { COMO_SE_HACE_HREF, ETIQUETA_IA } from "@/config/noticias";
 import { cn } from "@/lib/utils";
 import type { Columna, Pieza } from "@/lib/mural";
 
 /**
- * The home's mural (2026-10-15, «D»): the day's news, the skills and signed
- * articles as three columns of cards that drift past the headline, the first
- * and last upwards and the middle one down. It sits beside the h1, never before
+ * The home's mural (2026-10-15, «D»): the skills and signed articles as
+ * columns of cards that drift past the headline, in opposite directions
+ * (the news column left with the daily news on 27-nov-2026). It sits beside the h1, never before
  * it (DESIGN.md rule 1), and DESIGN.md records it as the one exception to
  * «movement only as a response».
  *
  * Each column holds its cards twice and slides by exactly one copy, so the
  * loop has no seam; the second copy is hidden from screen readers and from
- * the tab order. On a phone the news column goes (the news door is right
- * below) and the other two stay.
+ * the tab order.
  */
 export function Mural({ columnas }: { columnas: Columna[] }) {
-  const ocultaEnMovil = (id: Columna["id"]) => id === "noticias" && columnas.length === 3;
-
   return (
     <div>
       <div className={cn("grid gap-3.5", columnas.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2")}>
         {columnas.map((columna) => (
-          <div key={columna.id} className={cn("min-w-0 border-t-[3px] border-accent pt-2 font-sans", ocultaEnMovil(columna.id) && "hidden sm:block")}>
+          <div key={columna.id} className="min-w-0 border-t-[3px] border-accent pt-2 font-sans">
             <Link href={columna.href} prefetch={false} className="block text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-fg hover:text-accent-ink">
               {columna.etiqueta}
             </Link>
-            {columna.id === "noticias" ? (
-              <Link href={COMO_SE_HACE_HREF} className="mt-0.5 block text-[0.75rem] leading-snug text-muted hover:underline">
-                {ETIQUETA_IA}
-              </Link>
-            ) : null}
           </div>
         ))}
       </div>
@@ -49,7 +40,7 @@ export function Mural({ columnas }: { columnas: Columna[] }) {
           style={{ maskImage: "linear-gradient(180deg, #000 0%, #000 86%, transparent)" }}
         >
           {columnas.map((columna) => (
-            <div key={columna.id} className={cn("min-w-0", ocultaEnMovil(columna.id) && "hidden sm:block")}>
+            <div key={columna.id} className="min-w-0">
               <div
                 className="mural-columna"
                 data-sentido={columna.sentido}

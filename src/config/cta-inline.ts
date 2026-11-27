@@ -28,7 +28,6 @@ const GANCHO_POR_FORMATO: Record<string, string> = {
   caso: "El caso completo, también lo que no salió",
   leccion: "Esto es la base. Lo siguiente es verlo funcionando",
   herramienta: "Hay más como esta",
-  radar: "Estas noticias las publica un sistema, no yo",
 };
 
 const GANCHO_POR_DEFECTO = "Lo que escribo sale de sistemas que funcionan";

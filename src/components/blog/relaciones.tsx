@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { NotaCard } from "@/components/content/nota-card";
 import { Estado } from "@/components/sistema/estado";
-import { FIRMA_AUTOMATICA } from "@/config/noticias";
 import type { LibraryItem } from "@/config/library";
 import { formatDateShort } from "@/lib/format";
 import { resolveLibraryItem } from "@/lib/library";
-import { esAutomatico, type Post } from "@/lib/posts";
+import { type Post } from "@/lib/posts";
 
 /**
  * The three blocks that show how an article connects to the rest of the site.
@@ -40,7 +39,6 @@ export function ARaizDe({ posts }: { posts: Post[] }) {
             <span className="text-muted">
               {" "}
               · {formatDateShort(post.date)}
-              {esAutomatico(post) ? ` · ${FIRMA_AUTOMATICA}` : ""}
             </span>
           </li>
         ))}

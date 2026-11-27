@@ -37,10 +37,7 @@ const PAGES = [
   { label: "pieza (puntuador)", path: "/que-proceso-automatizar-primero", needs: ["Empieza por «Clasificar solicitudes entrantes»: suma 19 de 25.", "Orden del ejemplo", "Coste del error + Revisión"], minWords: 800 },
   { label: "pieza (calculadora)", path: "/antes-del-tms-tu-inbox", needs: ["660 × 8 ÷ 60 × 20 € = 1.760 €", "Referencia del cliente o número de pedido", "Origen del dato: quién lo dijo, en qué correo y cuándo", "Correo simulado", "Dato validado"], minWords: 1200 },
   { label: "pieza (lista)", path: "/maitreai-geo", needs: ["2 de 9", "Siguiente: la 1, «Cada URL pública responde 200 y no redirige»."], minWords: 600 },
-  // Automated news are `noindex, follow` until reviewed (esIndexable): expected.
-  { label: "edición del Radar", path: "/radar-2026-08-04", needs: ["Nota editorial"], minWords: 400, noindex: true },
   { label: "archivo", path: "/lecturas", needs: [], minWords: 100 },
-  { label: "noticias", path: "/noticias", needs: [], minWords: 150 },
   { label: "curso", path: "/empieza-aqui", needs: [], minWords: 150 },
   { label: "sistemas", path: "/sistemas", needs: [], minWords: 200 },
   { label: "herramientas", path: "/herramientas", needs: ["Herramientas que puedes usar hoy"], minWords: 150 },

@@ -4,7 +4,6 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
 import { IMAGEN_OG_POR_DEFECTO, siteConfig, withOpenGraph } from '@/config/site';
-import { metadataDeMes, mesesPublicados } from '@/lib/mensual';
 
 /**
  * La tarjeta de un enlace compartido dice lo que dice la página.
@@ -49,15 +48,6 @@ describe('withOpenGraph', () => {
   test('sin imagen propia, la tarjeta por defecto, en og y en twitter', () => {
     assert.deepEqual((meta.openGraph as { images: unknown }).images, [IMAGEN_OG_POR_DEFECTO]);
     assert.deepEqual((meta.twitter as { images: unknown }).images, [IMAGEN_OG_POR_DEFECTO.url]);
-  });
-
-  test('las páginas de cada mes de noticias pasan por ella', () => {
-    for (const mes of mesesPublicados()) {
-      const m = metadataDeMes(mes);
-      assert.ok(m, mes);
-      assert.equal((m.twitter as { title: string }).title, (m.openGraph as { title: string }).title, mes);
-      assert.ok((m.openGraph as { images?: unknown }).images, `${mes} sin imagen`);
-    }
   });
 });
 

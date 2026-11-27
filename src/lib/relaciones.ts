@@ -1,20 +1,19 @@
 import { LIBRARY_ITEMS, type LibraryItem } from "@/config/library";
-import { allPosts, esAutomatico, type Post } from "@/lib/posts";
+import { allPosts, type Post } from "@/lib/posts";
 
 /**
  * How the pieces of the site point at each other.
  *
  * A hand-written post declares, in its frontmatter, what prompted it
- * (`a_raiz_de`: other posts, usually a news edition) and what deals with it
+ * (`a_raiz_de`: other posts) and what deals with it
  * (`se_resuelve_con`: catalogue items). That is the only place a relation is
- * written. The other direction — "what was written because of this news",
+ * written. The other direction — "what was written because of this post",
  * "where this system appears" — is derived here, so the two sides of a link
  * cannot disagree and nobody has to remember to update the second one.
  *
  * `buildGrafo` is pure and throws on anything that does not hold up: a slug or
- * an id that does not exist, a piece citing itself, the same reference twice,
- * or an automated piece declaring relations (an editorial judgement the news
- * system does not get to make). `grafo` is built at module load from the
+ * an id that does not exist, a piece citing itself, or the same reference
+ * twice. `grafo` is built at module load from the
  * published posts, so a broken relation fails `next build`, the same way a
  * library item pointing at a draft does.
  */
@@ -55,11 +54,6 @@ export function buildGrafo<P extends Nodo, I extends { id: string }>(
   for (const post of posts) {
     const declara = post.a_raiz_de.length > 0 || post.se_resuelve_con.length > 0;
     if (!declara) continue;
-    if (esAutomatico(post)) {
-      errores.push(`${post.slug} es una pieza automática y declara relaciones: solo las declara lo escrito a mano.`);
-      continue;
-    }
-
     for (const [campo, refs] of [
       ["a_raiz_de", post.a_raiz_de],
       ["se_resuelve_con", post.se_resuelve_con],

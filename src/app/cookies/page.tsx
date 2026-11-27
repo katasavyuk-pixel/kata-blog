@@ -29,8 +29,7 @@ export default function CookiesPage() {
           </p>
           <h2>Lo que sí guarda tu navegador, y solo porque lo pides</h2>
           <p>
-            Si marcas lecciones del curso como hechas, eliges una lente de lectura en las noticias o
-            usas alguna herramienta que guarda tu lista, tu navegador lo recuerda en su
+            Si marcas lecciones del curso como hechas o usas alguna herramienta que guarda tu lista, tu navegador lo recuerda en su
             almacenamiento local. No sale de tu dispositivo y lo puedes borrar cuando quieras desde
             el navegador.
           </p>
