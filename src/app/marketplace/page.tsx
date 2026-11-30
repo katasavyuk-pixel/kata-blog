@@ -56,6 +56,13 @@ export default function MarketplacePage() {
             <h2 id="instalar" className="font-sans text-[1.25rem] font-bold tracking-normal">
               Instala las seis del paquete a la vez
             </h2>
+            <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-muted">
+              Si quieres los pasos con capturas, en la app, en Claude Code y en otros agentes, está en{" "}
+              <Link href="/como-instalar-skills-en-claude" className={enlace}>
+                cómo instalar skills en Claude
+              </Link>
+              .
+            </p>
             <div className="mt-4">
               <InstalarTrasAlta />
             </div>

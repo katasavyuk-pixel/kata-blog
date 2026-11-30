@@ -311,4 +311,12 @@ describe('la skill que se descarga con el correo', () => {
     assert.doesNotMatch(pagina, /\{ACTIVOS\.length\} skills que se instalan juntas/);
     assert.match(pagina, /Instala las seis del paquete a la vez/);
   });
+
+  test('el marketplace enlaza la guía de cómo instalar skills en Claude', () => {
+    assert.match(source('src/app/marketplace/page.tsx'), /href="\/como-instalar-skills-en-claude"/);
+    const ficha = source('src/app/marketplace/[id]/page.tsx');
+    assert.match(ficha, /href="\/como-instalar-skills-en-claude"/);
+    const ramaDescarga = ficha.split('{item.descarga ? (')[1]?.split(') : (')[0] ?? '';
+    assert.doesNotMatch(ramaDescarga, /como-instalar-skills-en-claude/, 'la skill que se descarga no debe mandar a la guía del paquete');
+  });
 });
