@@ -3,7 +3,9 @@
  * LinkedIn, sí, pero que no sea con vídeo vertical»). Extended on 2026-11-23
  * with posts from 2026-10-17 to 2026-11-23, taken from Buffer's record of his
  * profile. Extended again on 2026-11-27 with posts from 2026-11-24 to
- * 2026-11-26, also from Buffer's record of his profile. Shown as cards in
+ * 2026-11-26, also from Buffer's record of his profile. Extended again on
+ * 2026-12-01 with posts from 2026-11-27 and 2026-11-30, also from Buffer's
+ * record of his profile. Shown as cards in
  * the site's own style, never the LinkedIn iframe:
  * the embed sets LinkedIn's cookies before anyone clicks, and it cannot take
  * the brand's type or colour.
@@ -31,6 +33,20 @@ export type PublicacionLinkedIn = {
 };
 
 export const PUBLICACIONES_LINKEDIN: readonly PublicacionLinkedIn[] = [
+  {
+    urn: "share",
+    id: "7533084933993607169",
+    fecha: "2026-11-30",
+    extracto:
+      "La palabra que menos me fío de un agente de IA es «Listo». A veces lo dice y la entrega no está. O está a medias. Y si yo no sé qué esperaba ver, tampoco sé si está bien. Mi opinión: la cuarta es la que más cuesta y la que más enseña. Si no soy capaz de escribirla, el problema no es del agente. Es que yo todavía no sé qué significa «hecho».",
+  },
+  {
+    urn: "share",
+    id: "7531997861333499904",
+    fecha: "2026-11-27",
+    extracto:
+      "Lo que más me preocupa de hacer actas con IA no es que tarde. Es que se invente un acuerdo. Pasa así: alguien dice «podríamos pedir otro presupuesto», nadie contesta y en el borrador aparece como acuerdo, con responsable y todo. Mi opinión: el paso que más mejora el acta no tiene nada de IA. Es la ronda de cierre. Si nadie dice en voz alta quién hace qué, la IA no puede adivinarlo.",
+  },
   {
     urn: "share",
     id: "7531635500596776961",
