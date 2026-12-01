@@ -1,0 +1,173 @@
+---
+title: "Pasar facturas a Excel con IA: instrucciones, plantilla que se revisa sola y skill para Claude"
+seoTitle: "Pasar facturas a Excel con IA · Blog de NBI"
+description: "Cómo pasar facturas a Excel con IA desde PDF o fotos: instrucciones que no inventan, una fila por tipo de IVA y una plantilla que marca lo que no cuadra."
+kicker: Facturas a Excel
+dek: "La IA lee una factura en segundos. También confunde un 1 con un 7 y completa lo que no ve. Aquí la IA solo copia, y una plantilla de Excel te dice qué filas mirar."
+respuesta: "Para pasar facturas a Excel con IA, sube lotes pequeños de PDF o fotos con unas instrucciones fijas: columnas en orden, una fila por tipo de IVA, copiar sin calcular y marcar lo que no se lee. Pega la tabla en una plantilla que compruebe si cuadra, el IVA, duplicadas y el NIF, y revisa solo lo marcado."
+te_llevas:
+  - "Las instrucciones piden NO ENCONTRADO y REVISAR en lugar de rellenar huecos. Así la IA te dice dónde mirar."
+  - "Una fila por tipo de IVA y el total repetido: la plantilla suma las filas de cada factura y te dice si cuadra."
+  - "Lotes de diez como mucho. En ChatGPT Gratis, según OpenAI, el tope es de tres archivos al día."
+date: 2026-12-01
+tema: operaciones
+formato: herramienta
+seccion: practica
+tags:
+  - facturas
+  - excel
+  - plantillas
+  - prompts
+  - skills
+recurso: kit-facturas-a-excel-ia
+cta_inline:
+  gancho: "El kit completo: las instrucciones para la IA, la plantilla de Excel que se revisa sola y la skill para Claude"
+  promesa: "Deja tu correo, confírmalo y te llega la descarga en ese mismo email. Entras en la newsletter: como mucho, un correo a la semana, y te das de baja con un clic."
+faq:
+  - q: "¿Qué IA sirve para pasar facturas a Excel gratis?"
+    a: "ChatGPT, Claude, Gemini o Copilot leen PDF y fotos; lo que cambia el resultado son las instrucciones. El límite está en los archivos: según la ayuda de OpenAI, en ChatGPT Gratis puedes subir tres al día, y según la de Anthropic, Claude admite hasta veinte por chat. Para un mes de facturas, mejor la cuenta de empresa que ya pagas."
+  - q: "¿Puede equivocarse la IA al leer una factura?"
+    a: "Sí. Confunde números en una foto borrosa, mezcla la base de dos tipos de IVA o pone un total que no es. Por eso las instrucciones le prohíben calcular o completar, y la plantilla comprueba cada fila: si la suma no da el total, si la cuota no sale de la base y el tipo, si la factura está dos veces o si la letra del NIF no es la que toca."
+  - q: "¿Sirve para tiques y fotos hechas con el móvil?"
+    a: "Sí, con una factura por foto, entera, de frente y con buena luz. Los tiques térmicos se borran con el tiempo: fotografíalos el mismo día. Las instrucciones marcan los tiques como SIMPLIFICADA, porque una factura simplificada no siempre trae todos los datos de una completa."
+  - q: "¿Puedo subir las facturas de mi empresa a ChatGPT?"
+    a: "Usa la herramienta que tu empresa haya autorizado y, si puedes, la cuenta de empresa. En las cuentas personales Gratis, Plus o Pro, según OpenAI, el uso de tus chats para mejorar el modelo viene activado: desactiva «Mejorar el modelo para todos» en Controles de datos. Las facturas de autónomos llevan nombre y NIF de una persona: sube solo lo necesario."
+  - q: "¿La hoja sirve para hacer la declaración del IVA?"
+    a: "Te da la base, la cuota y la retención por trimestre de lo que has pegado, y te dice qué filas no están revisadas. Es una copia de trabajo para llevar ordenadas tus facturas recibidas. Cómo se declaran lo decide quien lleve tu contabilidad, con las facturas originales delante."
+cover: /covers/pasar-facturas-a-excel-con-ia.webp
+coverAlt: "Portada: «Pasar facturas a Excel con IA sin fiarte a ciegas», con una factura y una tabla de ejemplo donde una fila sale «No cuadra» y «Mirar» y las demás «Lista»."
+draft: false
+premium: false
+---
+
+Llega el final del trimestre y hay una carpeta con cuarenta PDF y un sobre de tiques. Alguien los teclea en un Excel, uno a uno. Pasar facturas a Excel con IA arregla la parte de teclear: subes los PDF o las fotos y el asistente te devuelve una tabla. Lo que no arregla, si no lo preparas, es lo otro: la IA lee un 1 como un 7, junta dos tipos de IVA en una fila o pone un total que no está en la factura, y la tabla parece perfecta.
+
+Por eso no te dejo solo un prompt. Te dejo la herramienta que usaría yo: unas instrucciones en las que la IA copia y no calcula, y una plantilla de Excel que comprueba cada fila y te dice cuáles mirar. Lo que cito de OpenAI, Anthropic y el BOE lo he consultado el 30 de noviembre de 2026. Al final está el kit para descargar.
+
+## El método: la IA copia, la hoja comprueba
+
+<figure>
+  <img src="/capturas/pasar-facturas-a-excel-con-ia/flujo-facturas-a-excel.webp" width="1440" height="621" loading="lazy" alt="Cuatro tarjetas en fila: 1, junta un lote de diez facturas como mucho; 2, la IA extrae una fila por tipo de IVA y marca NO ENCONTRADO o REVISAR; 3, pega en la plantilla, cuyas columnas grises comprueban si cuadra, el IVA, duplicadas y el NIF; 4, revisa lo que la hoja marca como MIRAR." />
+  <figcaption>Tú no tecleas, pero tampoco te fías a ciegas.</figcaption>
+</figure>
+
+1. **Junta un lote.** Diez facturas como mucho, una por archivo.
+2. **La IA extrae.** Con unas instrucciones fijas, siempre las mismas.
+3. **Pega en la plantilla.** Las comprobaciones se hacen solas.
+4. **Revisa lo que marca.** Solo esas filas, con la factura al lado.
+
+Antes de empezar, una pregunta: ¿tu programa de contabilidad o tu gestoría ya importan las facturas de tus proveedores? Si es así, pregunta primero. La IA sirve para lo que llega en PDF, en papel o en foto y alguien teclea a mano.
+
+## Qué datos sacar de cada factura
+
+No hace falta inventarse las columnas. El [Reglamento de facturación](https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696) (Real Decreto 1619/2012, artículo 6) dice qué lleva una factura completa: número y serie, fecha de expedición, nombre o razón social y NIF de quien la emite, descripción, tipo o tipos de IVA aplicados y la cuota, consignada por separado. De ahí salen las columnas del kit:
+
+| Columna | Qué va | Ojo con |
+| --- | --- | --- |
+| Archivo | El nombre del PDF o la foto | Te lleva a la factura cuando una fila sale mal |
+| Fecha | La de expedición, DD/MM/AAAA | No la del vencimiento ni la del pago |
+| Proveedor y NIF | Tal cual, sin espacios ni guiones | Un dígito cambiado no se ve a simple vista |
+| N.º factura | Con su serie, letra a letra | Sirve para detectar duplicadas |
+| Base, tipo de IVA y cuota | Una fila por cada tipo | Dos tipos en una factura son dos filas |
+| Retención | La de IRPF, en positivo | Solo si la factura la lleva, y en una sola fila |
+| Otros importes | Recargo de equivalencia, suplidos | Lo que suma al total fuera de la base |
+| Total factura | El de la factura, repetido en cada fila | La plantilla suma las filas y lo compara |
+| Nota IA | Lo que la IA no ha podido leer | Es tu lista de lo que mirar |
+
+La regla de una fila por tipo de IVA es la que más errores evita. Si una factura de un proveedor de alimentación lleva productos a dos tipos, la IA puede sumar las bases en una sola fila con un solo tipo. Con dos filas y el total repetido, la plantilla comprueba que las dos juntas dan la factura.
+
+## Las instrucciones para la IA
+
+Abre un chat nuevo en tu asistente (ChatGPT, Claude, Gemini o Copilot), adjunta el lote y pega esto:
+
+```
+Te adjunto facturas recibidas por mi empresa. Extrae sus datos en una tabla para pegar en Excel.
+
+Columnas, exactamente en este orden y con estos nombres:
+Archivo | Fecha | Proveedor | NIF proveedor | N.º factura | Base imponible | Tipo IVA % | Cuota IVA | Tipo retención % | Retención | Otros importes | Total factura | Nota IA
+
+Reglas de formato:
+- Una fila por cada tipo de IVA de cada factura. Si una factura tiene dos tipos, son dos filas
+  con el mismo Archivo, Proveedor, NIF y N.º factura. El Total factura se repite igual en las dos.
+- Fecha: la de expedición, DD/MM/AAAA.
+- NIF proveedor: sin espacios, puntos ni guiones.
+- N.º factura: con su serie, copiado letra a letra.
+- Importes: solo el número, con coma decimal, sin punto de miles y sin símbolo de euro.
+- Retención: el importe de la retención de IRPF en positivo; 0 si no la lleva. Si la factura
+  ocupa varias filas, solo en la primera y 0 en las demás.
+- Otros importes: recargo de equivalencia, suplidos u otros conceptos fuera de la base; 0 si no hay.
+
+Reglas de contenido:
+- Copia los datos tal como aparecen. No calcules, no redondees y no completes nada.
+- Si un dato no aparece, escribe NO ENCONTRADO. Si no se lee bien, escribe REVISAR y, en Nota IA, qué dudas.
+- Factura rectificativa: importes en negativo y RECTIFICATIVA en Nota IA.
+- Tique o factura simplificada: SIMPLIFICADA en Nota IA.
+- Si un archivo no es una factura (albarán, presupuesto, pedido), no lo metas: dilo debajo.
+- Comprueba que base + cuota − retención + otros, sumando las filas de la misma factura,
+  da el Total factura. Si no cuadra, escribe NO CUADRA en Nota IA. No corrijas el dato.
+
+Devuélveme solo la tabla y, debajo, los archivos que no has metido y por qué.
+```
+
+Para el siguiente lote, en el mismo chat: «Siguiente lote. Mismas columnas, mismo orden y mismas reglas. Devuélveme solo las filas nuevas, sin la fila de títulos.» Así no cambia el formato a mitad de mes.
+
+Las marcas son la parte importante. Sin ellas, la IA rellena el hueco con algo creíble, como un NIF con un dígito cambiado o un total redondeado. Con ellas, te deja escrito dónde tiene dudas.
+
+Para pegar, selecciona la tabla en el chat, cópiala y pégala en la pestaña «Facturas», en la primera fila vacía de la columna A. Si todo cae en una sola columna, pide la misma tabla en CSV separado por punto y coma y usa Datos, Texto en columnas, Delimitados, Punto y coma. Las instrucciones piden coma decimal porque es lo que espera un Excel en español; si el tuyo usa punto, cambia esa línea.
+
+## Lo que comprueba la plantilla
+
+<figure>
+  <img src="/capturas/pasar-facturas-a-excel-con-ia/ejemplo-comprobaciones.webp" width="1440" height="662" loading="lazy" alt="Tabla con cuatro facturas de ejemplo inventadas: dos salen como LISTA; la de un bar sale NO CUADRA porque 50 más 5 no da 57; otra sale LETRA MAL porque la letra del NIF no corresponde al número. Las dos últimas quedan en MIRAR." />
+  <figcaption>Un ejemplo inventado: la hoja te señala dos filas de cuatro.</figcaption>
+</figure>
+
+Las columnas grises de la plantilla se calculan solas al pegar:
+
+- **Cuadra.** Suma base, cuota, retención y otros de todas las filas de la misma factura y lo compara con el total, con dos céntimos de margen. Si la IA repite la misma retención en cada fila, la cuenta una sola vez.
+- **IVA.** Comprueba que la base por el tipo da la cuota. Si la IA ha leído un 10 donde pone 21, sale aquí.
+- **Duplicada.** Mismo NIF, mismo número y mismo tipo en dos filas. Pasa cuando una factura llega por correo y también en papel.
+- **NIF.** En un DNI o un NIE comprueba la letra de control, que se calcula a partir del número. En una empresa solo mira el formato. Un NIF extranjero sale como REVISAR y lo miras tú.
+- **Trimestre y Estado.** El trimestre sale de la fecha. Estado dice LISTA si todo está bien y la IA no ha dejado marcas, o MIRAR si hay algo.
+
+Después filtras Estado por MIRAR, abres esas facturas y corriges a mano en las columnas amarillas. La pestaña «Resumen» suma base, cuota y retención por trimestre, y te dice cuántas filas quedan por mirar. Hasta que eso no esté a cero, la hoja no está lista para pasársela a nadie.
+
+Pruébala primero con cinco facturas que ya tengas bien apuntadas. Si la tabla coincide con lo que tenías, sigue con el resto.
+
+## Cuántas facturas por lote, y dónde subirlas
+
+Lotes de diez como mucho. Es más fácil revisar diez filas que sesenta y, si algo sale mal, repites un lote, no el trimestre. También hay límites de cada herramienta:
+
+- **ChatGPT.** Según la ayuda de OpenAI sobre [subir archivos a ChatGPT](https://help.openai.com/es-es/articles/8555545-uploading-files-and-audio-to-chatgpt), el plan Gratis permite subir tres archivos al día.
+- **Claude.** Según la ayuda de Anthropic sobre [cargar archivos en Claude](https://support.claude.com/es/articles/8241126-que-tipos-de-archivos-puedo-subir-al-chat), hasta veinte archivos por chat. Para fotos, recomienda imágenes de al menos 1000 por 1000 píxeles.
+
+Y antes de subir nada, la privacidad. Una factura lleva datos de tu empresa y de tus proveedores y, si el proveedor es autónomo, el nombre y el NIF de una persona. Usa la herramienta que tu empresa tenga autorizada. Si usas ChatGPT con una cuenta personal, la ayuda de OpenAI sobre [controles de datos](https://help.openai.com/es-es/articles/7730893-data-controls-faq) explica que en Gratis, Plus y Pro el uso de tus chats para mejorar el modelo viene activado y que se desactiva en «Mejorar el modelo para todos». Si en tu empresa todavía no hay reglas sobre qué datos van a una IA, empieza por la [política de uso de IA en la empresa](/blog/politica-de-uso-de-ia-en-la-empresa).
+
+## Si usas Claude: la skill
+
+Las mismas reglas van en el kit como skill para Claude. La subes una vez y basta con adjuntar las facturas y escribir «pásalas a Excel». Según la ayuda de Anthropic sobre [cómo usar habilidades en Claude](https://support.claude.com/es/articles/12512180-using-skills-in-claude), se sube en Personalizar, Habilidades, «+», «Crear habilidad» y «Cargar una habilidad», con el ZIP tal cual. Las otras formas de instalarla están en [cómo instalar skills en Claude](/blog/como-instalar-skills-en-claude).
+
+Pruébala con una factura en la que tapes a propósito el NIF y mira que escriba NO ENCONTRADO.
+
+## Lo que esta herramienta no hace
+
+- **No sustituye a la factura.** La original es la que vale. La tabla es tu copia de trabajo.
+- **No es tu contabilidad.** No contabiliza ni presenta nada, y no decide cómo se declara una factura: eso es de quien lleve tus cuentas.
+- **No acierta siempre.** Te dice qué filas mirar. Las que salen como LISTA también conviene repasarlas por encima el primer mes.
+
+## El kit, para descargar
+
+<figure>
+  <img src="/capturas/pasar-facturas-a-excel-con-ia/kit-facturas-a-excel-ia.webp" width="1440" height="755" loading="lazy" alt="Los tres archivos del kit: las instrucciones para la IA en texto, en tres bloques; la plantilla de Excel con las pestañas Empieza aquí, Facturas y Resumen, una fila que cuadra y otra que no; y la skill para Claude en ZIP." />
+  <figcaption>Tres archivos, listos para las facturas de este trimestre.</figcaption>
+</figure>
+
+Lo he juntado en un kit gratuito:
+
+- **Las instrucciones para la IA** en texto: el primer lote, el siguiente y el plan B si todo cae en una columna, con lo que revisar antes de subir nada.
+- **La plantilla de Excel:** pegas en «Facturas» y las columnas grises comprueban si cuadra, el IVA, duplicadas, la letra del NIF y el trimestre. «Resumen» suma por trimestre y cuenta lo que queda por mirar.
+- **La skill para Claude,** en un ZIP para subir sin descomprimir.
+
+<SuscripcionInline />
+
+Pasar facturas a Excel es un buen primer proceso para probar la IA: la entrada se reconoce, la salida se comprueba con una suma y una persona decide lo dudoso. Si recibes tantas cada mes que ni en lotes te compensa, ya no es tarea de un chat, sino de una automatización.

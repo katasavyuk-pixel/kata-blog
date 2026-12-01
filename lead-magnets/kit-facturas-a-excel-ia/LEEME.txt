@@ -1,0 +1,13 @@
+KIT «FACTURAS A EXCEL CON IA» · v1.1 · diciembre de 2026
+Katalin Savyuk · NBI (Nexora Business Intelligence) · ianexora.com/blog
+
+Para pasar las facturas que recibes (PDF o fotos) a un Excel que se revisa solo: la IA copia los datos y la plantilla te dice qué fila mirar.
+
+01-instrucciones-para-la-ia.txt ..... Para copiar en tu asistente de IA: extraer un lote, el siguiente lote y el plan B si todo cae en una columna.
+02-plantilla-facturas-recibidas.xlsx  Pegas la tabla en «Facturas»; las columnas grises comprueban si cuadra, el IVA, duplicadas, la letra del NIF y el trimestre. «Resumen» suma por trimestre. Caben 5.000 filas; la retención de una factura con varias filas cuenta una sola vez.
+03-skill-claude-facturas-a-excel.zip  Las mismas reglas como skill para Claude. Súbela tal cual en Personalizar > Habilidades > + > Crear habilidad > Cargar una habilidad. No la descomprimas.
+
+Cómo empezar: abre la plantilla, lee «Empieza aquí» y prueba con 5 facturas que ya tengas bien apuntadas. Si coinciden, sigue con el resto en lotes de 10.
+
+Es una copia de trabajo: la factura original es la que vale, y no sustituye a tu programa de contabilidad ni a tu gestoría. No es asesoramiento fiscal.
+Licencia: úsalo y adáptalo en tu empresa como quieras. La skill es MIT.
