@@ -1,0 +1,60 @@
+KIT «FACTURAS A EXCEL CON IA» · 01 · INSTRUCCIONES PARA LA IA
+NBI (Nexora Business Intelligence) · ianexora.com/blog · v1.0, diciembre de 2026
+
+Cómo usarlas
+1. Abre un chat nuevo en tu asistente de IA (ChatGPT, Claude, Gemini o Copilot), con la cuenta de empresa.
+2. Adjunta un lote de 10 facturas como mucho (PDF o fotos, una factura por archivo).
+3. Copia el BLOQUE 1 entero, pégalo y envía.
+4. Copia la tabla que te devuelve y pégala en la pestaña «Facturas» de la plantilla, en la primera fila vacía, a partir de la columna A.
+5. Para el siguiente lote, en el mismo chat, adjunta los archivos y pega el BLOQUE 2.
+
+======================================================================
+BLOQUE 1 · EXTRAER LAS FACTURAS
+======================================================================
+Te adjunto facturas recibidas por mi empresa. Extrae sus datos en una tabla para pegar en Excel.
+
+Columnas, exactamente en este orden y con estos nombres:
+Archivo | Fecha | Proveedor | NIF proveedor | N.º factura | Base imponible | Tipo IVA % | Cuota IVA | Tipo retención % | Retención | Otros importes | Total factura | Nota IA
+
+Reglas de formato:
+- Una fila por cada tipo de IVA de cada factura. Si una factura tiene base al 21 % y base al 10 %, son dos filas con el mismo Archivo, Proveedor, NIF y N.º factura. El Total factura se repite igual en las dos.
+- Archivo: el nombre del archivo tal como lo he subido.
+- Fecha: la fecha de expedición, en formato DD/MM/AAAA.
+- NIF proveedor: sin espacios, puntos ni guiones (B12345678, 12345678Z).
+- N.º factura: con su serie, copiado letra a letra (F2026-0147).
+- Importes: solo el número, con coma decimal, sin punto de miles y sin símbolo de euro (1234,56).
+- Tipo IVA % y Tipo retención %: solo el número (21, 10, 4, 0, 15, 7).
+- Retención: el importe de la retención de IRPF en positivo, si la factura la lleva. Si no la lleva, 0.
+- Otros importes: recargo de equivalencia, suplidos u otros conceptos que sumen al total fuera de la base. Si no hay, 0. Explica qué es en Nota IA.
+
+Reglas de contenido:
+- Copia los datos tal como aparecen en la factura. No calcules, no redondees y no completes nada.
+- Si un dato no aparece, escribe NO ENCONTRADO. Si no se lee bien, escribe REVISAR y, en Nota IA, qué dudas.
+- Si es una factura rectificativa, pon los importes en negativo y escribe RECTIFICATIVA en Nota IA.
+- Si es una factura simplificada (un tique), escribe SIMPLIFICADA en Nota IA.
+- Si un archivo no es una factura (un albarán, un presupuesto, un pedido), no lo metas en la tabla: dilo debajo.
+- Si un archivo tiene varias facturas, una fila (o varias, por tipo de IVA) para cada una.
+- Comprueba que Base imponible + Cuota IVA − Retención + Otros importes da el Total factura (sumando todas las filas de la misma factura). Si no cuadra, escribe NO CUADRA en Nota IA. No corrijas el dato.
+
+Devuélveme solo la tabla, y debajo, en una lista corta: los archivos que no has metido y por qué.
+
+======================================================================
+BLOQUE 2 · SIGUIENTE LOTE (en el mismo chat)
+======================================================================
+Siguiente lote. Mismas columnas, mismo orden y mismas reglas que antes. Devuélveme solo las filas nuevas, sin la fila de títulos.
+
+======================================================================
+BLOQUE 3 · SI AL PEGAR TODO CAE EN UNA SOLA COLUMNA
+======================================================================
+Dame la misma tabla en formato CSV, separada por punto y coma, sin fila de títulos, dentro de un bloque de código.
+
+(Después, en Excel: pega en la columna A, Datos > Texto en columnas > Delimitados > Punto y coma.
+En Google Sheets: pega y, en el icono que aparece, Dividir texto en columnas.)
+
+======================================================================
+ANTES DE SUBIR NADA
+======================================================================
+- Usa la cuenta de empresa y la herramienta que tu empresa haya autorizado.
+- En ChatGPT con cuenta personal (Gratis, Plus o Pro), el uso de tus conversaciones para entrenar está activado por defecto: desactiva «Mejorar el modelo para todos» en Configuración > Controles de datos.
+- Las facturas de autónomos llevan datos personales (nombre y NIF de una persona). Sube solo lo que haga falta.
+- La factura original es la que vale. La tabla es tu copia de trabajo: revísala antes de pasársela a nadie.

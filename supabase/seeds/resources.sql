@@ -140,3 +140,24 @@ on conflict (slug) do update set
   file_path      = excluded.file_path,
   requires_email = excluded.requires_email,
   published      = excluded.published;
+
+-- ---------------------------------------------------------------------------
+-- Kit «Facturas a Excel con IA»
+-- Source: lead-magnets/kit-facturas-a-excel-ia/
+-- Upload: kit-facturas-a-excel-ia.zip → lead-magnets/kit-facturas-a-excel-ia/
+-- ---------------------------------------------------------------------------
+insert into public.resources (slug, title, description, file_path, requires_email, published)
+values (
+  'kit-facturas-a-excel-ia',
+  'Kit «Facturas a Excel con IA»',
+  'Instrucciones para que la IA copie tus facturas sin inventar, una plantilla de Excel que comprueba si cada factura cuadra, el IVA, duplicadas y la letra del NIF y suma por trimestre, y la skill para Claude.',
+  'kit-facturas-a-excel-ia/kit-facturas-a-excel-ia.zip',
+  true,
+  true
+)
+on conflict (slug) do update set
+  title          = excluded.title,
+  description    = excluded.description,
+  file_path      = excluded.file_path,
+  requires_email = excluded.requires_email,
+  published      = excluded.published;
