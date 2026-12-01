@@ -1,5 +1,5 @@
 KIT «FACTURAS A EXCEL CON IA» · 01 · INSTRUCCIONES PARA LA IA
-NBI (Nexora Business Intelligence) · ianexora.com/blog · v1.0, diciembre de 2026
+NBI (Nexora Business Intelligence) · ianexora.com/blog · v1.1, diciembre de 2026
 
 Cómo usarlas
 1. Abre un chat nuevo en tu asistente de IA (ChatGPT, Claude, Gemini o Copilot), con la cuenta de empresa.
@@ -24,8 +24,8 @@ Reglas de formato:
 - N.º factura: con su serie, copiado letra a letra (F2026-0147).
 - Importes: solo el número, con coma decimal, sin punto de miles y sin símbolo de euro (1234,56).
 - Tipo IVA % y Tipo retención %: solo el número (21, 10, 4, 0, 15, 7).
-- Retención: el importe de la retención de IRPF en positivo, si la factura la lleva. Si no la lleva, 0.
-- Otros importes: recargo de equivalencia, suplidos u otros conceptos que sumen al total fuera de la base. Si no hay, 0. Explica qué es en Nota IA.
+- Retención: el importe de la retención de IRPF en positivo, si la factura la lleva. Si no la lleva, 0. Si la factura ocupa varias filas, la retención va solo en la primera fila y 0 en las demás.
+- Otros importes: recargo de equivalencia, suplidos u otros conceptos que sumen al total fuera de la base. Si no hay, 0. Explica qué es en Nota IA. Si es de la factura entera (por ejemplo, unos suplidos), va solo en la primera fila; si va por tipo de IVA (recargo de equivalencia), en la fila de su tipo.
 
 Reglas de contenido:
 - Copia los datos tal como aparecen en la factura. No calcules, no redondees y no completes nada.

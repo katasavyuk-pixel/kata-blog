@@ -1,6 +1,6 @@
 # Lead magnet — «Kit Facturas a Excel con IA»
 
-Descargable del artículo `pasar-facturas-a-excel-con-ia` (frontmatter `recurso: kit-facturas-a-excel-ia`). Versión 1.0, preparada el 30/11/2026.
+Descargable del artículo `pasar-facturas-a-excel-con-ia` (frontmatter `recurso: kit-facturas-a-excel-ia`). Versión 1.1, del 01/12/2026 (la 1.0 era del 30/11/2026: 500 filas y la retención repetida en cada fila contaba varias veces).
 
 | Pieza | Dónde vive | Cómo llega |
 |---|---|---|
@@ -14,7 +14,7 @@ Carpeta `kit-facturas-a-excel-ia/`:
 
 - `LEEME.txt`: por dónde empezar, aviso de que es una copia de trabajo (no sustituye a la factura original, al programa de contabilidad ni a la gestoría) y que no es asesoramiento fiscal.
 - `01-instrucciones-para-la-ia.txt`: bloques para copiar en el asistente (extraer un lote, el siguiente lote y el plan B si todo cae en una columna). Sale de `instrucciones.txt`.
-- `02-plantilla-facturas-recibidas.xlsx`: pestañas «Empieza aquí», «Facturas» (500 filas, columnas grises que comprueban si cuadra, el IVA, duplicadas, la letra del NIF y el trimestre) y «Resumen» por trimestre. Sale de `gen_xlsx.py`.
+- `02-plantilla-facturas-recibidas.xlsx`: pestañas «Empieza aquí», «Facturas» (5.000 filas con fórmulas, hasta la fila 5001; columnas grises que comprueban si cuadra, el IVA, duplicadas, la letra del NIF y el trimestre) y «Resumen» por trimestre, que suma las columnas hasta la última fila de Excel (sin la fila de títulos). Las columnas ocultas V y W cuentan la retención y los otros importes una sola vez por factura (NIF + n.º): si el mismo importe se repite en varias filas de la misma factura, solo cuenta la primera; importes distintos se suman. Sale de `gen_xlsx.py`.
 - `03-skill-claude-facturas-a-excel.zip`: las mismas reglas como skill para Claude (`skill/facturas-a-excel/SKILL.md`). Se sube tal cual, sin descomprimir.
 
 ## Cómo se regenera
@@ -40,6 +40,14 @@ rm -f /tmp/kit-facturas-a-excel-ia.zip
 ```
 
 No subas al repo el zip ni la plantilla `.xlsx` generada.
+
+## Prueba de la plantilla
+
+```bash
+python3 test_plantilla.py   # necesita openpyxl y LibreOffice (soffice)
+```
+
+Pega facturas de prueba (una con dos tipos de IVA y la retención repetida, otra con dos retenciones distintas y otra en la fila 600), recalcula con LibreOffice headless y comprueba «Cuadra», «Estado» y el «Resumen».
 
 ## Publicar (o republicar) el kit
 

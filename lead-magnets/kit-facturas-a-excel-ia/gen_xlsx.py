@@ -4,24 +4,28 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.worksheet.datavalidation import DataValidation
 out=sys.argv[1]; demo=len(sys.argv)>2
-N=500
+N=5000  # filas de datos con fórmulas: de la 2 a la N+1 (5001)
+MAXR=1048576  # última fila de Excel: los rangos del resumen y de las sumas van de la 2 a la última
+NF=f'{N:,}'.replace(',','.'); UF=f'{N+1:,}'.replace(',','.')  # 5.000 y 5.001
 NAVY='03203D'; TEAL='07738D'
 wb=Workbook()
 # --- Empieza aquí
 ws=wb.active; ws.title='Empieza aquí'
 ws.column_dimensions['A'].width=4; ws.column_dimensions['B'].width=110
 rows=[('Kit «Facturas a Excel con IA» · plantilla de facturas recibidas',Font(bold=True,size=16,color=NAVY)),
-('NBI (Nexora Business Intelligence) · ianexora.com/blog · v1.0, diciembre de 2026',Font(size=10,color='5D6979')),
+('NBI (Nexora Business Intelligence) · ianexora.com/blog · v1.1, diciembre de 2026',Font(size=10,color='5D6979')),
 ('',None),
 ('Cómo se usa',Font(bold=True,size=12,color=TEAL)),
 ('1. Pasa un lote de facturas (10 como mucho) por la IA con el BLOQUE 1 de 01-instrucciones-para-la-ia.txt.',None),
 ('2. Copia la tabla que te devuelve y pégala en la pestaña «Facturas», en la primera fila vacía de la columna A (sin la fila de títulos).',None),
 ('3. Las columnas grises (N a T) se calculan solas. No escribas en ellas.',None),
+(f'   Hay sitio para {NF} filas (hasta la fila {UF}), con las comprobaciones ya puestas. Si alguna vez llegas, copia hacia abajo las columnas N a W de la última fila (U, V y W están ocultas): el «Resumen» ya cuenta las columnas hasta el final.',None),
 ('4. Filtra la columna T por «MIRAR» y abre esas facturas junto a la fila: corrige el dato a mano en la columna amarilla.',None),
 ('5. Cuando todo esté en «LISTA», la pestaña «Resumen» te da los totales por trimestre para pasárselos a quien lleve tu contabilidad.',None),
 ('',None),
 ('Qué comprueba cada columna gris',Font(bold=True,size=12,color=TEAL)),
 ('O · Cuadra: base + IVA − retención + otros de todas las filas de la factura = total factura (margen de 2 céntimos).',None),
+('    Retención y otros importes de la factura van en una sola fila (la primera) y 0 en las demás. Si la IA repite el mismo importe en varias filas de la misma factura, la hoja lo cuenta una sola vez, en «Cuadra» y en el «Resumen».',None),
 ('P · IVA: base × tipo de IVA = cuota (margen de 2 céntimos). Detecta un tipo o una cuota mal leídos.',None),
 ('Q · Duplicada: mismo NIF, mismo número de factura y mismo tipo de IVA en dos filas. Pasa cuando subes la misma factura dos veces.',None),
 ('R · NIF: en un DNI o NIE comprueba la letra de control; en una empresa, solo el formato (letra inicial y 9 caracteres). Un NIF extranjero sale como REVISAR: míralo tú.',None),
@@ -40,8 +44,8 @@ for i,(t,f) in enumerate(rows,1):
 # --- Facturas
 fs=wb.create_sheet('Facturas')
 hdr=['Archivo','Fecha','Proveedor','NIF proveedor','N.º factura','Base imponible','Tipo IVA %','Cuota IVA','Tipo retención %','Retención','Otros importes','Total factura','Nota IA',
-     'Neto fila','Cuadra','IVA','Duplicada','NIF','Trimestre','Estado','NIF limpio']
-widths=[22,11,26,13,15,13,9,11,10,11,10,13,28,11,11,12,11,12,10,9,12]
+     'Neto fila','Cuadra','IVA','Duplicada','NIF','Trimestre','Estado','NIF limpio','Retención contada','Otros contados']
+widths=[22,11,26,13,15,13,9,11,10,11,10,13,28,11,11,12,11,12,10,9,12,12,12]
 thin=Side(style='thin',color='DBE7F1')
 for j,(h,w) in enumerate(zip(hdr,widths),1):
     c=fs.cell(1,j,h); c.font=Font(bold=True,color='FFFFFF'); c.alignment=Alignment(wrap_text=True,vertical='center')
@@ -52,10 +56,16 @@ fs.freeze_panes='A2'
 L='"TRWAGMYFPDXBNJZSQVHLCKE"'
 for r in range(2,N+2):
     f={}
-    f['N']=f'=IF($E{r}="","",IFERROR($F{r}+N($H{r})-N($J{r})+N($K{r}),"REVISAR"))'
-    f['O']=f'=IF($E{r}="","",IFERROR(IF(ABS(SUMIFS($N$2:$N${N+1},$D$2:$D${N+1},$D{r},$E$2:$E${N+1},$E{r})-$L{r})<=0.02,"OK","NO CUADRA"),"REVISAR"))'
+    # Importes a nivel de factura (retención y otros): si la misma factura (NIF + n.º) ya tiene
+    # ese mismo importe en una fila anterior, aquí cuenta 0. Así un importe repetido en cada
+    # fila de tipo de IVA se cuenta una sola vez; importes distintos en filas distintas sí se suman.
+    for src,dst in (('J','V'),('K','W')):
+        f[dst]=(f'=IF(OR($E{r}="",N(${src}{r})=0),0,IF(COUNTIFS($D$1:$D{r-1},$D{r},$E$1:$E{r-1},$E{r},'
+                f'${src}$1:${src}{r-1},${src}{r})>0,0,${src}{r}))')
+    f['N']=f'=IF($E{r}="","",IFERROR($F{r}+N($H{r})-$V{r}+$W{r},"REVISAR"))'
+    f['O']=f'=IF($E{r}="","",IFERROR(IF(ABS(SUMIFS($N$2:$N${MAXR},$D$2:$D${MAXR},$D{r},$E$2:$E${MAXR},$E{r})-$L{r})<=0.02,"OK","NO CUADRA"),"REVISAR"))'
     f['P']=f'=IF($E{r}="","",IFERROR(IF(ABS($F{r}*$G{r}/100-$H{r})<=0.02,"OK","REVISAR IVA"),"REVISAR"))'
-    f['Q']=f'=IF($E{r}="","",IF(COUNTIFS($D$2:$D${N+1},$D{r},$E$2:$E${N+1},$E{r},$G$2:$G${N+1},$G{r})>1,"DUPLICADA","NO"))'
+    f['Q']=f'=IF($E{r}="","",IF(COUNTIFS($D$2:$D${MAXR},$D{r},$E$2:$E${MAXR},$E{r},$G$2:$G${MAXR},$G{r})>1,"DUPLICADA","NO"))'
     f['U']=f'=UPPER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM($D{r}),"-","")," ",""),".",""))'
     x=f'$U{r}'
     dni=f'IF(MID({L},MOD(VALUE(LEFT({x},8)),23)+1,1)=RIGHT({x},1),"OK","LETRA MAL")'
@@ -70,9 +80,9 @@ for r in range(2,N+2):
     for col,v in f.items():
         c=fs[f'{col}{r}']; c.value=v; c.fill=PatternFill('solid',fgColor='EEF1F4'); c.font=Font(color='3D4A5C' if col!='T' else NAVY,bold=(col=='T'))
     fs[f'B{r}'].number_format='DD/MM/YYYY'
-    for col in 'FHJKLN': fs[f'{col}{r}'].number_format='#,##0.00'
+    for col in 'FHJKLNVW': fs[f'{col}{r}'].number_format='#,##0.00'
     for col in 'ABCDEFGHIJKLM': fs[f'{col}{r}'].fill=PatternFill('solid',fgColor='FFFBEA')
-fs.column_dimensions['U'].hidden=True
+for col in 'UVW': fs.column_dimensions[col].hidden=True
 rng=f'N2:T{N+1}'
 red=PatternFill('solid',fgColor='FDE2E2'); green=PatternFill('solid',fgColor='DFF5E8')
 fs.conditional_formatting.add(rng,FormulaRule(formula=['OR(N2="NO CUADRA",N2="REVISAR",N2="REVISAR IVA",N2="DUPLICADA",N2="LETRA MAL",N2="REVISAR FECHA",N2="MIRAR")'],fill=red,font=Font(color='B91C1C',bold=True)))
@@ -103,14 +113,18 @@ R=f'$2:${N+1}'
 for i,t in enumerate(['T1','T2','T3','T4'],5):
     k=f'$B$2&"-{t}"'
     rs.cell(i,1,t)
-    rs.cell(i,2,f'=COUNTIF(Facturas!$S$2:$S${N+1},{k})')
-    for j,col in zip(range(3,7),'FHJK'):
-        c=rs.cell(i,j,f'=SUMIFS(Facturas!${col}$2:${col}${N+1},Facturas!$S$2:$S${N+1},{k})'); c.number_format='#,##0.00'
-    rs.cell(i,7,f'=COUNTIFS(Facturas!$S$2:$S${N+1},{k},Facturas!$T$2:$T${N+1},"MIRAR")')
+    rs.cell(i,2,f'=COUNTIF(Facturas!$S$2:$S${MAXR},{k})')
+    for j,col in zip(range(3,7),'FHVW'):
+        c=rs.cell(i,j,f'=SUMIFS(Facturas!${col}$2:${col}${MAXR},Facturas!$S$2:$S${MAXR},{k})'); c.number_format='#,##0.00'
+    rs.cell(i,7,f'=COUNTIFS(Facturas!$S$2:$S${MAXR},{k},Facturas!$T$2:$T${MAXR},"MIRAR")')
 rs['A10']='Alertas en toda la hoja'; rs['A10'].font=Font(bold=True,color=TEAL)
 al=[('No cuadra','O','NO CUADRA'),('IVA por revisar','P','REVISAR IVA'),('Duplicadas','Q','DUPLICADA'),('NIF con letra mal','R','LETRA MAL'),('Fechas por revisar','S','REVISAR FECHA'),('Filas por mirar (total)','T','MIRAR')]
 for i,(t,col,v) in enumerate(al,11):
-    rs.cell(i,1,t); rs.cell(i,2,f'=COUNTIF(Facturas!${col}$2:${col}${N+1},"{v}")')
+    rs.cell(i,1,t); rs.cell(i,2,f'=COUNTIF(Facturas!${col}$2:${col}${MAXR},"{v}")')
 rs['A18']='Los importes salen de lo que has pegado. Antes de pasárselos a nadie, que «Filas por mirar» esté a 0.'
 rs['A18'].font=Font(italic=True,color='5D6979')
+rs['A19']='Retención y otros importes cuentan una vez por factura aunque se hayan repetido en sus filas de cada tipo de IVA.'
+rs['A19'].font=Font(italic=True,color='5D6979')
+rs['A20']=f'La pestaña «Facturas» trae las comprobaciones hasta la fila {UF} ({NF} filas).'
+rs['A20'].font=Font(italic=True,color='5D6979')
 wb.save(out); print('ok',out)

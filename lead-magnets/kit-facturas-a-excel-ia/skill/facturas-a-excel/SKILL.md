@@ -20,8 +20,8 @@ Archivo | Fecha | Proveedor | NIF proveedor | N.º factura | Base imponible | Ti
 - N.º factura: con su serie, copiado letra a letra.
 - Importes: solo el número, coma decimal, sin punto de miles y sin símbolo de euro. Si el usuario dice que su Excel usa punto decimal, usa punto.
 - Tipos (IVA y retención): solo el número.
-- Retención: importe de la retención de IRPF en positivo; 0 si no hay.
-- Otros importes: recargo de equivalencia, suplidos u otros conceptos que sumen al total fuera de la base; 0 si no hay; explícalo en Nota IA.
+- Retención: importe de la retención de IRPF en positivo; 0 si no hay. Si la factura ocupa varias filas, solo en la primera fila y 0 en las demás.
+- Otros importes: recargo de equivalencia, suplidos u otros conceptos que sumen al total fuera de la base; 0 si no hay; explícalo en Nota IA. Si es de la factura entera (suplidos), solo en la primera fila; si va por tipo de IVA (recargo de equivalencia), en la fila de su tipo.
 
 ## Reglas
 

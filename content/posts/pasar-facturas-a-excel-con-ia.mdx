@@ -69,7 +69,7 @@ No hace falta inventarse las columnas. El [Reglamento de facturación](https://w
 | Proveedor y NIF | Tal cual, sin espacios ni guiones | Un dígito cambiado no se ve a simple vista |
 | N.º factura | Con su serie, letra a letra | Sirve para detectar duplicadas |
 | Base, tipo de IVA y cuota | Una fila por cada tipo | Dos tipos en una factura son dos filas |
-| Retención | La de IRPF, en positivo | Solo si la factura la lleva |
+| Retención | La de IRPF, en positivo | Solo si la factura la lleva, y en una sola fila |
 | Otros importes | Recargo de equivalencia, suplidos | Lo que suma al total fuera de la base |
 | Total factura | El de la factura, repetido en cada fila | La plantilla suma las filas y lo compara |
 | Nota IA | Lo que la IA no ha podido leer | Es tu lista de lo que mirar |
@@ -93,7 +93,8 @@ Reglas de formato:
 - NIF proveedor: sin espacios, puntos ni guiones.
 - N.º factura: con su serie, copiado letra a letra.
 - Importes: solo el número, con coma decimal, sin punto de miles y sin símbolo de euro.
-- Retención: el importe de la retención de IRPF en positivo; 0 si no la lleva.
+- Retención: el importe de la retención de IRPF en positivo; 0 si no la lleva. Si la factura
+  ocupa varias filas, solo en la primera y 0 en las demás.
 - Otros importes: recargo de equivalencia, suplidos u otros conceptos fuera de la base; 0 si no hay.
 
 Reglas de contenido:
@@ -123,7 +124,7 @@ Para pegar, selecciona la tabla en el chat, cópiala y pégala en la pestaña «
 
 Las columnas grises de la plantilla se calculan solas al pegar:
 
-- **Cuadra.** Suma base, cuota, retención y otros de todas las filas de la misma factura y lo compara con el total, con dos céntimos de margen.
+- **Cuadra.** Suma base, cuota, retención y otros de todas las filas de la misma factura y lo compara con el total, con dos céntimos de margen. Si la IA repite la misma retención en cada fila, la cuenta una sola vez.
 - **IVA.** Comprueba que la base por el tipo da la cuota. Si la IA ha leído un 10 donde pone 21, sale aquí.
 - **Duplicada.** Mismo NIF, mismo número y mismo tipo en dos filas. Pasa cuando una factura llega por correo y también en papel.
 - **NIF.** En un DNI o un NIE comprueba la letra de control, que se calcula a partir del número. En una empresa solo mira el formato. Un NIF extranjero sale como REVISAR y lo miras tú.
