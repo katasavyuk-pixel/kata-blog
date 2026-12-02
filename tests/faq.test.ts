@@ -55,4 +55,12 @@ describe('preguntas frecuentes', () => {
       }
     }
   });
+
+  test('la guía de skills cubre descargar e instalar en Claude Code', () => {
+    const post = allPosts.find((item) => item.slug === 'como-instalar-skills-en-claude');
+    assert.ok(post, 'falta el artículo de instalar skills en Claude');
+    const preguntas = post.faq.map((item) => item.q).join('\n');
+    assert.match(preguntas, /descargan las skills para Claude/, 'falta la pregunta de descargar skills para Claude');
+    assert.match(preguntas, /instala una skill en Claude Code/, 'falta la pregunta de instalar en Claude Code');
+  });
 });

@@ -192,6 +192,13 @@ export default async function ActivoPage({ params }: { params: Promise<{ id: str
             En Claude Code se llama con <code className="font-mono text-[0.9375rem] text-fg">{comandoDeSkill(item.id)}</code>;
             en cualquier agente, se activa sola cuando lo que pides encaja con lo que hace.
           </p>
+          <p>
+            Los pasos con capturas, también en la app y en otros agentes, están en{" "}
+            <Link href="/como-instalar-skills-en-claude" className={linkClass}>
+              cómo instalar skills en Claude
+            </Link>
+            .
+          </p>
           {entrada ? (
             <p>
               La primera vez, pasa antes por{" "}

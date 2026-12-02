@@ -12,6 +12,7 @@ te_llevas:
   - "Antes de instalar una ajena: lee el SKILL.md, mira qué hacen sus scripts y de dónde viene, y pruébala con datos inventados."
   - "Si publicas skills, instálalas desde cero con cada instalador antes de enlazarlas: uno puede saltarse algunas sin dar ningún error."
 date: 2026-10-16
+updated: 2026-11-30
 tema: ia-aplicada
 formato: guia
 seccion: practica
@@ -24,6 +25,10 @@ tags:
 se_resuelve_con:
   - empezar
 faq:
+  - q: "¿Cómo se descargan las skills para Claude?"
+    a: "En la app de Claude no hay una descarga aparte: se añade un repositorio desde Personalización > Plugins > Añadir marketplace > Añadir desde un repositorio, y el plugin aparece en Descubrir para instalarlo. Si lo que tienes es una skill suelta, la documentación de Anthropic dice que se sube en un ZIP desde Personalización > Skills; ese camino no lo he probado. En Claude Code y en otros agentes, los comandos copian las skills a tu equipo."
+  - q: "¿Cómo se instala una skill en Claude Code?"
+    a: "Con dos comandos, dentro de una sesión: /plugin marketplace add propietario/repositorio y /plugin install plugin@marketplace. Fuera de una sesión son las mismas órdenes, con claude plugin delante. Lo comprobé el 16 de octubre de 2026 con Claude Code 2.1.300. Una skill suelta también se puede copiar a ~/.claude/skills/ o a .claude/skills/ de un proyecto, o instalarse con npx skills add."
   - q: "¿Las skills de Claude son gratis?"
     a: "Instalar una skill no cuesta nada, y muchas son de código abierto. Lo que necesitas es un plan de Claude que las admita: la documentación de Anthropic dice Pro, Max, Team y Enterprise, y su artículo de ayuda incluye también el plan gratuito. Al usarlas gastan del uso de tu plan, como cualquier otra conversación."
   - q: "¿Una skill instalada en Claude Code aparece en la app de Claude?"
