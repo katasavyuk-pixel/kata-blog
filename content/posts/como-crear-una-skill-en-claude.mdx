@@ -1,0 +1,164 @@
+---
+title: "Cómo crear una skill en Claude: plantilla en español, ejemplo listo para subir y pruebas"
+seoTitle: "Cómo crear una skill en Claude, con plantilla"
+description: "Cómo crear una skill en Claude paso a paso: qué lleva el SKILL.md, cómo escribir la descripción para que se active, cómo empaquetarla y cómo probarla."
+kicker: Crear skills
+dek: "Una skill es una carpeta con instrucciones que Claude carga cuando la tarea encaja. Escribirla es fácil. Que se active cuando toca, y no invente, es lo que falla. Aquí va el método, con una de ejemplo para pymes."
+respuesta: "Para crear una skill en Claude, haz una carpeta con un SKILL.md que empiece por name y description, escribe debajo los pasos, las reglas y un ejemplo, comprime la carpeta entera en un ZIP y súbela en Customize > Skills. Después prueba peticiones que deberían activarla y otras que no."
+te_llevas:
+  - "La descripción es lo único que Claude lee antes de decidir si carga la skill: qué hace, de qué parte y con qué palabras se pide."
+  - "El ZIP lleva la carpeta dentro, y la carpeta se llama igual que el campo name. Si no, la skill no carga."
+  - "Una skill de empresa no inventa: si falta un precio o un dato, lo marca para que una persona lo revise."
+date: 2026-12-03
+tema: ia-aplicada
+formato: guia
+seccion: practica
+tags:
+  - skills
+  - claude
+  - plantillas
+  - presupuestos
+cta_inline:
+  gancho: "¿Quieres la plantilla de skill en español y la skill de presupuestos lista para subir? Apúntate a la lista"
+  promesa: "Deja tu correo y te mando la plantilla, la skill de ejemplo en ZIP y las doce comprobaciones. Entras en la Newsletter de NBI: como mucho, un correo a la semana."
+faq:
+  - q: "¿Necesito saber programar para crear una skill en Claude?"
+    a: "No. La skill más sencilla es un solo fichero de texto, el SKILL.md, con un nombre, una descripción y unas instrucciones escritas en lenguaje normal. Los scripts son opcionales: la documentación de Anthropic recomienda empezar solo con instrucciones y añadir código cuando un paso lo necesite, por ejemplo para hacer cuentas."
+  - q: "¿En qué planes de Claude se pueden crear skills?"
+    a: "Según la ayuda de Anthropic, consultada el 2 de diciembre de 2026, las skills están en los planes Free, Pro, Max, Ultra, Team y Enterprise, y necesitan la ejecución de código activada en los ajustes. En Team y Enterprise, además, se pueden compartir con el resto de la organización."
+  - q: "¿Cuántos caracteres puede tener la descripción de una skill?"
+    a: "Las dos fuentes de Anthropic no coinciden. La documentación de skills y la especificación Agent Skills admiten hasta 1.024 caracteres; el artículo de ayuda de Claude habla de 200 como mucho. Para no tener problemas, quédate por debajo de 200: obliga además a decir solo lo que importa."
+  - q: "¿Puede Claude escribirme la skill?"
+    a: "Sí. Anthropic tiene una skill que se llama skill-creator: le pides que la use, te hace preguntas, redacta la skill y la prueba contigo. En Cowork, en Mac y en algunos planes, también se puede grabar la pantalla mientras haces la tarea y Claude propone la skill. En los dos casos, lee lo que te propone antes de guardarlo."
+  - q: "¿Qué diferencia hay entre una skill y las instrucciones de un proyecto?"
+    a: "Las instrucciones de un proyecto o tus preferencias se aplican a todas las conversaciones de ese sitio. Una skill solo se carga cuando la tarea encaja con su descripción. Según la documentación de Anthropic, lo que quieres en cada conversación va en las preferencias o el proyecto, y una tarea concreta que repites, en una skill."
+  - q: "¿Es seguro meter datos de mi empresa en una skill?"
+    a: "Mete solo lo que la tarea necesita, como tu tarifa o tu formato de presupuesto. Nunca contraseñas ni claves: Anthropic avisa de que cualquiera con quien compartas la skill recibe todos sus ficheros. Si la skill tiene que entrar en otro servicio, eso se hace con un conector, en el que cada persona entra con su propia cuenta."
+cover: /covers/como-crear-una-skill-en-claude.webp
+coverAlt: "Portada: «Cómo crear una skill en Claude que se active cuando toca», con el SKILL.md de una skill de presupuestos de ejemplo y su archivo ZIP."
+draft: false
+premium: false
+---
+
+Cada vez que pides un presupuesto a Claude le repites lo mismo: usa mi tarifa, no inventes precios, ponlo en este formato, dime qué falta. Cómo crear una skill en Claude es la forma de escribirlo una vez y que lo aplique solo cuando toca. Una skill es una carpeta con un fichero de instrucciones, el `SKILL.md`, que Claude carga cuando lo que pides encaja con su descripción.
+
+Si lo que buscas es instalar una skill que ya existe, eso lo cuento en [cómo instalar skills en Claude](/blog/como-instalar-skills-en-claude). Aquí va lo otro: escribir la tuya. Lo que cito sale de la [documentación de Anthropic para crear skills](https://claude.com/docs/skills/how-to), de su [artículo de ayuda](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) y de la [especificación Agent Skills](https://agentskills.io/specification), consultados el 2 de diciembre de 2026. La skill de ejemplo la he escrito yo y la he pasado por el validador oficial de la especificación. La subida a la app la cuento según la documentación.
+
+## ¿Qué tarea merece una skill?
+
+La que repites y quieres que salga igual cada vez. Anthropic pone de ejemplo un formato de informe, una lista de revisión o un procedimiento de varios pasos: tareas en las que te ves corrigiendo a Claude con las mismas frases.
+
+No hace falta una skill para:
+
+- **Una tarea que haces una vez.** Pídela en la conversación.
+- **Datos en vivo de otro programa.** Eso es un conector. La skill puede decirle a Claude cómo usarlo, pero no entra sola en ningún sitio.
+- **Algo que quieres en todas las conversaciones**, como el tono de tu empresa. Eso va en tus preferencias o en las instrucciones de un proyecto.
+
+Antes de abrir nada, escribe la tarea en una frase y cómo es un buen resultado. Esa frase será la descripción. Lo demás, las instrucciones.
+
+## Qué lleva una skill por dentro
+
+<figure>
+  <img src="/blog/capturas/como-crear-una-skill-en-claude/anatomia-de-una-skill.webp" width="1440" height="705" loading="lazy" alt="A la izquierda, la carpeta preparar-presupuesto con SKILL.md, references/tarifa.md y assets/plantilla-presupuesto.md. A la derecha, tres niveles: Claude lee siempre el nombre y la descripción, el SKILL.md entero si la tarea encaja, y references y assets solo si un paso lo pide." />
+  <figcaption>Claude no se lee la skill entera al empezar. Por eso la descripción decide casi todo.</figcaption>
+</figure>
+
+El único fichero obligatorio es `SKILL.md`. Empieza con dos campos entre líneas de tres guiones:
+
+- **name**: minúsculas, números y guiones, hasta 64 caracteres. Tiene que ser igual que el nombre de la carpeta.
+- **description**: qué hace la skill y cuándo usarla.
+
+Debajo van las instrucciones, en texto normal: pasos, reglas, un ejemplo de entrada y de salida. Anthropic pide que el `SKILL.md` no pase de 500 líneas. Lo largo va aparte, en carpetas opcionales:
+
+- `references/`: lo que Claude consulta solo en un paso concreto. En el ejemplo, tu tarifa.
+- `assets/`: plantillas que rellena. En el ejemplo, el formato del presupuesto.
+- `scripts/`: programas que ejecuta, para lo que sale mejor con código que con instrucciones.
+
+Nombra cada fichero en el paso donde hace falta («abre `references/tarifa.md`»). Así Claude sabe cuándo abrirlo.
+
+## La descripción: lo que decide si se activa
+
+De cada skill, Claude solo ve el nombre y la descripción hasta que decide cargarla. Una descripción vaga hace que no se active nunca, aunque las instrucciones sean buenas. La documentación pide decir cuándo se aplica y usar las palabras con las que alguien pediría esa tarea.
+
+<figure>
+  <img src="/blog/capturas/como-crear-una-skill-en-claude/descripcion-vaga-o-concreta.webp" width="1440" height="782" loading="lazy" alt="Dos tarjetas. La vaga dice «Ayuda con presupuestos» y le falta qué prepara, de qué parte y las palabras con que se pide. La concreta dice qué prepara, a partir de qué y con qué tarifa, y que se use cuando pidan un presupuesto, una oferta o una cotización." />
+  <figcaption>La concreta tiene 198 caracteres y dice qué hace, de qué parte y cuándo.</figcaption>
+</figure>
+
+Sobre la longitud, las fuentes de Anthropic no coinciden: la documentación y la especificación admiten 1.024 caracteres, y el artículo de ayuda dice 200 como mucho. Yo me quedo por debajo de 200.
+
+## La skill de ejemplo, completa
+
+Esta es una skill para preparar el borrador de un presupuesto. La he elegido porque es una tarea que casi cualquier pyme repite y donde un precio inventado sale caro:
+
+```markdown
+---
+name: preparar-presupuesto
+description: Prepara el borrador de un presupuesto para un cliente a partir de notas, un correo o un audio transcrito, con la tarifa de la empresa. Úsala cuando pidan un presupuesto, una oferta o una cotización.
+---
+
+# Preparar presupuesto
+
+Preparas el BORRADOR de un presupuesto. No lo envías. Una persona de la empresa lo revisa y decide.
+
+## Pasos
+
+1. Lee lo que te pasan (notas, correo, transcripción) y apunta: cliente, qué pide, cantidades, plazos y cualquier condición.
+2. Abre `references/tarifa.md`. Usa SOLO los precios que estén ahí. Si un servicio o material no aparece, escribe [FALTA PRECIO] en esa línea. Nunca inventes ni estimes un precio.
+3. Si falta un dato del cliente o de la petición (cantidad, medida, dirección de la obra, fecha), escribe [PREGUNTAR: ...] con la pregunta concreta. No lo supongas.
+4. Rellena `assets/plantilla-presupuesto.md`, una línea por concepto: descripción, cantidad, precio unitario e importe.
+5. Calcula importes, base, IVA y total con la herramienta de código si la tienes disponible, no de cabeza. El tipo de IVA es el que diga la tarifa para cada concepto.
+6. Al final, añade la sección «Para revisar antes de enviar» con la lista de todo lo marcado [FALTA PRECIO] o [PREGUNTAR], y cualquier cosa de la petición que no hayas sabido encajar.
+
+## Reglas
+
+- No prometas plazos, descuentos ni condiciones que no estén en `references/tarifa.md` o en la petición.
+- No añadas conceptos que el cliente no ha pedido. Si crees que falta algo, ponlo en «Para revisar antes de enviar», no en el presupuesto.
+- Escribe en español de España, con tuteo o usted según como escriba el cliente.
+- Si la petición no es un presupuesto, no uses esta skill.
+```
+
+En el archivo completo, el `SKILL.md` termina con un ejemplo de entrada y de salida, que es lo que la documentación recomienda para que Claude sepa cómo es un buen resultado. Junto a él van dos ficheros: `references/tarifa.md`, con una tarifa inventada que tienes que cambiar por la tuya, y `assets/plantilla-presupuesto.md`, con el formato.
+
+Fíjate en tres decisiones, porque son las que separan una skill de empresa de un prompt largo:
+
+1. **Solo usa tus datos.** Los precios salen de la tarifa, no de lo que el modelo crea que vale algo.
+2. **Marca lo que no sabe.** [FALTA PRECIO] y [PREGUNTAR] te dicen dónde mirar, en vez de esconder el hueco.
+3. **No envía.** Prepara un borrador y termina con la lista de lo que tiene que revisar una persona.
+
+## Empaquetar y subir la skill
+
+Claude recibe la skill en un ZIP, y aquí está el fallo más común: el ZIP tiene que llevar la carpeta dentro, no los ficheros sueltos. Claude busca `preparar-presupuesto/SKILL.md`. En Mac o Linux, desde la carpeta que contiene la de la skill:
+
+```bash
+zip -r preparar-presupuesto.zip preparar-presupuesto/
+unzip -l preparar-presupuesto.zip
+```
+
+La segunda línea lista el contenido. Todo tiene que empezar por `preparar-presupuesto/`. En Windows, haz clic derecho sobre la carpeta, no sobre los ficheros de dentro, y comprímela.
+
+<figure>
+  <img src="/blog/capturas/como-crear-una-skill-en-claude/tres-fallos-skill.webp" width="1440" height="787" loading="lazy" alt="Tres tarjetas con un ejemplo mal y otro bien: el ZIP con el SKILL.md suelto frente al ZIP con la carpeta dentro; una carpeta llamada distinto que el campo name frente a los dos iguales; y una descripción que empieza por corchete o lleva dos puntos y espacio frente a una descripción limpia." />
+  <figcaption>Tres errores que impiden que una skill cargue.</figcaption>
+</figure>
+
+El tercero lo comprobé con el validador de la especificación, `skills-ref` 0.1.0: una descripción que empieza por corchete, como «[Qué hace]», o que lleva dos puntos seguidos de un espacio, como «Presupuestos: úsala…», rompe la cabecera y la skill no es válida. Si necesitas esos signos, pon la descripción entre comillas.
+
+Para subirla, según la ayuda de Anthropic, en la interfaz en inglés: **Customize**, apartado **Skills**, botón **+**, **Create skill** y **Upload a skill**. Antes, comprueba dos cosas que pide la misma ayuda: que tu plan admite skills y que tienes activada la ejecución de código en los ajustes. Si usas Claude Code, puedes probarla sin subir nada: copia la carpeta en `~/.claude/skills/` y escribe `/preparar-presupuesto`.
+
+## Las pruebas antes de usarla de verdad
+
+Que la skill suba no quiere decir que funcione. Haz estas pruebas, con datos inventados:
+
+1. **Tres peticiones que deberían activarla**, escritas de forma distinta: «hazme un presupuesto para…», «prepara una oferta…», «cuánto le cobro a…». Mira en el razonamiento de Claude si la carga.
+2. **Dos peticiones parecidas que no deberían**, como «resume este correo de un cliente». No debe cargarse.
+3. **Una petición con un servicio que no está en tu tarifa.** Tiene que salir [FALTA PRECIO], no un precio.
+4. **Una petición sin la cantidad.** Tiene que salir [PREGUNTAR], no una cantidad supuesta.
+
+Si no se activa cuando toca, cambia la descripción, no las instrucciones. Si se activa pero inventa, refuerza la regla que ha fallado y repite todas las pruebas, no solo la que fallaba. Para ir más allá, Anthropic tiene la skill `skill-creator`, que compara las respuestas de Claude con y sin tu skill.
+
+## Antes de crear diez
+
+Empieza por una sola tarea, la que más repites, y úsala unas semanas. Anthropic recomienda skills pequeñas y centradas en una tarea: varias pequeñas se combinan mejor que una que lo hace todo. Y una regla mía para cualquier skill de empresa: si sale hacia un cliente, la lee una persona antes.
+
+Si te quieres llevar la plantilla de skill en español, la skill de presupuestos en un ZIP listo para subir y las doce comprobaciones en un archivo, apúntate a la lista de aquí abajo y te lo mando.
