@@ -5,8 +5,9 @@
  * profile. Extended again on 2026-11-27 with posts from 2026-11-24 to
  * 2026-11-26, also from Buffer's record of his profile. Extended again on
  * 2026-12-01 with posts from 2026-11-27 and 2026-11-30, also from Buffer's
- * record of his profile. Shown as cards in
- * the site's own style, never the LinkedIn iframe:
+ * record of his profile. Extended again on 2026-12-04 with posts from
+ * 2026-12-01 to 2026-12-03, also from Buffer's record of his profile. Shown
+ * as cards in the site's own style, never the LinkedIn iframe:
  * the embed sets LinkedIn's cookies before anyone clicks, and it cannot take
  * the brand's type or colour.
  *
@@ -33,6 +34,27 @@ export type PublicacionLinkedIn = {
 };
 
 export const PUBLICACIONES_LINKEDIN: readonly PublicacionLinkedIn[] = [
+  {
+    urn: "share",
+    id: "7534172245733339136",
+    fecha: "2026-12-03",
+    extracto:
+      "Cada vez que baja el precio de un modelo escucho lo mismo: «ya es barato usar IA». Es verdad. Y es una verdad a medias. Lo que baja es el precio de una llamada. Lo que no baja solo es el coste de que el proceso termine bien. Ese coste no desaparece: cambia de sitio. Mi opinión: comparar dos modelos en una tabla de precios es la parte fácil y la que menos me dice. La pregunta que me importa es otra: ¿cuánto cuesta completar bien un caso, desde que entra hasta que alguien lo confirma?",
+  },
+  {
+    urn: "share",
+    id: "7533809729047818240",
+    fecha: "2026-12-02",
+    extracto:
+      "Pasar facturas a Excel con IA es fácil. Lo difícil es fiarte de la tabla que te devuelve. La IA puede leer un 1 como un 7, juntar dos tipos de IVA en una fila o poner un total que no está en la factura. Y la tabla parece perfecta. Ese es el peligro. Mi opinión: la parte buena no es que la IA teclee por ti. Es que te diga dónde tiene dudas. Una IA que rellena huecos con algo creíble me da más miedo que una que deja la casilla marcada.",
+  },
+  {
+    urn: "share",
+    id: "7533447347016597504",
+    fecha: "2026-12-01",
+    extracto:
+      "Lo que más me preocupa de la IA no es que se equivoque. Es que se equivoca con total seguridad. Suena igual de convincente cuando acierta que cuando se lo inventa. Así que el tono no me sirve para decidir si me fío. Mi opinión: la segunda es la que más pereza da y la que más disgustos evita. Y ninguna de las tres quita el riesgo del todo: lo baja. Por eso, en cualquier sistema que monto, lo dudoso lo revisa una persona antes de salir.",
+  },
   {
     urn: "share",
     id: "7533084933993607169",
