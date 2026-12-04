@@ -21,7 +21,6 @@
  */
 
 import { IMAGEN_OG_POR_DEFECTO, ORGANIZACION, PERSONA, siteConfig } from "@/config/site";
-import { FORMATO_AUTOMATICO } from "@/config/taxonomy";
 import { esRutaDeArticulo } from "@/config/rutas";
 
 type Json = Record<string, unknown>;
@@ -97,7 +96,7 @@ export function jsonLdScript(data: Json | Json[]): string {
  * `TechArticle` for lessons, systems and tests, `BlogPosting` otherwise.
  *
  * TechArticle is the honest type for a piece whose body is a runnable
- * explanation with code and interactive widgets; a radar edition or a note is
+ * explanation with code and interactive widgets; a note is
  * not that. The rest are posts of this blog (`BlogPosting`, 17-oct-2026; it
  * was `Article`), and a post is `isPartOf` the Blog node of /blog.
  *
@@ -127,10 +126,6 @@ export function articleJsonLd(post: {
   tags: string[];
   permalink: string;
   metadata: { wordCount?: number };
-  /** Lead news articles declare the story they are based on. */
-  fuente_url?: string;
-  fuente_titulo?: string;
-  fuente_medio?: string;
   cover?: { src: string; width: number; height: number };
   coverAlt?: string;
 }): Json {
@@ -164,22 +159,10 @@ export function articleJsonLd(post: {
       ? { wordCount: post.metadata.wordCount }
       : {}),
     ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
-    ...(post.formato === FORMATO_AUTOMATICO ? {} : { author: personRef() }),
-    publisher: post.formato === FORMATO_AUTOMATICO ? personRef() : organizationRef(),
+    author: personRef(),
+    publisher: organizationRef(),
     mainEntityOfPage: url,
     url,
-    ...(post.fuente_url
-      ? {
-          isBasedOn: {
-            "@type": "CreativeWork",
-            url: post.fuente_url,
-            ...(post.fuente_titulo ? { name: post.fuente_titulo } : {}),
-            ...(post.fuente_medio
-              ? { publisher: { "@type": "Organization", name: post.fuente_medio } }
-              : {}),
-          },
-        }
-      : {}),
   };
 }
 

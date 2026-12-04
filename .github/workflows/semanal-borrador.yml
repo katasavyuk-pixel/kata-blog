@@ -1,7 +1,7 @@
 # Weekly edition — open the draft's pull request.
 #
-# Thursday morning: `npm run semanal` gathers the week's daily editions, the
-# lead articles and the build log into content/newsletters/<AAAA-sNN>.md with
+# Thursday morning: `npm run semanal` gathers the week's build log (the daily
+# news left this blog on 27-nov-2026) into content/newsletters/<AAAA-sNN>.md with
 # `draft: true` (scripts/radar/weekly-draft.ts, no model involved), and this job
 # opens a PR with it. Kata writes «Lo importante» (or asks for it from his phone),
 # approves, merges and sends from /panel. Nothing here

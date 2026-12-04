@@ -26,7 +26,6 @@ describe('las páginas por sector', () => {
     const hostel = getPostsBySector('hosteleria').map((p) => p.slug);
     assert.ok(hostel.includes('como-hice-maitreai'));
     assert.ok(hostel.includes('maitreai-geo'));
-    assert.ok(!getPostsBySector('inmobiliarias').some((p) => p.formato === 'radar'));
   });
 
   test('las etiquetas de sector van a la página del sector, no al tag noindex', () => {

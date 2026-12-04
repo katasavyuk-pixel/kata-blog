@@ -9,10 +9,7 @@ import { transformerNotationDiff } from "@shikijs/transformers";
 // Relative, not "@/": velite compiles this config in its own esbuild pass and
 // does not read the tsconfig path aliases.
 import { FORMATO_KEYS, SECCION_KEYS, TEMA_KEYS } from "./src/config/taxonomy";
-import { MIN_SOURCE_WORDS } from "./src/config/noticias";
 import { ENLACE_BITACORA, PROYECTO_KEYS, TIPO_ENTRADA_KEYS } from "./src/config/bitacora";
-import { perspectivasDe } from "./src/lib/impacto";
-import { parseNovedades } from "./src/lib/novedades";
 
 const posts = defineCollection({
   name: "Post",
@@ -60,34 +57,13 @@ const posts = defineCollection({
           promesa: s.string().max(220),
         })
         .optional(),
-      // Daily lead article of /noticias (`noticia-AAAA-MM-DD`). Flat scalars on
-      // purpose: scripts/radar/article-gate.mjs reads the same fields without a
-      // YAML parser. The `.refine` below makes the build fail if a lead article
-      // lacks its source metadata, whatever wrote it.
-      protagonista: s.boolean().default(false),
-      destacada: s.boolean().default(false),
-      importancia: s.number().int().min(0).max(100).optional(),
-      impacto_interactivo: s.boolean().default(false),
-      relevancia: s.enum(["ia", "trabajo", "negocio", "economia"]).optional(),
-      fuente_titulo: s.string().max(300).optional(),
-      fuente_url: s.string().url().optional(),
-      fuente_medio: s.string().max(80).optional(),
-      fuente_fecha: s.isodate().optional(),
-      fuente_palabras: s.number().int().optional(),
-      fuentes_apoyo: s.array(s.string().url()).default([]),
-      // An automated piece (`formato: radar`) that a person has read and signed
-      // off. Only then does it enter the index and the sitemap (`esIndexable`,
-      // src/lib/posts.ts). Set by hand: the pipeline strips it and both gates
-      // reject it, so the writing model can never claim a review that did not
-      // happen.
-      revisado: s.boolean().default(false),
       // Questions a reader actually asks, answered in plain text. The page shows
       // them as written and emits the same words as FAQPage (src/lib/jsonld.ts).
       faq: s
         .array(s.object({ q: s.string().max(160), a: s.string().max(600) }))
         .default([]),
       // How a hand-written piece connects to the rest of the site, declared once
-      // and here: `a_raiz_de` names the posts (usually news) that prompted it,
+      // and here: `a_raiz_de` names the posts that prompted it,
       // `se_resuelve_con` the catalogue items (ids of config/library.ts) that
       // deal with it. The inverse links are derived, never written
       // (src/lib/relaciones.ts), and a reference to something that does not
@@ -101,9 +77,6 @@ const posts = defineCollection({
       metadata: s.metadata(), // { readingTime, wordCount }
       excerpt: s.excerpt(),
       content: s.mdx(),
-      // The source text, only so the transform below can read two things out
-      // of it. It is dropped there: nothing ships the raw file.
-      raw: s.raw(),
     })
     .refine(
       (data) => data.draft || data.premium || Boolean(data.cover),
@@ -113,45 +86,9 @@ const posts = defineCollection({
       (data) => !data.cover || Boolean(data.coverAlt?.trim()),
       { message: "A cover image needs alternative text", path: ["coverAlt"] },
     )
-    .refine(
-      (data) =>
-        !data.protagonista ||
-        Boolean(
-          data.relevancia &&
-            data.fuente_titulo?.trim() &&
-            data.fuente_medio?.trim() &&
-            data.fuente_url?.startsWith("https://") &&
-            data.fuente_fecha &&
-            (data.fuente_palabras ?? 0) >= MIN_SOURCE_WORDS &&
-            data.formato === "radar",
-        ),
-      {
-        message:
-          "A lead article needs relevancia, an https fuente_url, fuente_titulo, fuente_medio, fuente_fecha and fuente_palabras >= MIN_SOURCE_WORDS",
-        path: ["protagonista"],
-      },
-    )
-    .refine(
-      (data) => !data.protagonista || data.impacto_interactivo,
-      {
-        message: "A lead article needs the interactive impact explorer",
-        path: ["impacto_interactivo"],
-      },
-    )
-    .transform(({ raw, ...data }) => {
+    .transform((data) => {
       const slug = data.path.replace(/^posts\//, "");
-      const automatico = data.formato === "radar";
-      return {
-        ...data,
-        slug,
-        permalink: `/${slug}`,
-        // What a news piece carries in its body rather than in its frontmatter,
-        // read here so a page never has to open the file: the home revalidates
-        // at runtime, where content/posts is not guaranteed to exist. Same
-        // readers as the gates (src/lib/novedades.ts, src/lib/impacto.ts).
-        novedades: automatico && !data.protagonista ? parseNovedades(raw) : [],
-        lecturas: automatico && data.protagonista ? perspectivasDe(raw) : null,
-      };
+      return { ...data, slug, permalink: `/${slug}` };
     }),
 });
 

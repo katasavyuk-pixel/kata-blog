@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { GUIAS_NBI, PUENTE_POR_POST, puenteDe } from '@/config/puentes';
-import { allPosts, esAutomatico, esIndexable } from '@/lib/posts';
+import { allPosts } from '@/lib/posts';
 
 /**
  * Cada artículo sigue en una guía de ianexora.com (brief del 17-oct-2026), y
@@ -15,8 +15,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const source = (file: string) => readFileSync(join(root, file), 'utf8');
 
 describe('los puentes a ianexora.com', () => {
-  test('cada artículo escrito a mano e indexable tiene el suyo', () => {
-    for (const post of allPosts.filter((p) => esIndexable(p) && !esAutomatico(p))) {
+  test('cada artículo tiene el suyo', () => {
+    for (const post of allPosts) {
       assert.ok(PUENTE_POR_POST[post.slug], `${post.slug} no tiene puente.`);
     }
   });

@@ -10,7 +10,6 @@ import { YouTubeEmbed } from "@/components/mdx/widgets/youtube-embed";
 import { ReadingProgress } from "@/components/blog/reading-progress";
 import { CopyCode } from "@/components/blog/copy-code";
 import { ShareButtons } from "@/components/blog/share-buttons";
-import { FuentesNoticia } from "@/components/blog/fuentes-noticia";
 import { ArticleClosing } from "@/components/blog/article-closing";
 import { Faq } from "@/components/blog/faq";
 import { PuenteNbi } from "@/components/blog/puente-nbi";
@@ -23,11 +22,10 @@ import { fichaForPost } from "@/lib/library";
 import { CourseProgressMarker } from "@/components/course/course-progress-marker";
 import { JsonLd } from "@/components/ui/json-ld";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, organizationJsonLd, personJsonLd } from "@/lib/jsonld";
-import { allPosts, esAutomatico, estanteDe, getPost, tienePaginaViva } from "@/lib/posts";
+import { allPosts, estanteDe, getPost, tienePaginaViva } from "@/lib/posts";
 import { metadataDePost } from "@/lib/seo";
 import { relacionesDe } from "@/lib/relaciones";
 import { siteConfig } from "@/config/site";
-import { COMO_SE_HACE_HREF, FIRMA_AUTOMATICA, etiquetaIa } from "@/config/noticias";
 import { ESTANTES, FORMATOS, RUTA_POR_ESTANTE, tagHref } from "@/config/taxonomy";
 import { COURSE_SLUGS } from "@/config/course";
 import { ctaInlineFor } from "@/config/cta-inline";
@@ -71,8 +69,7 @@ export default async function PostPage({
 
   const fullUrl = `${siteConfig.url}${post.permalink}`;
   // A piece hangs from the page of its shelf (RUTA_POR_ESTANTE): a system from
-  // /sistemas, a lesson from the course, a news edition from /noticias — the
-  // archive does not even list those. A shelf with no page of its own is a
+  // /sistemas, a lesson from the course. A shelf with no page of its own is a
   // filter of the archive, and so is one whose page is still empty.
   const estante = estanteDe(post);
   const parent = tienePaginaViva(estante)
@@ -87,7 +84,6 @@ export default async function PostPage({
   // The progress gauge earns its place on long reads and on essays with
   // pieces (which run long on screen even when the word count is short).
   const showProgress = readingMinutes >= 6 || CON_PIEZA.test(post.content);
-  const automatico = esAutomatico(post);
 
   return (
     <Container className="pb-10 pt-8 sm:pb-16 sm:pt-11">
@@ -117,22 +113,10 @@ export default async function PostPage({
               used to have a row of its own and kept the first paragraph below
               a laptop's fold. */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-[0.9375rem] text-muted">
-            {automatico ? (
-              // No portrait and no name: nobody wrote this. What signs it is
-              // the system, with the disclosure next to it and the method one
-              // click away.
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <Link href={COMO_SE_HACE_HREF} className="text-fg underline decoration-border underline-offset-[0.18em] hover:text-accent-ink">
-                  {FIRMA_AUTOMATICA}
-                </Link>
-                {etiquetaIa(post) ? <span className="text-[0.8125rem]">{etiquetaIa(post)}</span> : null}
-              </span>
-            ) : (
-              <a href={siteConfig.author.profileUrl} className="inline-flex items-center gap-2.5 font-semibold text-fg hover:text-accent-ink">
-                <RetratoMini size={32} decorative />
-                {siteConfig.author.name}
-              </a>
-            )}
+            <a href={siteConfig.author.profileUrl} className="inline-flex items-center gap-2.5 font-semibold text-fg hover:text-accent-ink">
+              <RetratoMini size={32} decorative />
+              {siteConfig.author.name}
+            </a>
             <Link href={parent.path} className="font-semibold text-accent-ink hover:underline">
               {FORMATOS[post.formato]}
             </Link>
@@ -179,10 +163,6 @@ export default async function PostPage({
             </section>
           ) : null}
         </header>
-
-        <div className="mx-auto max-w-[66ch]">
-          <FuentesNoticia post={post} />
-        </div>
 
         {post.youtubeId ? (
           <div className="mx-auto max-w-[66ch]">

@@ -1,10 +1,5 @@
 import { posts, type Post } from "#site/content";
-import {
-  ESTANTE_POR_FORMATO,
-  FORMATO_AUTOMATICO,
-  RUTA_POR_ESTANTE,
-  type Estante,
-} from "@/config/taxonomy";
+import { ESTANTE_POR_FORMATO, RUTA_POR_ESTANTE, type Estante } from "@/config/taxonomy";
 import { SECTOR_KEYS, sectorDeEtiqueta, type Sector } from "@/config/sectores";
 
 export type { Post };
@@ -42,50 +37,12 @@ export function estanteDe(post: Pick<Post, "formato">): Estante {
 }
 
 /**
- * Written by the news system, not by a person: the daily edition and its lead
- * article. `formato` is the only test, as everywhere else.
+ * Everything written by hand: the archive, the main feed, the home. Since the
+ * daily news left (27-nov-2026) that is every public post; the name stays
+ * because the surfaces that list "the editorial posts" read it.
  */
-export function esAutomatico(post: Pick<Post, "formato">): boolean {
-  return post.formato === FORMATO_AUTOMATICO;
-}
-
-/**
- * Whether a post belongs in the search index and the sitemap.
- *
- * Everything written by hand does. An automated piece does not until a person
- * has reviewed it (`revisado`): it is a reading service for whoever is already
- * here, and several hundred unreviewed machine-written pages a year next to a
- * few dozen hand-written ones is what Google's scaled-content policy describes.
- * The page stays reachable and `follow`ed — only `index` changes.
- */
-export function esIndexable(post: Pick<Post, "formato" | "revisado">): boolean {
-  return !esAutomatico(post) || post.revisado;
-}
-
-/**
- * The automated daily editions, newest first. `formato` is the only test: the
- * `radar` tag is free text an edition can lose, and `seccion` is legacy.
- */
-export function getNoticias(): Post[] {
-  return allPosts.filter((post) => post.formato === "radar");
-}
-
-/**
- * The brief daily roundups only (`noticias-AAAA-MM-DD`), newest first. The home
- * strip and the cadence label count these; lead articles are not editions.
- */
-export function getEdiciones(): Post[] {
-  return getNoticias().filter((post) => !post.protagonista);
-}
-
-/** Lead articles (`noticia-AAAA-MM-DD`), newest first. Same shelf, same feed. */
-export function getArticulosNoticia(): Post[] {
-  return getNoticias().filter((post) => post.protagonista);
-}
-
-/** Everything written by hand: the archive, the main feed, the home. */
 export function getEditoriales(): Post[] {
-  return allPosts.filter((post) => post.formato !== "radar");
+  return allPosts;
 }
 
 export function getPostsByEstante(estante: Estante): Post[] {
@@ -110,9 +67,8 @@ export function tienePaginaViva(estante: Estante): boolean {
 }
 
 /**
- * Posts to keep reading after `post`: ranked by shared tags (news editions
- * excluded — they're news, not evergreen), newest first on ties, padded with
- * recent posts when tag overlap runs out.
+ * Posts to keep reading after `post`: ranked by shared tags, newest first on
+ * ties, padded with recent posts when tag overlap runs out.
  */
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
   const candidates = getEditoriales().filter((p) => p.slug !== post.slug);
@@ -134,7 +90,7 @@ export function sectorDePost(post: Pick<Post, "tags">): Sector | undefined {
   return undefined;
 }
 
-/** Published editorial posts in a sector, newest first. News editions stay out. */
+/** Published editorial posts in a sector, newest first. */
 export function getPostsBySector(sector: Sector): Post[] {
   return getEditoriales().filter((post) => sectorDePost(post) === sector);
 }

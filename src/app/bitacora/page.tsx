@@ -11,7 +11,7 @@ export const metadata: Metadata = withOpenGraph("/bitacora", {
   title: "Bitácora",
   description:
     "Lo que construyo, fecha a fecha: lanzamientos, mejoras y arreglos del blog, las skills, las noticias, el canal y MaitreAI. Cada entrada enlaza a su prueba.",
-  // Like /noticias, it advertises only its own feed.
+  // It advertises only its own feed.
   alternates: {
     canonical: "/bitacora",
     types: { "application/rss+xml": [{ url: feeds.bitacora.href, title: feeds.bitacora.title }] },

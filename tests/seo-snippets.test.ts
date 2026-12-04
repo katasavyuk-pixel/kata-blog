@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { allPosts, esIndexable } from '@/lib/posts';
+import { allPosts } from '@/lib/posts';
 import { DESCRIPCION_MAX, TITULO_MAX, metadataDePost, tituloEfectivo } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
 
@@ -21,7 +21,7 @@ const PENDIENTES_TITULO: string[] = [];
 
 const PENDIENTES_DESCRIPCION: string[] = [];
 
-const indexables = allPosts.filter(esIndexable);
+const indexables = allPosts;
 
 function comprobar(
   nombre: string,

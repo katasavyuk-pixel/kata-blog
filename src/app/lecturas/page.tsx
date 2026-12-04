@@ -21,16 +21,14 @@ export const metadata: Metadata = withOpenGraph("/lecturas", {
 
 /**
  * The archive is everything written by hand, as one stream: newest first, each
- * piece saying what it is. The automated news lives at /noticias, neither
- * listed nor linked from here (26-nov-2026, Kata: the news move to his
- * personal blog; the published ones stay live and in the sitemap).
+ * piece saying what it is. (The daily news left this blog on 27-nov-2026; they
+ * live on kataivanovych.com.)
  *
  * `?tipo=` and `?tema=` narrow the stream and `?q=` searches it; the rules are
  * in src/lib/archivo.ts. Every combination is the same page to a crawler (the
  * canonical is /blog), and the filters are links, so they work with JavaScript
  * off. The old `?estante=` still filters; `?seccion=` is read by nothing on
- * purpose (`radar` is redirected to /noticias in next.config.ts before it gets
- * here).
+ * purpose (`radar` is redirected in next.config.ts before it gets here).
  */
 type ArchiveSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -143,8 +141,6 @@ export default async function BlogIndexPage({
                 {ESTANTES[tipo.clave]}
               </Link>
             ))}
-            {/* No link to /noticias (26-nov-2026, Kata): the news stay live and
-                in the sitemap, but off the blog's menu and its archive. */}
           </nav>
           <nav aria-label="Filtrar por tema" className="mt-3 flex flex-wrap items-center gap-2">
             <span className="mr-1 w-12 font-sans text-[0.8125rem] font-semibold text-fg">Tema</span>

@@ -20,11 +20,8 @@ import { chromium } from "playwright-core";
 const RUTAS = [
   "/",
   "/blog/cuando-la-ia-se-abarata-el-coste-cambia-de-sitio",
-  "/blog/noticias-2026-10-13",
-  "/blog/noticia-2026-10-13",
   "/blog/maitreai-geo",
   "/blog",
-  "/noticias",
   "/marketplace",
   "/sistemas",
   "/herramientas",

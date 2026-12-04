@@ -5,20 +5,6 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import sitemap from '@/app/sitemap';
-import { siteConfig } from '@/config/site';
-import {
-  mesesPublicados,
-  metadataDeMes,
-  nombreDeMes,
-  semanasDelMes,
-  semanasPublicadas,
-  sinUtm,
-  tituloDeMes,
-  type EdicionEnviable,
-} from '@/lib/mensual';
-import { sentIssues } from '@/lib/newsletter-archive';
-import { DESCRIPCION_MAX, TITULO_MAX } from '@/lib/seo';
 import {
   MAX_NOTICIAS,
   MAX_POR_EJE,
@@ -32,36 +18,23 @@ import {
   idDeSemana,
   pendientes,
   rangoLegible,
-  reunir,
-  seccionDeNoticias,
   semanaHasta,
   type NoticiaSemanal,
 } from '@/lib/semanal';
 
 /**
- * La edición semanal y la página del mes.
+ * La edición semanal.
  *
- * La diaria la escribe un modelo y sale sin que nadie la lea. La semanal es lo
- * contrario: un borrador que el sistema prepara y que solo una persona puede
- * terminar. Lo que se prueba aquí es esa frontera: el borrador nunca es
- * enviable tal como sale, el envío se niega mientras quede un bloque por
- * escribir, y la página del mes solo existe con ediciones ya enviadas.
+ * Un borrador que el sistema prepara y que solo una persona puede terminar. Lo
+ * que se prueba aquí es esa frontera: el borrador nunca es enviable tal como
+ * sale y el envío se niega mientras quede un bloque por escribir. (Las
+ * noticias diarias, y con ellas la página de cada mes, salieron del blog el
+ * 27-nov-2026: el borrador ya no trae lista de noticias.)
  */
 const root = fileURLToPath(new URL('..', import.meta.url));
 const source = (file: string) => readFileSync(join(root, file), 'utf8');
 
 const SEMANA = semanaHasta('2026-10-18');
-
-const novedad = (n: number, over: Partial<{ axis: string; titular: string; url: string }> = {}) => ({
-  url: over.url ?? `https://example.com/${n}`,
-  title: `Source headline ${n}`,
-  titular: over.titular,
-  source: `Medio ${n}`,
-  axis: over.axis ?? 'ia',
-  category: 'modelos',
-  date: '2026-10-15',
-  resumen: `Resumen ${n}.`,
-});
 
 const noticia = (n: number, over: Partial<NoticiaSemanal> = {}): NoticiaSemanal => ({
   fecha: '2026-10-15',
@@ -106,54 +79,6 @@ describe('la semana', () => {
 });
 
 describe('qué entra en el borrador', () => {
-  test('cada noticia cuenta una vez, y la protagonista no se repite como breve', () => {
-    const noticias = reunir(
-      SEMANA,
-      [
-        { date: '2026-10-14', novedades: [novedad(1), novedad(2)] },
-        { date: '2026-10-16', novedades: [novedad(2), novedad(3), novedad(9, { url: 'https://fuente.example/a' })] },
-        { date: '2026-10-05', novedades: [novedad(4)] },
-      ],
-      [
-        {
-          date: '2026-10-16',
-          title: 'El artículo del día',
-          description: 'Qué cambia.',
-          permalink: '/blog/noticia-2026-10-16',
-          medio: 'Fuente',
-          fuenteUrl: 'https://fuente.example/a',
-        },
-        { date: '2026-10-01', title: 'Otra semana', description: '', permalink: '/blog/noticia-2026-10-01', medio: 'X' },
-      ],
-    );
-    assert.deepEqual(
-      noticias.map((n) => n.url),
-      ['/blog/noticia-2026-10-16', 'https://example.com/2', 'https://example.com/3', 'https://example.com/1'],
-    );
-    assert.equal(noticias[0].protagonista, true);
-  });
-
-  test('sin titular en español se usa el de la fuente, y queda dicho', () => {
-    const [sin, con] = reunir(
-      SEMANA,
-      [{ date: '2026-10-14', novedades: [novedad(1), novedad(2, { titular: 'En español' })] }],
-      [],
-    );
-    assert.deepEqual([sin.titular, sin.enEspanol], ['Source headline 1', false]);
-    assert.deepEqual([con.titular, con.enEspanol], ['En español', true]);
-  });
-
-  test('se nombra el medio, no la etiqueta de su feed', () => {
-    const medios: Record<string, string> = { 'Medio 1': 'El Medio', 'Feed AI': 'El Diario' };
-    const noticias = reunir(
-      SEMANA,
-      [{ date: '2026-10-14', novedades: [novedad(1), novedad(2)] }],
-      [{ date: '2026-10-15', title: 'T', description: 'D', permalink: '/blog/noticia-2026-10-15', medio: 'Feed AI' }],
-      (fuente) => medios[fuente] ?? fuente,
-    );
-    assert.deepEqual(noticias.map((n) => n.medio), ['El Diario', 'El Medio', 'Medio 2']);
-  });
-
   test('la lista es corta y ningún eje la llena', () => {
     const muchas = [
       ...[1, 2, 3, 4, 5].map((n) => noticia(n, { protagonista: true, eje: undefined })),
@@ -267,7 +192,7 @@ describe('el borrador', () => {
 
   test('una semana sin ediciones: lo importante sigue siendo tuyo, sin tarjeta propuesta ni lista', () => {
     const vacio = borradorSemanal({ semana: SEMANA, elegidas: [], total: 0, siteUrl: 'https://sitio.example', generado: '2026-10-19' });
-    assert.match(vacio, /\{\{LO IMPORTANTE: [^}]*No hubo ediciones diarias/);
+    assert.match(vacio, /\{\{LO IMPORTANTE: [^}]*envíala solo con el texto/);
     assert.doesNotMatch(vacio, /^(importante|construido|skill):/m);
     assert.ok(!vacio.includes(`### ${TITULO_NOTICIAS}`), 'sin noticias, no hay lista.');
   });
@@ -355,11 +280,10 @@ describe('el generador', () => {
     const borrador = readFileSync(salida, 'utf8');
     assert.match(borrador, /^issue: 2026-s42$/m);
     assert.match(borrador, /^draft: true$/m);
-    assert.ok(borrador.includes(`### ${TITULO_NOTICIAS}`));
+    // The daily news left the blog on 2026-11-27: no list, no proposed card.
+    assert.ok(!borrador.includes(`### ${TITULO_NOTICIAS}`));
+    assert.doesNotMatch(borrador, /^importante:/m);
     assert.ok(pendientes(borrador).length >= 4);
-    // Outlets, not feed labels: the week's lead articles came from the "TechCrunch AI" feed.
-    assert.doesNotMatch(borrador, /TechCrunch AI|The Guardian AI/);
-    assert.match(borrador, /fuente: TechCrunch\n/);
 
     const segundo = run();
     assert.equal(segundo.status, 1);
@@ -371,129 +295,5 @@ describe('el generador', () => {
     const tercero = run('--forzar');
     assert.equal(tercero.status, 1);
     assert.match(tercero.stderr, /ya no es un borrador/);
-  });
-});
-
-describe('la página del mes', () => {
-  // The shape Velite gives the draft's markdown.
-  const html = (campaña: string) =>
-    '<p>Hola,</p>\n<p>Entrada.</p>\n' +
-    `<h3>${TITULO_NOTICIAS}</h3>\n` +
-    `<p><strong>Un titular</strong><br>\nResumen. <a href="https://sitio.example/blog/x?utm_source=newsletter&#x26;utm_medium=email&#x26;utm_campaign=${campaña}">Leer el artículo</a></p>\n` +
-    '<p><strong>Otro</strong><br>\nResumen. <a href="https://example.com/a?id=3&#x26;utm_x=1#b">Medio</a></p>\n' +
-    '<h3>Una reflexión</h3>\n<p>…</p>';
-
-  const edicion = (issue: string, hasta: string, over: Partial<EdicionEnviable> = {}): EdicionEnviable => ({
-    issue,
-    tipo: 'semanal',
-    semana: { desde: `${semanaHasta(hasta).desde}T00:00:00.000Z`, hasta: `${hasta}T00:00:00.000Z` },
-    sent: true,
-    permalink: `/newsletter/${issue}`,
-    html: html(issue),
-    ...over,
-  });
-
-  const EDICIONES = [
-    edicion('2026-s42', '2026-10-18'),
-    edicion('2026-s44', '2026-11-01'),
-    edicion('2026-s43', '2026-10-25'),
-    edicion('2026-s45', '2026-11-08', { sent: false }),
-    edicion('2026-10-un-sistema', '2026-10-20', { tipo: 'sistema' }),
-    edicion('2026-s41', '2026-10-11', { html: '<p>Sin apartado de noticias.</p>' }),
-  ];
-
-  test('la sección de noticias es lo que hay entre su título y el siguiente', () => {
-    const seccion = seccionDeNoticias(html('2026-s42'));
-    assert.ok(seccion);
-    assert.match(seccion, /^<p><strong>Un titular<\/strong>/);
-    assert.match(seccion, /Medio<\/a><\/p>$/);
-    assert.equal(seccionDeNoticias('<h3>Otra cosa</h3><p>…</p>'), null);
-    assert.equal(seccionDeNoticias(`<h3>${TITULO_NOTICIAS}</h3>\n<h3>Vacía</h3>`), null);
-  });
-
-  test('lo importante encabeza su semana: título, el texto del editor y su enlace', () => {
-    const [semana] = semanasPublicadas([
-      edicion('2026-s46', '2026-11-15', {
-        html: `<h3>${TITULO_IMPORTANTE}</h3>\n<p>Porque sí.</p>\n${html('2026-s46').slice(html('2026-s46').indexOf('<h3>'))}`,
-        importante: { titulo: 'Lo <grande>', url: '/blog/noticia-x', fuente: 'Medio' },
-      }),
-    ]);
-    assert.match(
-      semana.noticiasHtml,
-      /^<p><strong>Lo &lt;grande&gt;<\/strong><\/p>\n<p>Porque sí\.<\/p>\n<p><a href="\/blog\/noticia-x">Leer la noticia · Medio<\/a><\/p>\n<p><strong>Un titular/,
-    );
-    const soloLoImportante = semanasPublicadas([
-      edicion('2026-s47', '2026-11-22', { html: `<h3>${TITULO_IMPORTANTE}</h3>\n<p>Algo mío.</p>` }),
-    ]);
-    assert.equal(soloLoImportante.length, 1, 'una semana con solo lo importante, sin noticias, también tiene página.');
-    assert.equal(soloLoImportante[0].noticiasHtml, '<p>Algo mío.</p>');
-  });
-
-  test('solo cuentan las semanales enviadas que traen noticias', () => {
-    assert.deepEqual(
-      semanasPublicadas(EDICIONES).map((s) => s.issue),
-      ['2026-s44', '2026-s43', '2026-s42'],
-    );
-  });
-
-  test('una semana pertenece al mes de su último día', () => {
-    assert.deepEqual(mesesPublicados(EDICIONES), ['2026-11', '2026-10']);
-    assert.deepEqual(semanasDelMes('2026-10', EDICIONES).map((s) => s.rango), ['del 19 al 25 de octubre', 'del 12 al 18 de octubre']);
-    assert.deepEqual(semanasDelMes('2026-11', EDICIONES).map((s) => s.rango), ['del 26 de octubre al 1 de noviembre']);
-    assert.deepEqual(semanasDelMes('2026-12', EDICIONES), []);
-  });
-
-  test('en la web los enlaces no dicen venir de un correo', () => {
-    const [semana] = semanasDelMes('2026-11', EDICIONES);
-    assert.doesNotMatch(semana.noticiasHtml, /utm_/);
-    assert.ok(semana.noticiasHtml.includes('href="https://sitio.example/blog/x"'));
-    assert.ok(semana.noticiasHtml.includes('href="https://example.com/a?id=3#b"'));
-    // A link with nothing to remove is left exactly as it was written.
-    for (const intacto of ['<a href="/x?a=1&amp;b=2#c">x</a>', '<a href="/x?a=1&#x26;b=2">x</a>', '<a href="https://example.com/#utm_x">x</a>']) {
-      assert.equal(sinUtm(intacto), intacto);
-    }
-    assert.equal(sinUtm('<a href="/x?utm_source=a&amp;b=2&#38;utm_medium=c">x</a>'), '<a href="/x?b=2">x</a>');
-  });
-
-  test('un mes sin edición enviada no tiene página', () => {
-    assert.equal(metadataDeMes('2026-12', EDICIONES), null);
-    assert.equal(metadataDeMes('octubre', EDICIONES), null);
-    assert.equal(nombreDeMes('2026-13'), null);
-    assert.equal(nombreDeMes('2026-1'), null);
-  });
-
-  test('el título es la búsqueda y cabe en el resultado, en cualquier mes', () => {
-    for (let m = 1; m <= 12; m += 1) {
-      const mes = `2026-${String(m).padStart(2, '0')}`;
-      const meta = metadataDeMes(mes, [edicion('x', `${mes}-15`)]);
-      assert.ok(meta, `${mes} no tiene metadatos.`);
-      const title = (meta.title as { absolute: string }).absolute;
-      assert.match(title, /^Novedades de IA de [a-z]+ 2026 /);
-      assert.ok(title.length <= TITULO_MAX, `«${title}» mide ${title.length}.`);
-      assert.ok((meta.description ?? '').length <= DESCRIPCION_MAX, `La descripción de ${mes} mide ${meta.description?.length}.`);
-      assert.equal(meta.alternates?.canonical, `/noticias/${mes}`);
-    }
-    assert.equal(tituloDeMes('octubre 2026'), 'Novedades de IA de octubre 2026: qué cambia para tu negocio');
-  });
-
-  test('la página, el sitemap y /noticias salen de la misma lista', () => {
-    const pagina = source('src/app/noticias/[mes]/page.tsx');
-    assert.match(pagina, /generateStaticParams\(\) \{\s*return mesesPublicados\(\)\.map/);
-    assert.match(pagina, /semanas\.length === 0\) notFound\(\)/);
-    assert.match(source('src/app/noticias/page.tsx'), /const meses = mesesPublicados\(\);/);
-
-    const urls = sitemap().map((entry) => entry.url);
-    const esperadas = mesesPublicados().map((mes) => `${siteConfig.url}/noticias/${mes}`);
-    assert.deepEqual(urls.filter((url) => /\/noticias\/\d{4}-\d{2}$/.test(url)), esperadas);
-  });
-
-  test('lo publicado: cada mes sale de ediciones que ya están en el archivo', () => {
-    const archivo = new Set(sentIssues.map((issue) => issue.issue));
-    for (const mes of mesesPublicados()) {
-      for (const semana of semanasDelMes(mes)) {
-        assert.ok(archivo.has(semana.issue), `${mes} enseña ${semana.issue}, que no está enviada.`);
-        assert.deepEqual(pendientes(semana.noticiasHtml), [], `${semana.issue} se publicó con un bloque sin escribir.`);
-      }
-    }
   });
 });

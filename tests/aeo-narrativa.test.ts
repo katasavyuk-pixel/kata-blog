@@ -19,9 +19,6 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const source = (file: string) => readFileSync(`${root}${file}`, 'utf8');
 
 describe('etiquetas', () => {
-  test('«radar» va a /noticias, no a una ruta que redirige', () => {
-    assert.equal(tagHref('radar'), '/noticias');
-  });
   test('el resto sigue en /blog/tag/<tag>, con la etiqueta codificada', () => {
     assert.equal(tagHref('automatización'), '/tag/automatizaci%C3%B3n');
     assert.equal(tagHref('roi'), '/tag/roi');
@@ -41,7 +38,7 @@ describe('og:url de los listados', () => {
     assert.match(String((m.openGraph as { title: string }).title), /^Archivo · /);
   });
   test('cada listado con canónica propia declara su openGraph con esa misma ruta', () => {
-    for (const ruta of ['lecturas', 'noticias', 'sistemas', 'marketplace', 'guias', 'reflexiones', 'herramientas', 'trabaja-con-nbi', 'empieza-aqui', 'newsletter', 'glosario']) {
+    for (const ruta of ['lecturas', 'sistemas', 'marketplace', 'guias', 'reflexiones', 'herramientas', 'trabaja-con-nbi', 'empieza-aqui', 'newsletter', 'glosario']) {
       const f = `src/app/${ruta}/page.tsx`;
       assert.match(source(f), new RegExp(`withOpenGraph\\("/${ruta}"`), `${f} hereda el og:url de la raíz.`);
     }

@@ -61,10 +61,9 @@ export const siteConfig = {
    * en un negocio pequeño.» On 2026-10-15 «para un negocio pequeño» became
    * «para tu negocio»: «pequeño» made the reader feel small.
    */
-  // 26-nov-2026 (Kata, 9:17): the daily news belong on his future personal
-  // blog, so the NBI blog no longer promises them. The published news stay
-  // live and indexed as they are at /noticias, just off the home, the menu
-  // and the footer.
+  // 26-nov-2026 (Kata, 9:17): the daily news belong on his personal blog, so
+  // the NBI blog no longer promises them. On 27-nov-2026 they left this blog
+  // altogether: their URLs redirect to kataivanovych.com/noticias.
   home: {
     titular: "Guías, herramientas y skills de IA para tu negocio.",
     subtitulo:
@@ -209,18 +208,13 @@ export const legalLinks = [
 ] as const;
 
 /**
- * Two feeds, so subscribing to what I write does not mean receiving an
- * automated edition every day. Titles are distinct because a feed reader shows
- * nothing else when it offers the choice.
+ * The feeds. Titles are distinct because a feed reader shows nothing else when
+ * it offers the choice.
  */
 export const feeds = {
   editorial: {
     href: "/feed.xml",
     title: `${siteConfig.name} — sistemas, notas y curso`,
-  },
-  noticias: {
-    href: "/noticias/feed.xml",
-    title: `${siteConfig.name} — Noticias de IA`,
   },
   bitacora: {
     href: "/bitacora/feed.xml",
@@ -232,15 +226,12 @@ export const feeds = {
  * The feed autodiscovery links, as an `alternates` fragment. Next merges
  * metadata shallowly per segment: a page that sets `alternates: { canonical }`
  * replaces the layout's whole `alternates`, feeds included. Every page that
- * declares its own `alternates` spreads this in (`/noticias` is the exception:
- * it advertises only its own feed, which is the only place it is offered).
+ * declares its own `alternates` spreads this in (/bitacora is the exception:
+ * it advertises only its own feed).
  */
 export const feedAlternates = {
   types: {
-    // Two feeds, two titles: a reader that autodiscovers them shows only this.
     "application/rss+xml": [
-      // The news feed is advertised only by /noticias itself (26-nov-2026,
-      // Kata: the news stay live but off the blog's surfaces).
       { url: feeds.editorial.href, title: feeds.editorial.title },
     ],
   },

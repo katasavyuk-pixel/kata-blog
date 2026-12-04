@@ -6,7 +6,7 @@ import { join, relative } from 'node:path';
 import { footerLinks, hasOwnSignupForm, navLinks } from '@/config/site';
 import { NBI_CTA } from '@/config/nbi-chrome';
 import { COURSE_SLUGS } from '@/config/course';
-import { allPosts, getEditoriales, getNoticias, getPostsByEstante } from '@/lib/posts';
+import { allPosts, getEditoriales, getPostsByEstante } from '@/lib/posts';
 
 /**
  * La arquitectura de información, comprobada donde se puede romper sin ruido.
@@ -30,17 +30,12 @@ function walk(dir: string): string[] {
 }
 
 describe('estantes', () => {
-  test('el archivo no lleva noticias y las noticias no llevan otra cosa', () => {
-    assert.equal(getEditoriales().length + getNoticias().length, allPosts.length);
+  test('el archivo es todo lo publicado, y no vuelve ninguna noticia diaria', () => {
+    // Las noticias diarias se mudaron a kataivanovych.com/noticias el 27-nov-2026.
+    assert.equal(getEditoriales().length, allPosts.length);
     for (const post of getEditoriales()) {
-      assert.notEqual(post.formato, 'radar');
-      // El bot nombra así sus ficheros: si uno aparece aquí, llegó con otro formato.
-      assert.doesNotMatch(post.slug, /^(noticias|noticia|radar)-\d{4}-\d{2}-\d{2}$/, `${post.slug} es una edición automática fuera de Noticias.`);
-    }
-    for (const post of getNoticias()) {
-      // `noticia-` es el artículo protagonista; `noticias-`/`radar-`, la edición breve.
-      assert.match(post.slug, /^(noticias|noticia|radar)-\d{4}-\d{2}-\d{2}$/, `${post.slug} tiene formato «radar» y no es una edición ni un artículo de Noticias.`);
-      assert.equal(post.protagonista, post.slug.startsWith('noticia-'), `${post.slug}: «protagonista» y el prefijo del slug no coinciden.`);
+      // El bot nombraba así sus ficheros: si uno reaparece, alguien lo resucitó.
+      assert.doesNotMatch(post.slug, /^(noticias|noticia|radar)-\d{4}-\d{2}-\d{2}$/, `${post.slug} es una edición automática: las noticias ya no viven en el blog.`);
     }
   });
 
