@@ -1,18 +1,18 @@
 ---
 # Aprobada por Kata el 2026-10-16 («publícalo»), tras repetir ese día desde cero la instalación en
 # Claude Code, `npx skills` y Codex y comprobar sus enlaces. La parte de la app es del 13 de octubre.
-title: "Cómo instalar skills en Claude: en la app, en Cowork y en Claude Code"
-seoTitle: "Cómo instalar skills en Claude, paso a paso"
-description: "Aprende cómo instalar skills en Claude desde la app, Claude Code y otros agentes: pasos probados y diferencias entre cuenta, equipo y proyecto."
+title: "Cómo instalar skills en Claude: en la app (como Impeccable) y en Claude Code"
+seoTitle: "Instalar skills en Claude: app, Impeccable y Claude Code"
+description: "En la app de Claude subes un ZIP (como Impeccable); en Claude Code instalas un plugin o copias la carpeta. Aquí van los pasos y qué revisar antes."
 kicker: Instalar
-dek: "Depende de dónde uses Claude. Dos formas van por la app, sin terminal; las otras dos son un comando. Con lo que he probado y con lo que solo sé por la documentación, dicho aparte."
-respuesta: "En la app de Claude se añade el repositorio desde Personalización > Plugins y queda en tu cuenta; en Claude Code bastan dos comandos y queda en ese equipo; para otros agentes está npx skills add. Antes de instalar la skill de otra persona, lee su SKILL.md y mira qué hacen sus scripts."
+dek: "Si te llega un ZIP, como Impeccable, se sube en la app. Si es un plugin, van dos comandos en Claude Code. Abajo va cada camino, y lo que he probado de lo que solo está en la documentación."
+respuesta: "En la app de Claude, un ZIP (como Impeccable) se sube en Personalización > Skills; un repositorio de plugins, en Personalización > Plugins. En Claude Code: dos comandos, o la carpeta en ~/.claude/skills/. Antes de activar una skill ajena, lee su SKILL.md y mira sus scripts."
 te_llevas:
-  - "En Claude Code: /plugin marketplace add propietario/repositorio y /plugin install plugin@marketplace; el marketplace puede no llamarse como en GitHub."
+  - "En la app, un ZIP (como Impeccable) se sube en Personalización > Skills; un repositorio, en Plugins. En Claude Code: /plugin marketplace add y /plugin install."
   - "Antes de instalar una ajena: lee el SKILL.md, mira qué hacen sus scripts y de dónde viene, y pruébala con datos inventados."
   - "Si publicas skills, instálalas desde cero con cada instalador antes de enlazarlas: uno puede saltarse algunas sin dar ningún error."
 date: 2026-10-16
-updated: 2026-11-30
+updated: 2026-12-07
 tema: ia-aplicada
 formato: guia
 seccion: practica
@@ -26,7 +26,7 @@ se_resuelve_con:
   - empezar
 faq:
   - q: "¿Cómo se descargan las skills para Claude?"
-    a: "En la app de Claude no hay una descarga aparte: se añade un repositorio desde Personalización > Plugins > Añadir marketplace > Añadir desde un repositorio, y el plugin aparece en Descubrir para instalarlo. Si lo que tienes es una skill suelta, la documentación de Anthropic dice que se sube en un ZIP desde Personalización > Skills; ese camino no lo he probado. En Claude Code y en otros agentes, los comandos copian las skills a tu equipo."
+    a: "En la app no hay un botón único de descarga. Si tienes una skill suelta en un ZIP, como Impeccable, la documentación de Anthropic dice que se sube desde Personalización > Skills (Customize > Skills), con +, Create skill y Upload a skill. Ese camino no lo he probado. Si lo que tienes es un repositorio de plugins, se añade desde Personalización > Plugins > Añadir marketplace > Añadir desde un repositorio, y el plugin aparece en Descubrir para instalarlo. En Claude Code y en otros agentes, los comandos copian las skills a tu equipo."
   - q: "¿Cómo se instala una skill en Claude Code?"
     a: "Con dos comandos, dentro de una sesión: /plugin marketplace add propietario/repositorio y /plugin install plugin@marketplace. Fuera de una sesión son las mismas órdenes, con claude plugin delante. Lo comprobé el 16 de octubre de 2026 con Claude Code 2.1.300. Una skill suelta también se puede copiar a ~/.claude/skills/ o a .claude/skills/ de un proyecto, o instalarse con npx skills add."
   - q: "¿Las skills de Claude son gratis?"
@@ -48,29 +48,40 @@ draft: false
 premium: false
 ---
 
-Una skill es una carpeta con instrucciones que Claude carga cuando la tarea encaja con ella. Se instala de cuatro formas: añadiendo un repositorio de plugins desde la app de Claude, subiendo un ZIP, con dos comandos en Claude Code o con `npx skills add` para cualquier agente. Cuál te toca depende de dónde uses Claude.
+Una skill es una carpeta con instrucciones que Claude carga cuando la tarea encaja con ella. Cómo se instala depende de lo que te hayan pasado y de dónde uses Claude: un ZIP suelto (como Impeccable) se sube en la app; un repositorio de plugins se añade desde la app o con dos comandos en Claude Code; una carpeta se puede copiar a mano; y para otros agentes está `npx skills add`.
 
 | Dónde usas Claude | Cómo se instala | Dónde queda disponible | ¿Lo he probado? |
 | --- | --- | --- | --- |
-| App de Claude (web o escritorio) y Cowork | Añadiendo un repositorio de plugins | En tu cuenta: chat, Cowork y Claude Code | Sí, en el chat, el 13 de octubre |
-| App de Claude, una skill suelta | Subiendo un ZIP | En tu cuenta | No. Pasos de la documentación |
-| Claude Code | Con dos comandos | En ese equipo | Sí |
+| App de Claude (web o escritorio), una skill suelta en ZIP (p. ej. Impeccable) | Subiendo el ZIP en Personalización > Skills | En tu cuenta | No. Pasos de la documentación |
+| App de Claude y Cowork, un repositorio de plugins | Añadiendo el repositorio desde Personalización > Plugins | En tu cuenta: chat, Cowork y Claude Code | Sí, en el chat, el 13 de octubre |
+| Claude Code | Con dos comandos, o copiando la carpeta | En ese equipo | Los comandos, sí; copiar la carpeta, no (documentación) |
 | Claude Code y otros agentes | Con `npx skills add` | En la carpeta del proyecto o en tu usuario | Sí |
 | Codex (de OpenAI) | Con dos comandos, del mismo repositorio | En ese equipo | Sí |
 
-Lo de la terminal lo repetí desde cero el 16 de octubre de 2026, con Claude Code 2.1.300, `skills` 1.7.2 y Codex CLI 0.162.1. Lo de la app, el 13 de octubre.
+Lo de la terminal lo repetí desde cero el 16 de octubre de 2026, con Claude Code 2.1.300, `skills` 1.7.2 y Codex CLI 0.162.1. Lo de la app (añadir un repositorio de plugins), el 13 de octubre. Subir un ZIP, como Impeccable, no lo he hecho yo: los pasos salen de la documentación de Anthropic.
 
-## ¿Qué es una skill de Claude y qué se instala exactamente?
+## ¿Cómo se instala una skill en la app de Claude, por ejemplo Impeccable?
 
-Una carpeta con un fichero `SKILL.md`. Dentro van un nombre, una descripción de una o dos frases y las instrucciones. Puede llevar además scripts, que son programas pequeños para que las cuentas las haga un programa y no el modelo, y ficheros de consulta.
+En claude.ai o en la app de escritorio, desde **Personalización**. Lo que añades ahí se guarda en tu cuenta. La documentación de Anthropic describe esos dos sitios; la app del teléfono no la he comprobado, así que no invento sus menús.
 
-Claude no se lee todas las skills al empezar. De cada una ve solo el nombre y la descripción. Cuando lo que pides encaja con una, la abre y sigue lo que dice. Por eso una skill con una descripción vaga no se activa nunca, por buena que sea por dentro. Lo explica la [documentación de Anthropic](https://claude.com/docs/skills/overview).
+Hay dos caminos. El de un ZIP suelto —el de quien busca cómo instalar Impeccable u otra skill que le ha llegado como archivo— va primero. El de un repositorio de plugins es el que sí he seguido yo.
 
-Un **plugin** es un paquete: varias skills juntas que se instalan de una vez. El formato es abierto, se llama [Agent Skills](https://agentskills.io/specification), y la misma carpeta sirve en otros asistentes que lo leen.
+### Subir un ZIP (como Impeccable)
 
-## ¿Cómo se instala una skill en la app de Claude, sin terminal?
+Este camino no lo he probado. Los nombres de menú salen de la [ayuda de Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude) y de [cómo empaquetar una skill](https://claude.com/docs/skills/how-to), con la interfaz en inglés. En la app en español pueden llamarse un poco distinto.
 
-Desde **Personalización**, en claude.ai o en la app de escritorio. Lo que añades ahí se guarda en tu cuenta. Según la [documentación de plugins](https://claude.com/docs/plugins/overview), queda disponible en el chat, en Cowork y, la próxima vez que lo abras con esa cuenta, en Claude Code.
+1. Activa la ejecución de código y la creación de archivos. En un plan Free, Pro, Max o Ultra, según la ayuda de Anthropic, está en **Settings > Capabilities** (en la disposición nueva de ajustes puede llamarse **Create and edit files**). En un plan Team o Enterprise, un propietario lo activa en la organización.
+2. Ve a **Customize > Skills** (en la interfaz en español, **Personalización > Skills**). En la app de escritorio, la [documentación de skills](https://claude.com/docs/skills/overview) dice que se entra por Customize en la barra lateral y luego Skills, o Plugins si el menú muestra eso en su lugar.
+3. Pulsa el botón **+**, luego **Create skill** y **Upload a skill**.
+4. Sube el ZIP. Tiene que llevar la carpeta de la skill dentro, no los ficheros sueltos: Claude busca `nombre-de-la-skill/SKILL.md`. Si instalas Impeccable, el archivo debe contener `impeccable/SKILL.md`. La carpeta se llama igual que el campo `name` del fichero, en minúsculas, con números y guiones, hasta 64 caracteres.
+5. Ábrela y lee su `SKILL.md` (y los scripts, si trae) antes de activarla. Anthropic no revisa lo que subes tú ni lo que te comparte otra persona. Para activarla, la documentación indica **Turn on** o **Enable**, en la fila, en el menú de tres puntos o en la propia página de la skill.
+6. En un chat, escribe `/` y elige la skill, o describe la tarea y deja que Claude la cargue.
+
+Hace falta un plan que admita skills y tener activada la ejecución de código. Ahí las fuentes de Anthropic no coinciden del todo: la [documentación](https://claude.com/docs/skills/overview) habla de Pro, Max, Ultra, Team y Enterprise, y el [artículo de ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude) incluye también el plan gratuito.
+
+### Añadir un repositorio de plugins
+
+Este sí lo he seguido. Desde **Personalización > Plugins**, en claude.ai, el 13 de octubre de 2026. Según la [documentación de plugins](https://claude.com/docs/plugins/overview), queda disponible en el chat, en Cowork y, la próxima vez que lo abras con esa misma cuenta, en Claude Code.
 
 1. Abre **Personalización** y entra en **Plugins**.
 2. Pulsa **Añadir** y elige **Añadir marketplace**.
@@ -97,23 +108,18 @@ Sus skills salen después en **Personalización**, pestaña **Skills**, en **Tuy
 
 La página del plugin tiene un botón, **Probar en chat**, que abre una conversación con una skill ya escrita en el mensaje. Así lo probé: la bienvenida de mi catálogo arrancó, buscó si ya había un perfil del negocio y empezó a preguntar. El mensaje que deja escrito ese botón está en inglés, y la respuesta salió en inglés.
 
-Hay dos requisitos, los dos de la documentación de Anthropic. Las skills se ejecutan en el entorno de código de Claude, así que tiene que estar activada la ejecución de código y creación de archivos en los ajustes de la cuenta (**Settings > Capabilities** en la interfaz en inglés). Y hace falta un plan que las admita. Ahí sus fuentes no coinciden: la [documentación](https://claude.com/docs/skills/overview) dice Pro, Max, Team y Enterprise, y el [artículo de ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude) incluye también el plan gratuito.
+Los mismos dos requisitos de más arriba valen aquí: ejecución de código activada y un plan que admita skills. Las fuentes de Anthropic, como ya queda dicho, no coinciden del todo en si entra el plan gratuito.
+
 
 <Callout type="info" title="Con qué lo probé">
 El 13 de octubre de 2026, en claude.ai, con la interfaz en español, un plan Max y GitHub ya conectado a la cuenta, instalando mi propio repositorio. No lo he probado en Cowork, ni con otro plan, ni en una cuenta sin GitHub conectado: ahí no sé si pide algo más.
 </Callout>
 
-### Subir una sola skill en un ZIP
-
-Si lo que tienes es la carpeta de una skill y no un repositorio, se sube desde el apartado **Skills** de la personalización. Este camino no lo he probado: en la [ayuda de Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude), con la interfaz en inglés, es **Customize > Skills**, botón **+**, **Create skill** y **Upload a skill**.
-
-El ZIP tiene que llevar la carpeta dentro, no los ficheros sueltos: Claude busca `nombre-de-la-skill/SKILL.md`. La carpeta se llama igual que el campo `name` del fichero, en minúsculas, con números y guiones, hasta 64 caracteres. Está en [cómo empaquetar una skill](https://claude.com/docs/skills/how-to).
-
-Una skill subida así no la revisa nadie más que tú. Ábrela y lee su `SKILL.md` antes de activarla.
-
 ## ¿Cómo se instala una skill en Claude Code?
 
-Con dos líneas dentro de una sesión. La primera da de alta el repositorio como fuente de plugins. La segunda instala el plugin:
+Según lo que tengas, hay tres caminos. El de los dos comandos de un plugin es el que he comprobado. Copiar una carpeta a mano y la sincronización desde la cuenta salen de la [documentación de Claude Code](https://code.claude.com/docs/en/skills).
+
+Si te pasa un repositorio de plugins, son dos líneas dentro de una sesión. La primera da de alta el repositorio como fuente. La segunda instala el plugin:
 
 ```text
 /plugin marketplace add katasavyuk-pixel/skills-negocio-pequeno
@@ -138,7 +144,18 @@ Las skills de un plugin llevan su nombre delante: `/negocio-pequeno:empezar`. Pa
 
 Para quitarlo, `claude plugin uninstall negocio-pequeno@kata-ivanovych`.
 
-Una skill suelta también se puede copiar a mano: en `~/.claude/skills/<nombre>/` la tienes en todos tus proyectos, y en `.claude/skills/<nombre>/`, dentro de un proyecto, solo en ese. Lo cuenta la [documentación de Claude Code](https://code.claude.com/docs/en/skills).
+### Copiar una skill suelta a una carpeta
+
+Si lo que tienes es la carpeta de una skill (la que sale al descomprimir un ZIP como el de Impeccable, con un `SKILL.md` dentro), la [documentación de Claude Code](https://code.claude.com/docs/en/skills) dice que se puede dejar así:
+
+- En `~/.claude/skills/<nombre>/SKILL.md`, para todos tus proyectos de esa máquina. No carga en Cowork ni en las sesiones en la nube.
+- En `.claude/skills/<nombre>/SKILL.md`, dentro de un proyecto, solo en ese repositorio. Si la subes al repositorio, el resto del equipo la tiene también.
+
+Este camino no lo he seguido yo con un ZIP ajeno. Lo que sí he usado es `npx skills add`, que acaba dejando la carpeta en uno de esos dos sitios.
+
+### Si ya la activaste en la app
+
+Las skills que tienes activadas en tu cuenta de Claude, según la [ayuda de Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude), también cargan en Claude Code cuando inicias sesión con la misma cuenta, a partir de la versión 2.1.273. La sincronización es de la cuenta hacia Claude Code, no al revés, y no aplica si Claude Code entra con una clave de API. En una sesión, `/skills` las lista. Esto no lo he comprobado yo aparte: lo dejo como está en la documentación.
 
 ### En Codex
 
@@ -163,6 +180,14 @@ npx skills add katasavyuk-pixel/skills-negocio-pequeno --skill empezar -a claude
 La primera línea enseña lo que hay sin instalar nada. La segunda instala una skill, para Claude Code, sin preguntar y copiando los ficheros. En la prueba la dejó en `.claude/skills/empezar`, dentro de la carpeta desde la que lancé el comando. Con `-g` va a tu usuario y vale para todos los proyectos. Se quita con `npx skills remove empezar`.
 
 Dos cosas que conviene saber. La herramienta recoge datos de uso anónimos, y se desactiva poniendo `DISABLE_TELEMETRY=1` delante del comando. Y al terminar avisa de que revises lo instalado, porque se ejecuta con todos los permisos del asistente.
+
+## ¿Qué es una skill de Claude y qué se instala exactamente?
+
+Una carpeta con un fichero `SKILL.md`. Dentro van un nombre, una descripción de una o dos frases y las instrucciones. Puede llevar además scripts, que son programas pequeños para que las cuentas las haga un programa y no el modelo, y ficheros de consulta.
+
+Claude no se lee todas las skills al empezar. De cada una ve solo el nombre y la descripción. Cuando lo que pides encaja con una, la abre y sigue lo que dice. Por eso una skill con una descripción vaga no se activa nunca, por buena que sea por dentro. Lo explica la [documentación de Anthropic](https://claude.com/docs/skills/overview).
+
+Un **plugin** es un paquete: varias skills juntas que se instalan de una vez. El formato es abierto, se llama [Agent Skills](https://agentskills.io/specification), y la misma carpeta sirve en otros asistentes que lo leen.
 
 ## Lo que me encontré al publicar las mías
 
@@ -191,11 +216,11 @@ En [mi catálogo](/marketplace) cada ficha dice qué lee la skill, qué escribe 
 
 ## El límite de esta guía
 
-No he instalado nada en Cowork ni he subido una skill en un ZIP. Esas dos partes salen de la documentación.
+No he instalado nada en Cowork ni he subido una skill en un ZIP, tampoco Impeccable. Esas partes salen de la documentación de Anthropic. La app del teléfono no la he mirado.
 
 En la app solo he puesto en marcha una de mis seis skills, la bienvenida, y no la he completado. Que las otras cinco hagan allí sus cuentas igual que en la terminal está por comprobar.
 
-Los nombres de los menús son los del 13 de octubre de 2026. Pueden haber cambiado cuando leas esto.
+Los nombres de los menús de añadir un repositorio son los del 13 de octubre de 2026, con la interfaz en español. Los del ZIP salen de la documentación en inglés y pueden no coincidir letra por letra. Pueden haber cambiado cuando leas esto.
 
 Lo que sí está probado desde cero, con las seis skills del catálogo: la instalación en la app el 13 de octubre, y los dos comandos de Claude Code, los de Codex y `npx skills add` el 16.
 

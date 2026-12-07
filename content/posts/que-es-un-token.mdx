@@ -1,16 +1,16 @@
 ---
 title: Qué es un token (y por qué la IA no sabe contar letras)
-seoTitle: "Qué es un token en IA: el fragmento que procesa el modelo"
-description: "Un token es un fragmento de texto que la IA procesa: una palabra, parte de ella o un signo. No ve letras; el coste y el contexto se miden en tokens."
+seoTitle: "Qué es un token en IA y qué son los tokens"
+description: "Un token es el trozo de texto que procesa una IA: una palabra, parte de ella o un signo. Ahí se miden el coste y el contexto, no en letras."
 kicker: Fundamentos
 dek: "Los modelos no leen palabras ni letras: leen tokens. Aquí lo pruebas tú mismo con un tokenizador en vivo y entiendes de una vez qué es la ventana de contexto."
-respuesta: "Un token es un fragmento de texto que la IA procesa: una palabra entera, parte de una palabra o un signo. El modelo no trabaja con letras, sino con esos trozos. En ellos se miden el coste y la ventana de contexto."
+respuesta: "Un token es un fragmento de texto que un modelo de IA procesa: una palabra entera, parte de una palabra o un signo. El modelo no trabaja con letras sueltas, sino con esos trozos. Por eso el coste y la ventana de contexto se miden en tokens, y por eso a veces falla al contar letras o al rimar."
 te_llevas:
   - "Pagas por token, no por palabra: en inglés, 1 token son unos 4 caracteres; en español, la misma frase suele costar bastantes más."
   - "La ventana de contexto se mide en tokens: si te pasas, el modelo trunca lo que no cabe."
   - "Ante un fallo «tonto» con letras, rimas o longitudes, no busques falta de inteligencia: el modelo nunca trabaja a nivel de letra."
 date: 2026-06-25
-updated: 2026-12-02
+updated: 2026-12-07
 tema: ia-aplicada
 formato: leccion
 seccion: practica
@@ -36,9 +36,9 @@ draft: false
 premium: false
 ---
 
-Cuando le pides a una IA que cuente las erres de «strawberry» y falla, no es que sea tonta: es que **no ve letras**. Ve <Term id="token">tokens</Term>: trozos de texto que pueden ser una palabra entera, un fragmento de palabra o un signo.
+Un <Term id="token">token</Term> es un fragmento de texto que un modelo de IA procesa: una palabra entera, parte de una palabra o un signo. El modelo no trabaja con letras sueltas, sino con esos trozos. Por eso el coste y la ventana de contexto se miden en tokens.
 
-La mejor forma de entenderlo es verlo. Escribe cualquier cosa y mira cómo se parte:
+Cuando le pides que cuente las erres de «strawberry» y falla, no es que sea tonta: **no ve letras**. Ve tokens. La mejor forma de entenderlo es verlo. Escribe cualquier cosa y mira cómo se parte:
 
 <TokenizerPlayground />
 
