@@ -34,6 +34,7 @@ export type GuiaNbi = keyof typeof GUIAS_NBI;
 export const PUENTE_POR_POST: Record<string, GuiaNbi> = {
   "como-instalar-skills-en-claude": "agente",
   "como-crear-una-skill-en-claude": "agente",
+  "como-crear-un-gpt-personalizado": "agente",
   "cuanto-cuesta-un-agente-de-ia": "medir",
   "cuando-la-ia-se-abarata-el-coste-cambia-de-sitio": "medir",
   "que-proceso-automatizar-primero": "mapa",
