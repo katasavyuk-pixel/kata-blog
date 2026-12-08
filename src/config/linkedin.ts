@@ -6,7 +6,9 @@
  * 2026-11-26, also from Buffer's record of his profile. Extended again on
  * 2026-12-01 with posts from 2026-11-27 and 2026-11-30, also from Buffer's
  * record of his profile. Extended again on 2026-12-04 with posts from
- * 2026-12-01 to 2026-12-03, also from Buffer's record of his profile. Shown
+ * 2026-12-01 to 2026-12-03, also from Buffer's record of his profile.
+ * Extended again on 2026-12-08 with posts from 2026-12-04 and 2026-12-07,
+ * also from Buffer's record of his profile. Shown
  * as cards in the site's own style, never the LinkedIn iframe:
  * the embed sets LinkedIn's cookies before anyone clicks, and it cannot take
  * the brand's type or colour.
@@ -34,6 +36,20 @@ export type PublicacionLinkedIn = {
 };
 
 export const PUBLICACIONES_LINKEDIN: readonly PublicacionLinkedIn[] = [
+  {
+    urn: "share",
+    id: "7535621826585001984",
+    fecha: "2026-12-07",
+    extracto:
+      "Le pides a la IA el total de una factura dos veces y te puede dar dos números distintos. No es que «piense» distinto cada vez. En cada paso elige la siguiente palabra tirando un dado, y la temperatura decide cómo de cargado está ese dado. Mi opinión: la mayoría de las quejas de «la IA no es fiable» que oigo no van del modelo, van de usar la misma configuración para todo. No le pides lo mismo a quien te hace las cuentas que a quien te escribe un anuncio.",
+  },
+  {
+    urn: "share",
+    id: "7534534669032161281",
+    fecha: "2026-12-04",
+    extracto:
+      "Cada vez que le pedía un presupuesto a Claude le repetía lo mismo: usa mi tarifa, no inventes precios, dime qué falta. Eso es justo lo que resuelve una skill: lo escribes una vez y Claude lo aplica solo cuando toca. La clave que más se pasa por alto: Claude no lee la skill entera al empezar. Solo ve el nombre y la descripción. Si la descripción es vaga, no se activa nunca, aunque las instrucciones sean buenas. Mi opinión: la tercera es la que más importa. Si algo sale hacia un cliente, lo lee una persona antes. Siempre.",
+  },
   {
     urn: "share",
     id: "7534172245733339136",
