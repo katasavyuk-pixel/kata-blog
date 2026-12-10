@@ -38,6 +38,7 @@ export const PUENTE_POR_POST: Record<string, GuiaNbi> = {
   "cuanto-cuesta-un-agente-de-ia": "medir",
   "cuando-la-ia-se-abarata-el-coste-cambia-de-sitio": "medir",
   "que-proceso-automatizar-primero": "mapa",
+  "manual-de-procedimientos-con-ia": "mapa",
   "no-me-da-la-vida": "mapa",
   "astra-y-el-modelo-que-se-escapo": "agente",
   "cloudflare-agent-readiness": "agente",
