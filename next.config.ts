@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { BASE_PATH } from "./src/config/base-path";
-import { POSTS_RETIRADOS, redireccionesDeHostsAntiguos } from "./src/config/migracion";
+import { NOTICIAS_RETIRADAS, POSTS_RETIRADOS, redireccionesDeHostsAntiguos } from "./src/config/migracion";
 import { rewritesAnalytics } from "./src/config/analytics";
 
 const nextConfig: NextConfig = {
@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
       // The three personal posts that left on 26-nov-2026 (src/config/migracion.ts).
       ...POSTS_RETIRADOS.map((r) => ({ ...r, statusCode: 301 as const })),
       ...POSTS_RETIRADOS.map((r) => ({ ...r, source: `/blog${r.source}`, statusCode: 301 as const })),
+      // The daily news moved to kataivanovych.com/noticias on 27-nov-2026: one
+      // 301 for every news URL, before the /blog/:path+ catch-all so the old
+      // /blog/blog/noticias-… permalinks are one hop too (src/config/migracion.ts).
+      ...NOTICIAS_RETIRADAS.map((r) => ({ ...r, statusCode: 301 as const })),
+      ...NOTICIAS_RETIRADAS.filter((r) => !r.has).map((r) => ({ ...r, source: `/blog${r.source}`, statusCode: 301 as const })),
       { source: "/blog", destination: "/lecturas", statusCode: 301 },
       { source: "/blog/:path+", destination: "/:path+", statusCode: 301 },
       // The author page is ianexora.com's, the one entity for both sites.
@@ -61,32 +66,6 @@ const nextConfig: NextConfig = {
       {
         source: "/biblioteca",
         destination: "/sistemas",
-        permanent: true,
-      },
-      // The series was "Radar IA"; it is now "Noticias" and publishes daily in
-      // automatic. Editions keep their /blog/<slug> permalinks, so nothing
-      // indexed moves.
-      {
-        source: "/tag/radar",
-        destination: "/noticias",
-        permanent: true,
-      },
-      // The series name and route changed with the move to daily automatic
-      // publication; the permanent redirect (308) keeps old external links and the index signal.
-      {
-        source: "/radar",
-        destination: "/noticias",
-        permanent: true,
-      },
-      // The archive no longer carries the news, so the old "Radar" filter has
-      // one honest destination. The query string is passed through by Next
-      // (/noticias?seccion=radar); the page ignores it and its canonical is
-      // /noticias. `?seccion=ideas|practica` are not redirected: /blog renders
-      // the full archive for them.
-      {
-        source: "/lecturas",
-        has: [{ type: "query", key: "seccion", value: "radar" }],
-        destination: "/noticias",
         permanent: true,
       },
       // 2026-10-14: the home's four doors. «Recursos» is «Herramientas» now,

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { LogoSkill } from "@/components/marketplace/logo-skill";
 import { NuevoBadge } from "@/components/home/nuevo-badge";
-import { NoticiasFiltro } from "@/components/home/noticias-filtro";
 import { PlanificadorEjemplo } from "@/components/home/planificador-ejemplo";
 import { SubscribeForm } from "@/components/newsletter/subscribe-form";
 import { Container } from "@/components/ui/container";
@@ -12,8 +11,7 @@ import { TarjetaLinkedIn } from "@/components/linkedin/tarjeta-linkedin";
 import { PUBLICACIONES_LINKEDIN } from "@/config/linkedin";
 import { siteConfig } from "@/config/site";
 import { REGALO } from "@/config/regalo";
-import { COMO_SE_HACE_HREF, ETIQUETA_IA, etiquetaIa } from "@/config/noticias";
-import { FORMATOS, etiquetaDeEje } from "@/config/taxonomy";
+import { FORMATOS } from "@/config/taxonomy";
 import { ACTIVOS } from "@/lib/catalogo";
 import { formatDateShort } from "@/lib/format";
 import type { PortadaLeida } from "@/lib/portada-lectura";
@@ -21,25 +19,24 @@ import { allPosts, type Post } from "@/lib/posts";
 import type { Resource } from "@/lib/resources";
 import { postDeRecurso } from "@/lib/portada-recursos";
 import { datosRegaloDeLaSemana } from "@/lib/regalo-semana";
-import { esNuevo, tituloEnFrase } from "@/lib/portada-texto";
+import { esNuevo } from "@/lib/portada-texto";
 import { getYouTubeVideos } from "@/lib/youtube";
 import { ultimaEntrada } from "@/lib/bitacora";
 import Image from "@/components/ui/imagen";
 import "@/components/portada/portada.css";
 
 /**
- * The home as the map of what a reader can do here (2026-10-14): four doors,
- * each with something real inside — the day's news with a filter by theme, the
- * marketplace of skills with their logos, a tool that works right here, and
- * the latest signed reading. Kata asked for it after finding the previous home
+ * The home as the map of what a reader can do here (2026-10-14): doors, each
+ * with something real inside — the marketplace of skills with their logos, a
+ * tool that works right here, and the latest signed reading. The daily news
+ * left this blog on 27-nov-2026 (it lives on kataivanovych.com now). Kata asked for it after finding the previous home
  * too much about him: his face and his promise moved to /sobre-mi.
  *
  * What goes in each door is decided in src/lib/portada-home.ts; a door with
  * nothing real in it renders nothing, heading included. The promise of the
  * page is the h1 and nothing stands before it (DESIGN.md rule 1): `cabecera`
  * is the hero, passed in by the page so tests/arquitectura.test.ts can see
- * from the page file what holds the form. The reader's lens went to /noticias,
- * next to the lead story it reads.
+ * from the page file what holds the form.
  */
 
 const enlace = "font-semibold text-accent-ink underline underline-offset-[0.18em] hover:decoration-2";
@@ -48,12 +45,12 @@ const enlace = "font-semibold text-accent-ink underline underline-offset-[0.18em
 const MAX_FIRMADAS = 7;
 
 export async function Portada({ portada, cabecera }: { portada: PortadaLeida; cabecera: ReactNode }) {
-  const { primera, breves, firmadas: piezasFirmadas } = portada;
+  const { firmadas: piezasFirmadas } = portada;
   const { regalo: recursoDestacado, recursos } = await datosRegaloDeLaSemana();
   const activos = ACTIVOS;
   // Signed pieces, whether a triad holds them or not, newest first.
   const firmadas = [...piezasFirmadas]
-    .filter((post) => !post.protagonista && post.formato !== "radar" && post.formato !== "leccion")
+    .filter((post) => post.formato !== "leccion")
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, MAX_FIRMADAS);
   const destacado = firmadas[0];
@@ -63,14 +60,11 @@ export async function Portada({ portada, cabecera }: { portada: PortadaLeida; ca
     <>
       {cabecera}
       <Container size="wide" className="pb-16 sm:pb-24">
-        {primera ? <NoticiaDelDia primera={primera} /> : null}
         {destacado ? <Destacado post={destacado} /> : null}
         {recursoDestacado ? <RegaloSemana recurso={recursoDestacado} post={articuloRegalo} /> : null}
         {firmadas.length > 1 ? <PuertaLecturas firmadas={firmadas.slice(1, 7)} /> : null}
 
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          {primera || breves ? <PuertaNoticias primera={primera} breves={breves} /> : null}
-
           {activos.length > 0 ? (
             <Puerta
               id="puerta-marketplace"
@@ -191,93 +185,6 @@ function ImagenPost({ post, sizes, imagen }: { post?: Post; sizes: string; image
   );
 }
 
-function NoticiaDelDia({ primera }: { primera: NonNullable<PortadaLeida["primera"]> }) {
-  const { articulo, lecturas, alDia } = primera;
-  const avisoIa = etiquetaIa(articulo);
-
-  return (
-    <section
-      aria-labelledby="noticia-del-dia"
-      className="mt-8 border border-t-[3px] border-border border-t-accent bg-panel p-5 sm:p-7"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 font-sans text-label">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
-          <span className="font-semibold text-accent-ink">
-            {alDia ? "📰 Noticia del día" : "📰 Última noticia destacada"}
-          </span>
-          <span aria-hidden className="text-faint">·</span>
-          <time dateTime={articulo.date}>{formatDateShort(articulo.date)}</time>
-          {avisoIa ? (
-            <>
-              <span aria-hidden className="text-faint">·</span>
-              <Link href={COMO_SE_HACE_HREF} className="hover:text-fg hover:underline">
-                {avisoIa}
-              </Link>
-            </>
-          ) : null}
-        </p>
-        {esNuevo(articulo.date, new Date()) ? <NuevoBadge /> : null}
-      </div>
-
-      <div
-        className={
-          lecturas
-            ? "mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start"
-            : "mt-4"
-        }
-      >
-        <div className="min-w-0">
-          <h2 id="noticia-del-dia" className="font-display text-[1.5625rem] font-semibold leading-tight sm:text-[1.875rem]">
-            <Link href={articulo.permalink} className="hover:text-accent-ink">
-              {tituloEnFrase(articulo.title)}
-            </Link>
-          </h2>
-          <p className="mt-3 max-w-[62ch] text-[1.0625rem] leading-relaxed text-muted">
-            {articulo.dek ?? articulo.description}
-          </p>
-          {!alDia ? (
-            <p className="mt-2.5 font-sans text-[0.875rem] text-amber">
-              Hoy todavía no hay análisis largo nuevo; aquí tienes la última noticia destacada.
-            </p>
-          ) : null}
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[0.9375rem]">
-            <Link href={articulo.permalink} className={enlace}>
-              📖 Leer análisis completo
-            </Link>
-            {articulo.fuente_url && articulo.fuente_medio ? (
-              <a
-                href={articulo.fuente_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted hover:text-accent-ink hover:underline"
-              >
-                🔗 Fuente: {articulo.fuente_medio}
-              </a>
-            ) : null}
-            <Link href="/noticias" className="text-muted hover:text-fg hover:underline">
-              🗞️ Todas las noticias
-            </Link>
-          </div>
-        </div>
-
-        {lecturas ? (
-          <div className="border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <p className="font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.05em] text-muted">
-              🧭 Clave para tu negocio
-            </p>
-            <p className="mt-2 line-clamp-4 text-[0.9375rem] leading-relaxed text-muted">
-              {lecturas.direccion}
-            </p>
-            <p className="mt-3 font-sans text-[0.8125rem] text-faint">
-              Incluye lectura para Dirección, Operaciones y Tecnología.
-            </p>
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
 function Destacado({ post }: { post: Post }) {
   return (
     <article className="mt-8 border border-border bg-panel">
@@ -360,58 +267,6 @@ function ArchivoRegalos({ recursos }: { recursos: Resource[] }) {
         })}
       </ul>
     </section>
-  );
-}
-
-function PuertaNoticias({ primera, breves }: Pick<PortadaLeida, "primera" | "breves">) {
-  const fecha = breves?.edicion.date ?? primera?.articulo.date;
-  return (
-    <Puerta
-      id="puerta-noticias"
-      titulo="Noticias"
-      icono="M4 5h13v14H5a1 1 0 0 1-1-1z M17 9h3v9a1 1 0 0 1-1 1h-2 M7 9h7 M7 12.5h7 M7 16h4"
-      entradilla={
-        <>
-          {fecha ? (
-            <>
-              {breves?.alDia || primera?.alDia ? "Hoy" : "La última edición"},{" "}
-              <time dateTime={fecha}>{formatDateShort(fecha)}</time>.{" "}
-            </>
-          ) : null}
-          {!primera || etiquetaIa(primera.articulo) ? (
-            <Link href={COMO_SE_HACE_HREF} className="hover:underline">
-              {primera ? etiquetaIa(primera.articulo) : ETIQUETA_IA}
-            </Link>
-          ) : null}
-        </>
-      }
-    >
-      {primera ? (
-        <article className="mt-4 border-t-[3px] border-accent pt-3">
-          <p className="font-sans text-[0.8125rem] font-semibold text-accent-ink">
-            {primera.alDia ? "La noticia del día" : "El último artículo completo"}
-          </p>
-          <h3 className="mt-1 flex flex-wrap items-center gap-2 font-display text-[1.375rem] font-medium leading-snug">
-            <Link href={primera.articulo.permalink} className="hover:text-accent-ink">
-              {tituloEnFrase(primera.articulo.title)}
-            </Link>
-            {esNuevo(primera.articulo.date, new Date()) ? <NuevoBadge /> : null}
-          </h3>
-        </article>
-      ) : null}
-      {breves ? (
-        <div className="mt-5">
-          <NoticiasFiltro
-            items={breves.items.map((item) => ({ ...item, tema: etiquetaDeEje(item.eje) }))}
-          />
-        </div>
-      ) : null}
-      <p className="mt-3 font-sans text-[0.9375rem]">
-        <Link href="/noticias" className={enlace}>
-          Todas las noticias
-        </Link>
-      </p>
-    </Puerta>
   );
 }
 

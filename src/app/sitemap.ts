@@ -2,9 +2,7 @@ import { REGALO } from "@/config/regalo";
 import type { MetadataRoute } from "next";
 import {
   allPosts,
-  esIndexable,
   getEditoriales,
-  getNoticias,
   getPost,
   getPostsByEstante,
   getPostsBySector,
@@ -20,7 +18,6 @@ import { entradasBitacora } from "@/lib/bitacora";
 import { ACTIVOS } from "@/lib/catalogo";
 import { glossary } from "@/lib/glossary";
 import { sentIssues } from "@/lib/newsletter-archive";
-import { mesesPublicados, rutaDeMes, semanasDelMes } from "@/lib/mensual";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -63,8 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (ruta: string, lastModified: string | undefined): MetadataRoute.Sitemap[number] =>
     lastModified ? { url: ruta === "/" ? base : `${base}${ruta}`, lastModified } : { url: ruta === "/" ? base : `${base}${ruta}` };
 
-  // The home shows the newest articles, no news (26-nov-2026): a daily
-  // edition does not change it.
+  // The home shows the newest articles.
   const allNewest = newestOf(fechasDe(getEditoriales()));
   const curso = COURSE_SLUGS.map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
 
@@ -72,9 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", allNewest),
     entry("/marketplace", newestOf(ACTIVOS.map((item) => item.activo.publicado))),
     entry("/sistemas", newestOf(fechasDe(getPostsByEstante("sistemas")))),
-    // The archive carries no news any more, so a daily edition must not mark /blog as changed.
     entry("/lecturas", newestOf(fechasDe(getEditoriales()))),
-    entry("/noticias", newestOf(fechasDe(getNoticias()))),
     entry("/empieza-aqui", newestOf(fechasDe(curso))),
     entry("/newsletter", newestOf(sentIssues.map((issue) => issue.date))),
     entry("/glosario", newestOf(Object.values(glossary).map((term) => term.updated))),
@@ -102,16 +96,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // refuses to render.
   const newsletterRoutes = sentIssues.map((issue) => entry(issue.permalink, dia(issue.date)));
 
-  // One page per month that has a sent weekly edition (src/lib/mensual.ts).
-  const mesRoutes = mesesPublicados().map((mes) => entry(rutaDeMes(mes), dia(semanasDelMes(mes)[0].hasta)));
-
   const glossaryRoutes = Object.entries(glossary).map(([id, term]) => entry(`/glosario/${id}`, term.updated));
 
-  // Indexable posts only. An automated news piece is `noindex, follow` until a
-  // person reviews it (`esIndexable`), and — as with the tag routes below — a
-  // sitemap that lists pages it asks crawlers not to index contradicts itself.
-  // /noticias itself stays: it is the page that explains and lists them.
-  const postRoutes = allPosts.filter(esIndexable).map((post) => entry(post.permalink, dia(fechaDe(post))));
+  // Every public post. (The daily news, and /noticias with its monthly pages,
+  // left on 27-nov-2026; their URLs redirect to kataivanovych.com/noticias.)
+  const postRoutes = allPosts.map((post) => entry(post.permalink, dia(fechaDe(post))));
 
   // Sector listings, only those with a published article. Dated by the newest
   // piece they list, like /guias. The index follows the same rule.
@@ -133,6 +122,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...glossaryRoutes,
     ...postRoutes,
     ...newsletterRoutes,
-    ...mesRoutes,
   ];
 }

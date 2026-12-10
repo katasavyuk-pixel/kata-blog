@@ -340,5 +340,24 @@ No se manda ningún correo a la lista como prueba. Las ediciones antiguas conser
   - negocios;
   - actualidad importante de España;
   - economía y trading: macro, bancos centrales, datos que mueven el mercado, oro y Nasdaq.
-- Qué hacer con las noticias ya publicadas en ianexora.com/blog al mudarse (dejarlas, o 301 una a una a su copia en kataivanovych.com) se decide entonces. Hasta esa decisión, siguen en /blog con 200.
+- Qué hacer con las noticias ya publicadas en ianexora.com/blog al mudarse se decidió el 27/11: salen del blog con 301 a kataivanovych.com/noticias (§12).
 
+
+## 12. Las noticias salen del blog de NBI (decisión de Kata, 27/11 11:43)
+
+Las noticias ya viven en [kataivanovych.com/noticias](https://kataivanovych.com/noticias). El blog de NBI se queda con los artículos (guías, casos, notas, reflexiones, sistemas y el curso), que siguen exactamente igual.
+
+**Qué se quita (PR `chore/quitar-noticias`):**
+
+- el workflow `noticias-diarias.yml` (con su job de incidencias), el cron de Vercel (`vercel.json`) y su ruta `/api/cron/noticias`;
+- los scripts y prompts de `scripts/radar/` que generaban y verificaban las ediciones, `config/radar-sources.json` y las plantillas de `content/_templates/`;
+- las rutas `/noticias`, `/noticias/<mes>`, `/noticias/feed.xml` y `/radar`, sus componentes y bibliotecas, y la lente de lectura;
+- las 90 piezas publicadas (`noticias-*`, `noticia-*`, `radar-*`) y sus portadas;
+- el formato `radar` y el estante «Noticias» de la taxonomía, la firma automática y el `noindex` de las piezas sin revisar;
+- su rastro en el sitemap, el RSS, `llms.txt`, la home y el mural.
+
+**Lo que se queda:** la bitácora (con sus entradas sobre las noticias, que ahora enlazan a kataivanovych.com), el archivo de newsletters ya enviadas y el borrador semanal, que sale sin lista de noticias: lo importante lo escribe Kata. `scripts/radar/weekly-draft.ts` y `scripts/radar/youtube.mjs` siguen donde estaban.
+
+**Redirecciones (301, `src/config/migracion.ts` → `NOTICIAS_RETIRADAS`):** `/blog/noticias`, `/blog/noticias/*`, `/blog/noticias-AAAA-MM-DD`, `/blog/noticia-AAAA-MM-DD`, `/blog/radar`, `/blog/radar-AAAA-MM-DD`, `/blog/tag/radar` y `/blog/lecturas?seccion=radar` van a `https://kataivanovych.com/noticias`; también desde los hosts antiguos, en un solo salto. Se elige la página equivalente de kataivanovych.com y no `/blog` porque Google trata como soft 404 una redirección masiva a una portada que no habla de lo mismo; las piezas sueltas eran `noindex` y nunca estuvieron en el sitemap, así que lo que había que conservar era sobre todo `/blog/noticias` y los enlaces externos.
+
+**Pendiente fuera del repositorio (con el OK de Kata):** reenviar el sitemap en Search Console, y retirar el secreto `GEMINI_API_KEY` del repositorio si ya no lo usa nada más.

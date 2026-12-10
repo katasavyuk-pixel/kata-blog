@@ -55,11 +55,9 @@ describe('la organización', () => {
     assert.equal(PERSONA.worksFor, ORGANIZACION.id);
   });
 
-  test('un artículo escrito a mano la declara como publisher; una pieza automática, no', () => {
+  test('cada artículo la declara como publisher', () => {
     const nota = articleJsonLd({ ...base, formato: 'nota' });
     assert.equal((nota.publisher as Record<string, unknown>)['@id'], ORGANIZACION.id);
-    const automatica = articleJsonLd({ ...base, formato: 'radar' });
-    assert.equal((automatica.publisher as Record<string, unknown>)['@id'], PERSONA.id);
   });
 });
 
@@ -100,7 +98,7 @@ describe('los listados y las páginas sueltas', () => {
 
   test('cada página indexable sin artículo emite sus datos estructurados', () => {
     const paginas = [
-      'src/app/sistemas/page.tsx', 'src/app/lecturas/page.tsx', 'src/app/noticias/page.tsx', 'src/app/empieza-aqui/page.tsx',
+      'src/app/sistemas/page.tsx', 'src/app/lecturas/page.tsx', 'src/app/empieza-aqui/page.tsx',
       'src/app/glosario/page.tsx', 'src/app/marketplace/page.tsx', 'src/app/bitacora/page.tsx', 'src/app/videos/page.tsx',
       'src/app/herramientas/page.tsx', 'src/app/trabaja-con-nbi/page.tsx', 'src/app/privacidad/page.tsx',
       'src/app/cookies/page.tsx', 'src/app/herramientas/no-me-da-la-vida/page.tsx',

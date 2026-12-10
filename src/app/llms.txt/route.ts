@@ -36,9 +36,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "/sistemas":
     "los sistemas de IA que ya funcionan en mi negocio: qué hace cada uno, sus números y lo que se rompió.",
   "/lecturas":
-    "el archivo de lo escrito a mano — sistemas, casos reales, notas y lecciones. No incluye las noticias automáticas.",
-  "/noticias":
-    "lo importante del día en IA, tecnología y negocio, filtrado y verificado contra su fuente por un pipeline en automático. Son resúmenes hechos con IA que el autor no revisa antes de publicarse, y no llevan su firma.",
+    "el archivo de lo escrito a mano — sistemas, casos reales, guías, notas y lecciones.",
   "/herramientas":
     "herramientas listas para usar — curso, calculadora de costes, planificador, prompt de auditoría GEO y checklist de datos logísticos. Los descargables se entregan por email con doble opt-in.",
   "/empieza-aqui":
@@ -64,9 +62,8 @@ const ZONA_DESCRIPTIONS: Partial<Record<Estante, string>> = {
     "lo que pienso mientras lo construyo: decisiones, dudas y lecturas de la actualidad, firmadas y escritas a mano.",
 };
 
-/** Noticias, Marketplace, Herramientas, Archivo, Sistemas, Vídeos, Bitácora, Curso, Glosario, Newsletter. */
+/** Marketplace, Herramientas, Archivo, Sistemas, Vídeos, Bitácora, Curso, Glosario, Newsletter. */
 const CONTENT_ORDER = [
-  "/noticias",
   "/marketplace",
   "/herramientas",
   "/lecturas",
@@ -111,7 +108,7 @@ export function GET() {
 
   const body = `# ${siteConfig.name}
 
-> ${siteConfig.tagline} — el blog y la newsletter de NBI (Nexora Business Intelligence), en español, sobre IA aplicada a un negocio: cada sistema documentado con sus números y con lo que se rompió, un curso interactivo de IA y las Noticias de IA cada día. Autor: ${siteConfig.author.name}, fundador de NBI (Nexora Business Intelligence). Parte de ianexora.com (https://ianexora.com/llms.txt).
+> ${siteConfig.tagline} — el blog y la newsletter de NBI (Nexora Business Intelligence), en español, sobre IA aplicada a un negocio: cada sistema documentado con sus números y con lo que se rompió y un curso interactivo de IA. Autor: ${siteConfig.author.name}, fundador de NBI (Nexora Business Intelligence). Parte de ianexora.com (https://ianexora.com/llms.txt).
 
 Este sitio publica en español. Su audiencia es ${siteConfig.audience}: cada sistema documentado incluye qué hace, cómo está montado y qué se rompió. Las afirmaciones son verificables por diseño.
 
@@ -145,7 +142,6 @@ ${[
   `- Autor: ${siteConfig.author.name}, es decir, ${siteConfig.author.alternateName}, fundador de NBI (Nexora Business Intelligence). Su página en ianexora.com: ${siteConfig.author.profileUrl}`,
   `- Contacto: ${siteConfig.contactEmail}`,
   `- RSS: ${url}${feeds.editorial.href}`,
-  `- RSS de las noticias: ${url}${feeds.noticias.href}`,
   `- Política de privacidad: ${url}/privacidad`,
 ]
   .filter(Boolean)

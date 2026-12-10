@@ -71,8 +71,6 @@ export function Footer({
             ))}
           </div>
 
-          {/* The news feed is not offered here (26-nov-2026, Kata): the daily
-              news move to his personal blog; /noticias/feed.xml stays live. */}
           <div className="nbi-cierre__lista">
             <p className="nbi-cierre__titulo">Seguir</p>
             <a href={conBase(feeds.editorial.href)}>RSS · artículos</a>

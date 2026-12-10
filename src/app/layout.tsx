@@ -5,7 +5,6 @@ import "@/components/layout/nbi-chrome.css";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { ROBOTS_GOOGLE, TITULO_HOME, feedAlternates, siteConfig } from "@/config/site";
-import { SCRIPT_LENTE } from "@/lib/impacto";
 import { AnalyticsZona } from "@/components/analytics/analytics-zona";
 
 // The type of ianexora.com (26-nov-2026: the blog takes NBI's identity).
@@ -70,17 +69,8 @@ export default function RootLayout({
     <html
       lang={siteConfig.locale}
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrains.variable} h-full`}
-      // The lens script below adds `data-lente` to this element before React
-      // hydrates. Without this React reports the extra attribute on every page
-      // load. It covers this element's own attributes and nothing under it.
-      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-bg text-fg antialiased">
-        {/* The reader's lens, before anything it changes is painted: sets
-            `data-lente` on <html> and draws nothing (src/lib/impacto.ts). Here
-            and not in the page that uses it because a script React renders on
-            a client-side navigation never runs; the layout is rendered once. */}
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_LENTE }} />
         <MotionProvider>
           <SiteChrome>{children}</SiteChrome>
         </MotionProvider>

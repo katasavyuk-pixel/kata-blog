@@ -1,8 +1,10 @@
 /**
  * Weekly edition — write the draft.
  *
- * Gathers the week's daily editions and lead articles, proposes a short list
- * and writes content/newsletters/<AAAA-sNN>.md with `draft: true`. Everything
+ * Gathers what went into the build log that week and a skill to recommend,
+ * and writes content/newsletters/<AAAA-sNN>.md with `draft: true`. (The daily
+ * news it used to propose left this blog on 27-nov-2026, so the draft carries
+ * no news items: «Lo importante» is the editor's.) Everything
  * it decides is in src/lib/semanal.ts; this file only reads and writes.
  *
  * It never sends and never overwrites an edition somebody has worked on: an
@@ -22,15 +24,10 @@ import { LOGOS_DE_SKILL } from "@/config/logos";
 import { siteConfig } from "@/config/site";
 import { entradasEntre } from "@/lib/bitacora";
 import { ACTIVOS } from "@/lib/catalogo";
-import { medioDe } from "@/lib/medios";
-import { getNovedades } from "@/lib/novedades";
-import { getArticulosNoticia, getEdiciones, getPost } from "@/lib/posts";
+import { getPost } from "@/lib/posts";
 import {
   borradorSemanal,
-  elegir,
-  enSemana,
   idDeSemana,
-  reunir,
   semanaHasta,
   type Construido,
   type Imagen,
@@ -63,25 +60,6 @@ if (existsSync(destino)) {
 function portadaDe(post: { cover?: { src: string }; coverAlt?: string; title: string }): Imagen | undefined {
   return post.cover ? { src: post.cover.src, alt: post.coverAlt ?? post.title } : undefined;
 }
-
-const ediciones = getEdiciones()
-  .filter((post) => enSemana(post.date, semana))
-  .map((post) => ({ date: post.date, novedades: getNovedades(post.slug) }));
-const protagonistas = getArticulosNoticia()
-  .filter((post) => enSemana(post.date, semana))
-  .map((post) => ({
-    date: post.date,
-    title: post.title,
-    description: post.description,
-    permalink: post.permalink,
-    medio: post.fuente_medio ?? "",
-    fuenteUrl: post.fuente_url,
-    imagen: portadaDe(post),
-  }));
-
-// The editions name the feed; the email names the outlet (src/lib/medios.ts).
-const noticias = reunir(semana, ediciones, protagonistas, medioDe);
-const elegidas = elegir(noticias);
 
 // What other editions (sent or still drafts) already point at, so the same
 // piece is not offered twice.
@@ -119,8 +97,8 @@ writeFileSync(
   destino,
   borradorSemanal({
     semana,
-    elegidas,
-    total: noticias.length,
+    elegidas: [],
+    total: 0,
     construido,
     skill,
     siteUrl: siteConfig.url,
@@ -129,10 +107,6 @@ writeFileSync(
 );
 
 console.log(`${destino}`);
-console.log(
-  `Semana ${semana.desde} → ${semana.hasta} (${id}): ${ediciones.length} ediciones, ${protagonistas.length} artículos, ` +
-    `${noticias.length} noticias distintas, ${elegidas.length} en el borrador ` +
-    `(${elegidas.filter((n) => !n.enEspanol).length} con el titular sin traducir).`,
-);
+console.log(`Semana ${semana.desde} → ${semana.hasta} (${id}).`);
 console.log(`Para usar: ${skill ?? "nada"} · De la bitácora: ${construido.length} ${construido.length === 1 ? "entrada" : "entradas"}`);
 console.log("Antes de enviarla: npm run build:content && npm run correo (las imágenes del correo).");

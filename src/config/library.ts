@@ -376,44 +376,6 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     seRompio: ["El correo de entrega abría con el cálculo de una visita de otro día; ahora manda el que acabas de hacer."],
   },
   {
-    id: "radar-automatico",
-    title: "Noticias en automático",
-    blurb:
-      "Lo importante del día en IA, filtrado y verificado contra su fuente, publicado cada día por un pipeline anti-alucinación sin intervención humana. Funciona en producción en este mismo blog.",
-    href: "/noticias",
-    tema: "contenido",
-    color: "navy",
-    glyph: "◉",
-    format: "Sistema en producción",
-    listedOn: "sistemas",
-    // The old proof line read "en producción · cada lunes". The cadence half was
-    // false for two weeks straight while the CI gate silently rejected editions,
-    // so the claim is now just the part that is verifiable on sight.
-    evidencia: {
-      tipo: "en-produccion",
-      url: "/noticias",
-      desde: "julio de 2026",
-    },
-    // config/radar-sources.json (curated sources), scripts/radar/collect.mjs (no
-    // model in the collector), scripts/radar/verify-edition.mjs (the gate).
-    queHace:
-      "Lee fuentes RSS de tecnología, negocio, economía y asuntos globales cada día sin modelo en el recolector, contrasta titulares y enlaces, y publica en automático tras sus comprobaciones.",
-    costeMensual: { medido: false, motivo: "sin factura separada todavía" },
-    // Each line has a source in the repo: docs/NOTAS.md §«Noticias» and
-    // scripts/radar/verify-edition.mjs (the apostrophe), the comment above `evidencia`
-    // and src/lib/radar.ts (the cadence), docs/NOTAS.md and commit d20e4a3
-    // (section and cover). The last one: the run history of noticias-diarias.yml
-    // between 2026-09-05 and 2026-10-13 (40 runs, cause of each failure read
-    // from its log), written down in docs/pitfalls.md.
-    seRompio: [
-      "El verificador comparaba el titular carácter a carácter: el modelo reescribía «’» como «'» y dos ediciones se perdieron por una comilla. Ahora normaliza la tipografía antes de comparar.",
-      "La home anunció «cada lunes» durante dos semanas mientras el verificador rechazaba ediciones en silencio. La cadencia ya no se escribe: se deriva de la fecha de la última edición.",
-      "Ediciones sin sección ni portada rompían el despliegue en Velite. Un paso de reparación determinista las completa antes del verificador.",
-      "Entre el 5 de septiembre y el 13 de octubre de 2026 fallaron 29 de 40 ejecuciones: 15 porque corrían en mi portátil y estaba dormido o sin red, 11 porque el modelo se paraba antes de empezar y el registro no guardaba el motivo, 2 porque otro commit había llegado antes y 1 porque un artículo rechazado se llevaba la edición entera. Ahora corre en un servidor de GitHub, lo intenta tres veces al día, publica la edición aunque el artículo no pase y abre una sola incidencia cuando un día no sale.",
-    ],
-    recurso: { label: "Cómo se verifica cada edición", href: "/noticias#como-se-hace" },
-  },
-  {
     id: "stack-geo",
     slug: "maitreai-geo",
     tema: "captacion",

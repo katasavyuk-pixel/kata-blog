@@ -24,7 +24,7 @@ export function Cover({
   eager?: boolean;
   className?: string;
 }) {
-  if (!post.cover || post.formato === "radar") return null;
+  if (!post.cover) return null;
   return (
     <div className={cn("relative aspect-video overflow-hidden bg-surface", className)}>
       <Image

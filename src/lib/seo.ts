@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { feedAlternates, siteConfig } from "@/config/site";
-import { esIndexable, type Post } from "@/lib/posts";
+import { type Post } from "@/lib/posts";
 
 /**
  * The metadata of an article page, as data.
@@ -32,9 +32,6 @@ export function metadataDePost(post: Post): Metadata {
     title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
     description: post.description,
     alternates: { ...feedAlternates, canonical: post.permalink },
-    // Metadata merges shallowly per segment: this replaces the layout's
-    // `robots` on the pages that need it and leaves it alone everywhere else.
-    ...(esIndexable(post) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       locale: "es_ES",

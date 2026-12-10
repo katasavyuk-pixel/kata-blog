@@ -9,7 +9,6 @@ import { Param } from "./param";
 import { PreciosModelos } from "./precios-modelos";
 import { PromptDiff } from "./prompt-diff";
 import { Quiz } from "./quiz";
-import { RadarItem } from "./radar-item";
 import { RagSandbox } from "./rag-sandbox";
 import { TemperatureSandbox } from "./temperature-sandbox";
 import { Term } from "./term";
@@ -54,7 +53,6 @@ export const widgets = {
   PreciosModelos,
   PromptDiff,
   Quiz,
-  RadarItem,
   RagSandbox,
   TemperatureSandbox,
   Term,

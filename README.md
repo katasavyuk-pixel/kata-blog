@@ -1,6 +1,8 @@
 # kata.ianexora.com
 
-Código del blog y la newsletter de Kata Savyuk: artículos, noticias diarias sobre IA, herramientas que funcionan en el navegador y un correo semanal con doble opt-in. En producción en [kata.ianexora.com](https://kata.ianexora.com).
+Código del blog de NBI (Nexora Business Intelligence) y su newsletter: artículos, guías y casos, herramientas que funcionan en el navegador y un correo semanal con doble opt-in. En producción en [ianexora.com/blog](https://ianexora.com/blog) (antes kata.ianexora.com, que redirige con 301).
+
+Las noticias diarias sobre IA salieron de este blog el 27-nov-2026: viven en [kataivanovych.com/noticias](https://kataivanovych.com/noticias), y sus URLs antiguas redirigen allí con 301 (`src/config/migracion.ts`).
 
 ## Arrancar
 
@@ -20,13 +22,12 @@ npm run build      # velite build --strict + next build
 
 ## Contenido
 
-- `content/posts/`: artículos y ediciones de noticias (MDX, validados por Velite).
+- `content/posts/`: artículos (MDX, validados por Velite).
 - `content/newsletters/`, `content/emails/`: newsletter y secuencia de bienvenida.
 - `content/bitacora/`: la bitácora pública del sitio.
 
 ## Automatizaciones (`.github/workflows/`)
 
-- **Noticias diarias**: recoge titulares de RSS, Claude redacta la edición, varios scripts comprueban que no se ha inventado nada y se publica en `main` (Vercel despliega).
 - **YouTube** y **Semanal**: abren un PR con el borrador; una persona lo revisa antes de publicar.
 - **CI** e **IndexNow**: verificación en cada cambio y aviso a buscadores.
 

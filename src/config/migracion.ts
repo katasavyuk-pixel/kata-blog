@@ -40,23 +40,56 @@ export const POSTS_RETIRADOS: readonly Regla[] = [
 ];
 
 /**
+ * The daily news left the NBI blog on 27-nov-2026 (Kata, 11:43): they live on
+ * kataivanovych.com/noticias now. Every news URL this blog ever served gets a
+ * 301 there, the topical equivalent, instead of to /blog: Google treats a
+ * redirect of many pages to an unrelated home as a soft 404 and drops the
+ * signal, while a redirect to the page that now carries the same content keeps
+ * it and sends the reader where the news actually is.
+ *
+ * Sources are relative to the zone (Next adds the base path): /blog/noticias,
+ * /blog/noticias/<mes>, /blog/noticias/feed.xml, the dated editions and lead
+ * articles (/blog/noticias-AAAA-MM-DD, /blog/noticia-AAAA-MM-DD), the old
+ * Radar series (/blog/radar, /blog/radar-AAAA-MM-DD, /blog/tag/radar) and the
+ * archive's old «Radar» filter (/blog/lecturas?seccion=radar).
+ */
+export const NOTICIAS_EXTERNAS = "https://kataivanovych.com/noticias";
+
+const FECHA = "\\d{4}-\\d{2}-\\d{2}";
+
+export const NOTICIAS_RETIRADAS: readonly Regla[] = [
+  { source: "/noticias", destination: NOTICIAS_EXTERNAS },
+  { source: "/noticias/:path+", destination: NOTICIAS_EXTERNAS },
+  { source: `/:slug(noticias-${FECHA})`, destination: NOTICIAS_EXTERNAS },
+  { source: `/:slug(noticia-${FECHA})`, destination: NOTICIAS_EXTERNAS },
+  { source: `/:slug(radar-${FECHA})`, destination: NOTICIAS_EXTERNAS },
+  { source: "/radar", destination: NOTICIAS_EXTERNAS },
+  { source: "/tag/radar", destination: NOTICIAS_EXTERNAS },
+  { source: "/lecturas", has: [{ type: "query", key: "seccion", value: "radar" }], destination: NOTICIAS_EXTERNAS },
+];
+
+/** The news rules that are paths (not the query filter), for prefixing. */
+const RUTAS_DE_NOTICIAS = NOTICIAS_RETIRADAS.filter((r) => !r.has);
+
+/**
  * Old path → new absolute URL, most specific first (Next takes the first
  * match). The legacy redirects of next.config.ts are resolved to their final
  * destination here so an old short link is still one hop.
  */
 export const REGLAS_HOST_ANTIGUO: readonly Regla[] = [
   { source: "/", destination: DESTINO },
-  // Old archive filter «Radar» and the old tag → the news.
-  { source: "/blog", has: [{ type: "query", key: "seccion", value: "radar" }], destination: `${DESTINO}/noticias` },
+  // Old archive filter «Radar», the old tag and every news URL → the news,
+  // which live on kataivanovych.com since 27-nov-2026.
+  { source: "/blog", has: [{ type: "query", key: "seccion", value: "radar" }], destination: NOTICIAS_EXTERNAS },
   { source: "/blog", destination: `${DESTINO}/lecturas` },
-  { source: "/blog/tag/radar", destination: `${DESTINO}/noticias` },
+  ...RUTAS_DE_NOTICIAS.map((r) => ({ source: `/blog${r.source}`, destination: r.destination })),
+  ...RUTAS_DE_NOTICIAS,
   ...POSTS_RETIRADOS.map((r) => ({ source: `/blog${r.source}`, destination: r.destination })),
   // The article permalink drops its /blog segment: /blog/<x> → /blog/<x>.
   { source: "/blog/:path+", destination: `${DESTINO}/:path+` },
   { source: "/sobre-mi", destination: `${NBI_ORIGIN}/sobre-katalin-savyuk` },
   { source: "/enlace", destination: `${DESTINO}/enlaces` },
   { source: "/biblioteca", destination: `${DESTINO}/sistemas` },
-  { source: "/radar", destination: `${DESTINO}/noticias` },
   { source: "/yt", destination: `${DESTINO}/herramientas?utm_source=youtube` },
   { source: "/recursos", destination: `${DESTINO}/herramientas` },
   { source: "/sistemas/:id", destination: `${DESTINO}/marketplace/:id` },

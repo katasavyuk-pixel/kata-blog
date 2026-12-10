@@ -1,7 +1,6 @@
 import { Feed } from "feed";
-import { esAutomatico, type Post } from "@/lib/posts";
+import { type Post } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
-import { FIRMA_AUTOMATICA } from "@/config/noticias";
 
 /**
  * Adds `<dc:creator>` to every item, in the order the items were added.
@@ -52,8 +51,7 @@ export function contenidoDelItem(
 }
 
 /**
- * One generator for both feeds (/feed.xml and /noticias/feed.xml), so they
- * cannot drift into two item shapes. The caller decides which posts go in;
+ * The generator of the posts feed (/feed.xml): one item shape. The caller decides which posts go in;
  * `allPosts` is already draft/premium-filtered, so nothing gated can leak.
  */
 export function rssResponse({
@@ -68,7 +66,7 @@ export function rssResponse({
   description: string;
   /** Where this feed is served, e.g. "/feed.xml". */
   feedPath: string;
-  /** The page the feed belongs to, e.g. "/noticias". Defaults to the home. */
+  /** The page the feed belongs to. Defaults to the home. */
   sitePath?: string;
 }): Response {
   const base = siteConfig.url;
@@ -88,7 +86,7 @@ export function rssResponse({
   const autores: string[] = [];
   for (const post of posts) {
     const url = `${base}${post.permalink}`;
-    autores.push(esAutomatico(post) ? FIRMA_AUTOMATICA : siteConfig.author.name);
+    autores.push(siteConfig.author.name);
     feed.addItem({
       title: post.title,
       id: url,
@@ -98,8 +96,7 @@ export function rssResponse({
       // The cover as the item's enclosure: what readers show as its picture.
       image: post.cover ? { url: absoluta(post.cover.src), type: `image/${post.cover.src.split(".").pop()}` } : undefined,
       date: new Date(post.date),
-      // An automated piece is signed by the system, here as on its page.
-      author: [{ name: esAutomatico(post) ? FIRMA_AUTOMATICA : siteConfig.author.name }],
+      author: [{ name: siteConfig.author.name }],
       category: post.tags.map((name) => ({ name })),
     });
   }

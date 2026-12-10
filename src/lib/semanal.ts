@@ -1,6 +1,5 @@
 import type { TipoEntrada, Proyecto } from "@/config/bitacora";
 import { conUtm } from "@/lib/correo";
-import type { Novedad } from "@/lib/novedades";
 
 /**
  * The weekly edition: what a person signs out of a week of automated news.
@@ -101,72 +100,9 @@ export type NoticiaSemanal = {
 
 export type Imagen = { src: string; alt: string };
 
-export type EdicionDeLaSemana = { date: string; novedades: Novedad[] };
-export type ProtagonistaDeLaSemana = {
-  date: string;
-  title: string;
-  description: string;
-  permalink: string;
-  medio: string;
-  fuenteUrl?: string;
-  imagen?: Imagen;
-};
-
-/**
- * Every item of the week, once. Lead articles first (newest first), then each
- * edition newest first, in the order the edition gave them. An item that
- * appears on two days, or that is also a lead article, counts the first time.
- *
- * `medioDe` turns a feed's label into the outlet's name ("TechCrunch AI" is the
- * feed; the outlet a person would name is "TechCrunch").
- */
-export function reunir(
-  semana: Semana,
-  ediciones: readonly EdicionDeLaSemana[],
-  protagonistas: readonly ProtagonistaDeLaSemana[],
-  medioDe: (fuente: string) => string = (fuente) => fuente,
-): NoticiaSemanal[] {
-  const porFecha = <T extends { date: string }>(lista: readonly T[]) =>
-    lista.filter((x) => enSemana(x.date, semana)).sort((a, b) => b.date.localeCompare(a.date));
-
-  const vistas = new Set<string>();
-  const noticias: NoticiaSemanal[] = [];
-
-  for (const articulo of porFecha(protagonistas)) {
-    if (articulo.fuenteUrl) vistas.add(articulo.fuenteUrl);
-    noticias.push({
-      fecha: articulo.date.slice(0, 10),
-      medio: medioDe(articulo.medio),
-      url: articulo.permalink,
-      titular: articulo.title,
-      enEspanol: true,
-      resumen: articulo.description,
-      protagonista: true,
-      ...(articulo.imagen ? { imagen: articulo.imagen } : {}),
-    });
-  }
-  for (const edicion of porFecha(ediciones)) {
-    for (const novedad of edicion.novedades) {
-      if (vistas.has(novedad.url)) continue;
-      vistas.add(novedad.url);
-      noticias.push({
-        fecha: edicion.date.slice(0, 10),
-        eje: novedad.axis,
-        medio: medioDe(novedad.source),
-        url: novedad.url,
-        titular: novedad.titular ?? novedad.title,
-        enEspanol: novedad.titular !== undefined,
-        resumen: novedad.resumen,
-        protagonista: false,
-      });
-    }
-  }
-  return noticias;
-}
-
 /**
  * The short list, by rules and not by taste: the newest lead articles, then the
- * rest in the order `reunir` gave them, never more than `MAX_POR_EJE` from one
+ * rest in the order given, never more than `MAX_POR_EJE` from one
  * axis. It is a proposal. Choosing is the editor's job, and the draft says how
  * many were left out.
  */
@@ -275,7 +211,9 @@ export function borradorSemanal({
 
   const cabecera = [
     `# BORRADOR de la edición semanal, escrito el ${generado} por scripts/radar/weekly-draft.ts.`,
-    `# Semana ${rango}: ${total} noticias distintas en las ediciones diarias; aquí van ${elegidas.length}.`,
+    total > 0
+      ? `# Semana ${rango}: ${total} noticias distintas en las ediciones diarias; aquí van ${elegidas.length}.`
+      : `# Semana ${rango}.`,
     ...(construido.length > obra.length
       ? [`# De la bitácora: ${construido.length} entradas esta semana; aquí van las ${obra.length} últimas.`]
       : []),
@@ -356,19 +294,11 @@ export function borradorSemanal({
     `### ${TITULO_IMPORTANTE}`,
     destacada
       ? "{{LO IMPORTANTE: qué ha pasado esta semana, a ti o en el mundo, y qué le cambia a quien te lee. Dos o tres párrafos tuyos. Arriba, en `importante`, te propongo la noticia más fuerte; si lo importante es otra cosa, cambia su título y su enlace o quítalo.}}"
-      : "{{LO IMPORTANTE: qué ha pasado esta semana, a ti o en el mundo, y qué le cambia a quien te lee. Dos o tres párrafos tuyos. No hubo ediciones diarias de las que partir: si es algo tuyo, añade arriba `importante` con su título, o envíala solo con el texto.}}",
+      : "{{LO IMPORTANTE: qué ha pasado esta semana, a ti o en el mundo, y qué le cambia a quien te lee. Dos o tres párrafos tuyos. Si quieres una tarjeta, añade arriba `importante` con su título y su enlace, o envíala solo con el texto.}}",
     ...(noticias.length > 0 ? [`### ${TITULO_NOTICIAS}`, ...noticias] : []),
   ];
 
   return `${frontmatter.join("\n")}\n\n${cuerpo.join("\n\n")}\n`;
-}
-
-/**
- * The news section of a weekly edition, as HTML: what sits between the heading
- * `TITULO_NOTICIAS` and the next heading. Null when the edition has none.
- */
-export function seccionDeNoticias(html: string): string | null {
-  return seccion(html, TITULO_NOTICIAS);
 }
 
 /** What sits between the `<h3>` titled `titulo` and the next heading. Null when absent or empty. */
