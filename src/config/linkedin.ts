@@ -6,7 +6,11 @@
  * 2026-11-26, also from Buffer's record of his profile. Extended again on
  * 2026-12-01 with posts from 2026-11-27 and 2026-11-30, also from Buffer's
  * record of his profile. Extended again on 2026-12-04 with posts from
- * 2026-12-01 to 2026-12-03, also from Buffer's record of his profile. Shown
+ * 2026-12-01 to 2026-12-03, also from Buffer's record of his profile.
+ * Extended again on 2026-12-08 with posts from 2026-12-04 and 2026-12-07,
+ * also from Buffer's record of his profile. Extended again on 2026-12-11 with
+ * posts from 2026-12-08 and 2026-12-09, also from Buffer's record of his
+ * profile. Shown
  * as cards in the site's own style, never the LinkedIn iframe:
  * the embed sets LinkedIn's cookies before anyone clicks, and it cannot take
  * the brand's type or colour.
@@ -34,6 +38,34 @@ export type PublicacionLinkedIn = {
 };
 
 export const PUBLICACIONES_LINKEDIN: readonly PublicacionLinkedIn[] = [
+  {
+    urn: "share",
+    id: "7536346577683140608",
+    fecha: "2026-12-09",
+    extracto:
+      "Si tienes un GPT personalizado en tu cuenta personal de ChatGPT, te quedan dos días con él. Según la ayuda de OpenAI, las cuentas personales ya no pueden crear GPT nuevos y la retirada estándar de los que existen es el 11 de diciembre. Mi opinión: esto es una buena noticia disfrazada de mala. Si tu asistente vivía atado a una herramienta, ahora tienes la excusa para escribirlo bien una vez y que no dependa de nadie.",
+  },
+  {
+    urn: "share",
+    id: "7535984150978134016",
+    fecha: "2026-12-08",
+    extracto:
+      "Le preguntas a la IA por tu catálogo o por tu forma de trabajar y te contesta con toda seguridad… algo que se ha inventado. No es mala fe. El modelo no conoce tus documentos internos ni lo que cambia cada día. Para eso existe RAG: antes de responder, se buscan en tus propios datos los fragmentos que contestan a la pregunta y se le pasan al modelo para que responda solo con ellos. Mi opinión: cuando alguien me dice «la IA se inventa cosas», casi siempre le ha preguntado por algo que la IA nunca ha visto. Antes de cambiar de herramienta, yo miraría qué información le estás dando.",
+  },
+  {
+    urn: "share",
+    id: "7535621826585001984",
+    fecha: "2026-12-07",
+    extracto:
+      "Le pides a la IA el total de una factura dos veces y te puede dar dos números distintos. No es que «piense» distinto cada vez. En cada paso elige la siguiente palabra tirando un dado, y la temperatura decide cómo de cargado está ese dado. Mi opinión: la mayoría de las quejas de «la IA no es fiable» que oigo no van del modelo, van de usar la misma configuración para todo. No le pides lo mismo a quien te hace las cuentas que a quien te escribe un anuncio.",
+  },
+  {
+    urn: "share",
+    id: "7534534669032161281",
+    fecha: "2026-12-04",
+    extracto:
+      "Cada vez que le pedía un presupuesto a Claude le repetía lo mismo: usa mi tarifa, no inventes precios, dime qué falta. Eso es justo lo que resuelve una skill: lo escribes una vez y Claude lo aplica solo cuando toca. La clave que más se pasa por alto: Claude no lee la skill entera al empezar. Solo ve el nombre y la descripción. Si la descripción es vaga, no se activa nunca, aunque las instrucciones sean buenas. Mi opinión: la tercera es la que más importa. Si algo sale hacia un cliente, lo lee una persona antes. Siempre.",
+  },
   {
     urn: "share",
     id: "7534172245733339136",
