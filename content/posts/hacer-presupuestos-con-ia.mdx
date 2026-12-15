@@ -1,0 +1,146 @@
+---
+title: "Hacer presupuestos con IA sin precios inventados: instrucciones, plantilla Excel que hace las cuentas y revisión"
+seoTitle: "Hacer presupuestos con IA: plantilla Excel"
+description: "Cómo hacer presupuestos con IA sin que invente precios: la IA pasa la petición a códigos de tu tarifa y una plantilla Excel calcula y avisa de errores."
+kicker: Presupuestos con IA
+dek: "Pedirle a ChatGPT «hazme un presupuesto» es la forma más rápida de mandar un precio que no es el tuyo. El reparto que funciona: la IA lee la petición y pregunta lo que falta, tu tarifa pone el precio y una hoja de cálculo hace las cuentas. Aquí va el sistema, con plantilla."
+respuesta: "Para hacer presupuestos con IA sin errores, no le pidas precios ni sumas. Dale tu tarifa con códigos y la petición del cliente, y que devuelva solo código, cantidad, la frase de la que sale cada línea y preguntas. Pega código y cantidad en una plantilla que busca el precio, calcula el IVA y avisa. Revisas y envías tú."
+te_llevas:
+  - "La IA no ve tus precios ni hace cuentas: traduce lo que pide el cliente a códigos y cantidades de tu tarifa."
+  - "Cada línea lleva la frase de la petición de la que sale, y lo que falta o no está en tarifa sale como pregunta."
+  - "La plantilla pone concepto y precio, calcula IVA y total, y dice «NO ENVIAR» mientras haya un error o una pregunta abierta."
+date: 2026-12-15
+tema: operaciones
+formato: herramienta
+seccion: practica
+tags:
+  - presupuestos
+  - excel
+  - plantillas
+  - chatgpt
+  - operaciones
+cta_inline:
+  gancho: "¿Quieres la plantilla de presupuesto en Excel y las instrucciones para la IA? Apúntate a la lista"
+  promesa: "Deja tu correo y te mando el kit: plantilla Excel con tarifa, cálculos y avisos, instrucciones para tu asistente y la revisión antes de enviar. Entras en la Newsletter de NBI: como mucho, un correo a la semana."
+faq:
+  - q: "¿Qué IA uso para hacer presupuestos?"
+    a: "Cualquier asistente que acepte texto sirve: ChatGPT, Gemini, Copilot o Claude. Lo que cambia el resultado son las instrucciones y lo que le das: tu tarifa con códigos y la petición del cliente. Si haces presupuestos a menudo, guarda las instrucciones y la tarifa en un proyecto, un GPT o una skill para no pegarlas cada vez."
+  - q: "¿Se pueden hacer presupuestos con IA gratis?"
+    a: "Sí. Las instrucciones funcionan en las versiones gratuitas de los asistentes y la plantilla abre en Excel y en Hojas de cálculo de Google. Revisa los límites de tu cuenta y, sobre todo, qué pegas: quita teléfonos, direcciones y otros datos del cliente que no hacen falta para el presupuesto."
+  - q: "¿Por qué no dejar que la IA ponga los precios?"
+    a: "Porque cuando no sabe un precio no se queda callada: escribe uno que suena razonable. Y también puede equivocarse al multiplicar o sumar. Si la IA solo devuelve códigos de tu tarifa, el precio sale de tu lista y las cuentas las hace una fórmula, que no se inventa nada."
+  - q: "¿Sirve para presupuestos de obra o reformas?"
+    a: "Sí, el ejemplo es de una pequeña empresa de reformas, pero vale para cualquier negocio que presupueste por conceptos: instalaciones, talleres, servicios o eventos. Lo que no hace es medir: si la cantidad depende de una visita o de unas medidas, la IA lo deja como pregunta."
+  - q: "¿Y el IVA de cada partida?"
+    a: "La plantilla lleva el tipo de IVA en cada concepto de la tarifa y suma por separado el 21 %, el 10 % y el 4 %. Qué tipo lleva cada trabajo lo decides tú con quien te lleva la fiscalidad; la IA no toca el IVA."
+cover: /covers/hacer-presupuestos-con-ia.webp
+coverAlt: "Portada: «Hacer presupuestos con IA sin precios inventados», con un mensaje de cliente que se convierte en líneas con código, cantidad y un aviso de que falta un dato."
+draft: false
+premium: false
+---
+
+Si buscas cómo hacer presupuestos con IA, lo primero que se prueba es pegar el mensaje del cliente en ChatGPT y escribir «hazme un presupuesto». Sale algo con buena pinta, con conceptos ordenados y un total. El problema es que los precios no son los tuyos, alguna línea no la ha pedido nadie y no sabes si la suma está bien.
+
+Lo que funciona es repartir el trabajo. La IA hace lo que hace bien: leer una petición escrita a su manera y ordenarla. Tu tarifa pone el precio. Una hoja de cálculo hace las cuentas. Y tú revisas y envías. Es un sistema de cinco pasos que puedes montar hoy con la plantilla del kit.
+
+<figure>
+  <img src="/blog/capturas/hacer-presupuestos-con-ia/flujo-presupuesto-con-ia.webp" width="1440" height="611" loading="lazy" alt="Cinco pasos en tarjetas: 1, tu tarifa con códigos; 2, pega la petición del cliente; 3, la IA la traduce a códigos, cantidades y preguntas, sin precios; 4, el Excel hace las cuentas; 5, revisas y envías tú. Debajo: la IA lee y pregunta, tu tarifa pone el precio, el Excel suma y tú decides." />
+  <figcaption>La IA solo hace el tercer paso. Y en ese paso no ve ni un precio.</figcaption>
+</figure>
+
+## ¿Por qué no basta con pedirle el presupuesto a ChatGPT?
+
+Por tres cosas que pasan casi siempre:
+
+- **Inventa precios.** Si no le das tu tarifa, la IA no se queda en blanco: escribe un precio que suena razonable. Si se la das, puede mezclarla con lo que «sabe» del sector. Es el mismo problema que conté en [cuando la IA alucina](/blog/cuando-la-ia-alucina).
+- **Añade trabajos.** Rellena lo que cree que falta. A veces acierta, pero un presupuesto con una partida que el cliente no ha pedido es un presupuesto más caro que el de tu competencia.
+- **Hace cuentas que no son fiables.** Un asistente de chat escribe texto. Un descuento mal aplicado o un IVA sumado dos veces pasa desapercibido en un total con decimales.
+
+La salida no es pedirle que tenga más cuidado. Es no darle el trabajo que no le toca.
+
+## Paso 1: tu tarifa, con un código por concepto
+
+Esto se hace una vez. En la pestaña Tarifa de la plantilla, cada concepto que presupuestas lleva un código corto, la descripción, la unidad (m², ud, hora), el precio sin IVA y el tipo de IVA. Los ejemplos que trae son inventados: bórralos y pon los tuyos.
+
+El código es la pieza clave. Es lo único que la IA te devolverá, y es lo que la plantilla usa para buscar el resto. Si un concepto no tiene código, no puede entrar en un presupuesto: eso evita las partidas improvisadas.
+
+Sobre el IVA, la plantilla suma por separado los tres tipos que recoge la [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html): el general del 21 % y los reducidos del 10 % y el 4 % (página consultada el 14 de diciembre de 2026). Qué tipo lleva cada trabajo lo decides con quien te lleva la fiscalidad.
+
+## Paso 2: pega la petición, sin datos que no hagan falta
+
+La petición puede ser un correo, un WhatsApp, tus notas de la visita o un audio pasado a texto. Antes de pegarla, quita lo que no necesita la IA para el presupuesto: teléfono, dirección, DNI, números de cuenta. Si tu empresa tiene reglas sobre qué datos van a qué herramienta, aplícalas; si no las tiene, en [política de uso de IA en la empresa](/blog/politica-de-uso-de-ia-en-la-empresa) tienes una plantilla.
+
+Junto a la petición, la IA recibe tu tarifa, pero solo tres columnas: código, concepto y unidad. Sin precios. Si no los ve, no los puede mezclar ni copiar mal.
+
+## Paso 3: la IA traduce la petición a códigos y pregunta lo que falta
+
+Este es el núcleo de las instrucciones del kit. Lo puedes copiar tal cual:
+
+```text
+Vas a preparar las LÍNEAS de un presupuesto para una pequeña empresa.
+No escribes el presupuesto final, no pones precios y no haces cuentas:
+de eso se encarga una hoja de cálculo. Una persona revisa todo.
+
+Reglas:
+1. Usa solo códigos que estén en la TARIFA. No inventes códigos.
+2. No escribas precios, importes, descuentos, IVA ni totales.
+3. La cantidad sale de la PETICIÓN. Si no está, déjala vacía y pregunta.
+4. Lo que no encaje con ningún concepto va en «Fuera de tarifa».
+5. Si algo es ambiguo, no elijas tú: pregunta.
+6. No añadas trabajos que el cliente no ha pedido.
+7. Cada línea lleva la frase de la PETICIÓN de la que sale.
+8. No copies datos personales del cliente en tu respuesta.
+
+Devuelve: LÍNEAS (Código | Cantidad | De dónde sale),
+PREGUNTAS (lista numerada) y FUERA DE TARIFA.
+
+TARIFA: [código, concepto y unidad, sin precios]
+PETICIÓN: [lo que ha pedido el cliente]
+```
+
+La regla 7 es la que más trabajo te ahorra al revisar. Cada línea trae la frase del cliente de la que sale, así que comprobar que nadie ha añadido nada es leer dos columnas, no releer el mensaje entero.
+
+Así queda con un ejemplo inventado, una pequeña empresa de reformas que recibe un WhatsApp:
+
+<figure>
+  <img src="/blog/capturas/hacer-presupuestos-con-ia/peticion-a-lineas.webp" width="1440" height="752" loading="lazy" alt="Ejemplo inventado en dos columnas. A la izquierda, un WhatsApp que pide cambiar la bañera por un plato de ducha, unos 8 metros de azulejo, cambiar el grifo, llevarse los escombros y pregunta por la mampara. A la derecha, la respuesta de la IA: cuatro líneas con código, cantidad y frase de origen, la de escombros sin cantidad; tres preguntas sobre quitar el azulejo actual, los sacos de escombro y la mampara; y el azulejo como material fuera de tarifa." />
+  <figcaption>No hay ni un precio. Lo que el mensaje no dice, la IA lo pregunta.</figcaption>
+</figure>
+
+Fíjate en lo que no ha hecho: no ha metido la retirada del azulejo viejo aunque probablemente haga falta, ni ha decidido cuántos sacos de escombro salen, ni ha añadido la mampara. Las tres cosas son preguntas. Las contestas tú o se las haces al cliente.
+
+Si haces presupuestos a menudo, no pegues las instrucciones cada vez. Guárdalas con la tarifa en un proyecto o un GPT, como cuento en [cómo crear un GPT personalizado](/blog/como-crear-un-gpt-personalizado), o en una skill, como en [cómo crear una skill en Claude](/blog/como-crear-una-skill-en-claude), que usa justo un presupuesto de ejemplo.
+
+## Paso 4: el Excel pone el precio, hace las cuentas y avisa
+
+Copias en la pestaña Presupuesto el código y la cantidad de cada línea. Nada más. La plantilla busca el concepto, la unidad, el precio y el tipo de IVA en tu tarifa con BUSCARV, la función de búsqueda que tienen tanto [Excel](https://support.microsoft.com/es-es/office/funci%C3%B3n-buscarv-0bbc8083-26fe-4963-8ab8-93a18ad188a1) como [Hojas de cálculo de Google](https://support.google.com/docs/answer/3093318?hl=es). Después calcula cada importe, aplica el descuento si lo pones tú, suma la base, el IVA por tipo y el total.
+
+<figure>
+  <img src="/blog/capturas/hacer-presupuestos-con-ia/plantilla-presupuesto-excel.webp" width="1440" height="679" loading="lazy" alt="La pestaña Presupuesto de la plantilla con precios inventados: cuatro líneas con código y cantidad en amarillo, concepto, precio, importe e IVA calculados; tres marcadas OK y la de retirada de escombros marcada en rojo con Falta la cantidad. Arriba, el estado dice NO ENVIAR: revisa la columna Comprobación. Abajo, base imponible, IVA del 21 % y total." />
+  <figcaption>Mientras haya algo en rojo o una pregunta sin resolver, el estado dice «NO ENVIAR».</figcaption>
+</figure>
+
+La columna Comprobación marca tres errores: un código que no está en tu tarifa, una línea sin cantidad y un descuento por encima del máximo que pones en la pestaña Ajustes. Debajo hay un hueco para copiar las preguntas y lo que quedó fuera de tarifa, con una casilla de «¿Resuelta?». La celda Estado no dice «Listo para tu revisión final» hasta que todo eso está limpio y el presupuesto tiene cliente.
+
+¿Y lo que está fuera de tarifa? No lo metas a mano en una línea suelta. O le pones precio y lo añades a la tarifa con su código, o lo dejas fuera y se lo dices al cliente.
+
+## Paso 5: revisas y envías tú
+
+Con el estado en verde, quedan las cosas que ninguna fórmula ve. En el kit van en una hoja de diez comprobaciones. Las más importantes:
+
+1. Cada línea tiene su frase de origen y esa frase está en la petición.
+2. Las cantidades salen de medidas reales, no de una suposición.
+3. Los descuentos y el tipo de IVA son los que tú has decidido.
+4. El texto que acompaña al presupuesto no promete plazos que no has decidido.
+
+Y lo envías tú. En este sistema la IA no manda nada a nadie.
+
+## ¿Qué no hace este sistema?
+
+- **No mide ni visita.** Si la cantidad depende de unas medidas, la IA lo pregunta. No las calcula a ojo.
+- **No decide precios ni márgenes.** Salen de tu tarifa. Si tu tarifa está mal, el presupuesto también.
+- **No es un programa de facturación.** Prepara el presupuesto. Si lo aceptan, la factura se hace donde la hagas hoy. Si lo que te pesa es lo contrario, pasar a Excel las facturas que recibes, está en [pasar facturas a Excel con IA](/blog/pasar-facturas-a-excel-con-ia).
+
+## El kit
+
+Si te quieres llevar el kit completo, apúntate a la lista de aquí abajo y te lo mando. Lleva la plantilla de presupuesto en Excel, con tarifa, ajustes, cálculos y avisos, las instrucciones completas para pegar en tu asistente de IA y la hoja de revisión antes de enviar. La tarifa de ejemplo es inventada: la cambias por la tuya y la usas el mismo día.
