@@ -1,0 +1,170 @@
+---
+title: "ChatGPT para Excel: pídele la fórmula, no el resultado (12 prompts en español y filas de control)"
+seoTitle: "ChatGPT para Excel: fórmulas y prompts · Blog de NBI"
+description: "Cómo usar ChatGPT para Excel sin fiarte a ciegas: ficha de tu hoja, fórmulas en español con punto y coma, filas de control y 12 prompts listos."
+kicker: ChatGPT para Excel
+dek: "ChatGPT escribe fórmulas de Excel muy bien y hace cuentas en el chat bastante peor. El reparto que funciona: la IA escribe la fórmula, Excel calcula y tú la compruebas en tres filas antes de copiarla a toda la columna. Aquí va el método, con doce prompts."
+respuesta: "Para usar ChatGPT con Excel, pídele fórmulas y no resultados. Dale una ficha de tu hoja (programa, idioma, separador, qué hay en cada columna y tres filas de ejemplo), pide la fórmula para una celda y qué debería salir en esas filas, y compárala con tu cuenta a mano antes de copiarla a toda la columna."
+te_llevas:
+  - "Una ficha de tu hoja que hace que la IA te dé fórmulas en español, con punto y coma y con tus columnas reales."
+  - "Tres filas de control y un caso raro: la forma de cazar una fórmula que no da error pero calcula mal."
+  - "Doce prompts para escribir, explicar, corregir y traducir fórmulas, limpiar datos y hacer tablas dinámicas."
+date: 2026-12-17
+tema: ia-aplicada
+formato: guia
+seccion: practica
+tags:
+  - excel
+  - chatgpt
+  - prompts
+  - formulas
+  - productividad
+cta_inline:
+  gancho: "¿Quieres los 12 prompts y el libro de práctica en Excel? Apúntate a la lista y te lo mando"
+  promesa: "Deja tu correo y te mando el kit: ficha de la hoja, 12 prompts, libro de práctica con hoja de control y revisión. Entras en la Newsletter de NBI: como mucho, un correo a la semana."
+faq:
+  - q: "¿Se puede usar ChatGPT para Excel gratis?"
+    a: "Sí. Para pedir fórmulas basta el chat gratuito: le pegas la ficha de tu hoja y te devuelve la fórmula. Además, OpenAI tiene un complemento de ChatGPT para Excel y Hojas de cálculo de Google que, según su ayuda, está disponible también en el plan gratuito, con uso limitado. Revisa los límites de tu cuenta antes de depender de él."
+  - q: "¿Por qué la fórmula que me da ChatGPT da error en mi Excel?"
+    a: "Casi siempre por el idioma o el separador. Si tu Excel está en español, las funciones se llaman SI, BUSCARV o SUMAR.SI.CONJUNTO, no IF, VLOOKUP o SUMIFS. Y en España Excel suele separar los argumentos con punto y coma, no con coma. Pon las dos cosas en la ficha de la hoja y pídele que las respete."
+  - q: "¿Puedo subir mi Excel a ChatGPT para que lo analice?"
+    a: "Sí, ChatGPT acepta archivos .xlsx, .xls y .csv. Antes, quita los datos personales que no hagan falta y comprueba qué dice tu empresa sobre qué datos pueden ir a cada herramienta. Pídele que diga cuántas filas ha leído y cómo ha calculado cada número, y repite el cálculo en tu Excel con una fórmula o una tabla dinámica."
+  - q: "¿Qué es mejor para Excel, ChatGPT o Copilot?"
+    a: "Depende de lo que ya pagas y de dónde trabajas. Copilot va dentro de Excel con las suscripciones de Microsoft 365 que lo incluyen; ChatGPT funciona en el chat o con su complemento. Para pedir fórmulas, el método de este artículo vale para los dos, y también para Gemini o Claude."
+  - q: "¿Cómo compruebo que una fórmula de la IA está bien?"
+    a: "Elige tres filas y haz la cuenta a mano o con la calculadora. Pega la fórmula, compara y prueba un caso raro, como una celda vacía. Si las tres coinciden, cópiala a toda la columna. El libro de práctica del kit trae una hoja Control que lo marca en verde o en rojo."
+cover: /covers/chatgpt-para-excel.webp
+coverAlt: "Portada: «ChatGPT para Excel: pídele la fórmula, no el resultado», con una fórmula en español que propone la IA y tres filas de control marcadas OK."
+draft: false
+premium: false
+---
+
+Si buscas cómo usar ChatGPT para Excel, lo primero que se prueba es pegar unas filas en el chat y preguntar «¿cuánto he vendido en el Norte?». Sale un número con buena pinta. El problema es que no sabes de dónde sale, y si lo repites mañana con más filas, tienes que volver a preguntar y volver a fiarte.
+
+Lo que funciona es repartir el trabajo. ChatGPT es muy bueno escribiendo y explicando fórmulas. Excel es muy bueno haciendo cuentas. Así que a la IA se le pide la fórmula, no el resultado, y antes de copiarla a toda la columna se comprueba en tres filas. Son cuatro pasos y los puedes usar hoy con el libro de práctica del kit.
+
+<figure>
+  <img src="/blog/capturas/chatgpt-para-excel/flujo-chatgpt-excel.webp" width="1440" height="670" loading="lazy" alt="Cuatro pasos en tarjetas: 1, la ficha de tu hoja con programa, idioma, separador y columnas; 2, pide la fórmula a la IA, por ejemplo =REDONDEAR(G2*1,21;2); 3, pruébala en filas de control comparando con tu cuenta a mano; 4, cópiala a toda la columna. Debajo: la IA escribe la fórmula, Excel hace las cuentas, tú compruebas." />
+  <figcaption>La IA solo hace el segundo paso. Las cuentas las hace tu Excel.</figcaption>
+</figure>
+
+## ¿Qué hace bien ChatGPT con Excel y qué no?
+
+Hace bien lo que es lenguaje:
+
+- **Escribir fórmulas** a partir de una descripción: «suma el importe del Norte en marzo».
+- **Explicar fórmulas** heredadas que nadie entiende ya.
+- **Corregir errores** como #N/D o #¿NOMBRE? si le das la fórmula y el mensaje.
+- **Darte los pasos** de una tabla dinámica, un formato condicional o una lista desplegable.
+
+Hace peor lo que es cálculo en el chat. Si le pegas cien filas y le pides el total, puede leer mal una fila, saltarse otra o redondear a su manera, y no te enseña dónde. Es el mismo problema que conté en [cuando la IA alucina](/blog/cuando-la-ia-alucina): no se queda en blanco, contesta algo que suena bien.
+
+Y falla en una cosa muy concreta de quien trabaja en español: te da la fórmula en inglés.
+
+## Paso 1: la ficha de tu hoja
+
+Esto se escribe una vez y se pega al principio de cada conversación. Le dice a la IA lo que no puede ver:
+
+```text
+Programa: Excel para Microsoft 365 en Windows
+Idioma de Excel: español. Escribe los nombres de las funciones en ese idioma.
+Separador de argumentos: punto y coma (;). Separador decimal: coma (,).
+Hoja: Ventas. Cabeceras en la fila 1. Datos de la fila 2 a la 31.
+Columnas: A Fecha · B Cliente · C Zona · D Producto · E Unidades · F Precio · G Importe
+Tres filas de ejemplo (inventadas o sin datos personales):
+02/03/2026 | Cliente 01 | Norte | Café molido 1 kg | 4 | 12,40 | 49,60
+```
+
+Las tres filas de ejemplo son importantes por dos razones. La IA entiende qué forma tienen tus datos sin ver la hoja entera. Y luego te sirven para comprobar la fórmula. Si tus datos tienen nombres, teléfonos o sueldos, inventa esas tres filas: para escribir una fórmula no hace falta ningún dato real.
+
+## Paso 2: pide la fórmula, en el idioma de tu Excel
+
+Si no le dices nada, lo normal es que te conteste como en la mayoría de los tutoriales: con nombres de funciones en inglés y comas entre argumentos. En un Excel en español eso no funciona.
+
+<figure>
+  <img src="/blog/capturas/chatgpt-para-excel/formula-ingles-vs-espanol.webp" width="1440" height="700" loading="lazy" alt="Comparación de la misma fórmula, que mira si las ventas del Norte pasan de 1000. Sin ficha: IF y SUMIFS en inglés con comas entre argumentos, y Excel responde «Encontramos un problema con esta fórmula». Con la ficha: SI y SUMAR.SI.CONJUNTO con punto y coma, que Excel acepta." />
+  <figcaption>Mismo cálculo, dos idiomas. Solo el de la derecha entra en un Excel en español.</figcaption>
+</figure>
+
+El separador no es un capricho: Excel usa el separador de lista de la configuración regional del equipo, y si escribes otro, muestra «Encontramos un problema con esta fórmula», según explica [Microsoft Learn](https://learn.microsoft.com/es-es/troubleshoot/microsoft-365-apps/excel/formula-errors) (consultado el 16 de diciembre de 2026). En España lo habitual es el punto y coma.
+
+Con la ficha delante, la petición es corta. Esta es la base de las doce del kit:
+
+```text
+Reglas:
+1. Devuelve fórmulas para MI Excel: funciones en el idioma y con el separador de la ficha.
+2. Usa solo las columnas de la ficha. Si te falta un dato, pregunta; no lo supongas.
+3. No calcules tú el resultado con los datos de toda la hoja: dame la fórmula.
+4. Para cada fórmula, dime en qué celda va, qué hace en una frase y qué debería salir
+   en las tres filas de ejemplo.
+
+Petición: quiero en la columna H el importe con IVA del 21 %, redondeado a dos
+decimales. Dame la fórmula para H2, que yo copiaré hacia abajo.
+```
+
+La regla 4 es la que más trabajo ahorra. Te obliga a tener, antes de pegar nada, lo que la IA cree que va a salir. Eso es lo que vas a comparar en el paso siguiente.
+
+## Paso 3: pruébala en tres filas de control
+
+Pegas la fórmula en H2, la copias a H3 y H4, y comparas tres cosas: lo que da Excel, lo que dijo la IA y tu cuenta a mano o con la calculadora. Si las tres coinciden, bien. Si no, algo está mal, y casi nunca es Excel.
+
+<figure>
+  <img src="/blog/capturas/chatgpt-para-excel/filas-de-control.webp" width="1440" height="737" loading="lazy" alt="Hoja Control del libro de práctica con datos inventados. Intento 1: =REDONDEAR(F2*1,21;2) en las filas 2, 3 y 4 da 15,00, 8,23 y 18,03 frente a 60,02, 82,28 y 36,06 a mano, marcado REVISAR. Intento 2: =REDONDEAR(G2*1,21;2) da 60,02, 82,28 y 36,06, igual que a mano, marcado OK." />
+  <figcaption>La primera fórmula no da error. Da un número que parece normal y está mal.</figcaption>
+</figure>
+
+Este es el fallo que más miedo da, porque no avisa: la fórmula usa la columna F (Precio) en vez de la G (Importe). Excel no protesta, el número tiene decimales y buena pinta. Solo la comparación con tu cuenta a mano lo caza. Por eso la ficha lleva la letra de cada columna, y por eso se prueba antes de copiar.
+
+Añade un caso raro: deja vacía una celda de Unidades, o escribe un texto donde va un número, y mira qué devuelve la fórmula. Si devuelve un cero que se va a sumar sin que nadie lo vea, pídele a la IA que marque ese caso.
+
+## Paso 4: cópiala a toda la columna
+
+Con las filas de control en verde, la copias hacia abajo. A partir de aquí la fórmula es tuya: está en tu Excel, la puede leer cualquiera y la puedes revisar dentro de un año. Si mañana añades cien filas, no hace falta volver a preguntar a nadie.
+
+Si es un cálculo que repites cada mes, guarda la ficha y las reglas en un proyecto o en un asistente propio, como cuento en [cómo crear un GPT personalizado](/blog/como-crear-un-gpt-personalizado), y no las pegues cada vez.
+
+## ¿Y si subo el archivo entero a ChatGPT?
+
+Se puede. Según la [ayuda de OpenAI sobre análisis de datos](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) (consultada el 16 de diciembre de 2026), ChatGPT acepta hojas .xls, .xlsx y .csv, y para algunos análisis escribe y ejecuta código en vez de calcular de cabeza. Recomienda cabeceras claras en la primera fila, un registro por fila y nada de filas vacías que partan los datos.
+
+Es útil para una pregunta puntual sobre un archivo que no conoces. Para que sea fiable, la petición 11 del kit le pide tres cosas antes de contestar: cuántas filas y columnas ha leído, qué tipo de dato hay en cada columna y, después, cómo ha calculado cada número y qué fórmula o tabla dinámica pondrías tú para llegar al mismo. Si en tu Excel no sale lo mismo, manda tu Excel.
+
+Antes de subir nada, quita lo que no haga falta: nombres de clientes, DNI, cuentas, sueldos. Si tu empresa no tiene reglas sobre qué datos van a qué herramienta, en [política de uso de IA en la empresa](/blog/politica-de-uso-de-ia-en-la-empresa) tienes una plantilla.
+
+## ¿ChatGPT dentro de Excel o Copilot?
+
+Las dos opciones existen ya dentro de la hoja:
+
+- **ChatGPT para Excel y Hojas de cálculo de Google.** Es un complemento de OpenAI que se abre en un panel lateral. Según su [página de ayuda](https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets) (consultada el 16 de diciembre de 2026), está disponible en todos los planes, también el gratuito, aunque Free y Go tienen un uso limitado.
+- **Copilot en Excel.** Es el asistente de Microsoft, con modos para editar el libro, planificar o solo chatear, según la [ayuda de Microsoft](https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel) (consultada el 16 de diciembre de 2026). Qué suscripciones de Microsoft 365 lo incluyen está en su página sobre [editar con Copilot en Excel](https://support.microsoft.com/es-es/office/editar-con-copilot-en-excel-a2fd6fe4-97ac-416b-b89a-22f4d1357c7a).
+
+Los dos pueden cambiar el libro directamente. Eso ahorra copiar y pegar, pero no cambia el método: pide fórmulas que se queden en la hoja, pruébalas en filas de control y guarda una copia antes de dejar que toque un archivo que importa. Microsoft lo dice en su propia [ayuda sobre Copilot y los datos](https://support.microsoft.com/es-es/excel/copilot/data-insights-with-copilot-in-excel): revisa, edita y comprueba lo que Copilot cree.
+
+## Los doce prompts del kit
+
+Todos empiezan con la ficha y las reglas del paso 2. Cambias lo que está entre corchetes y listo:
+
+1. Escribir una fórmula para una columna nueva.
+2. Explicar una fórmula que no entiendes, y qué pasa si una celda está vacía.
+3. Corregir una fórmula que da #N/D, #¡VALOR!, #¿NOMBRE? o el aviso de problema.
+4. Traducir una fórmula de un tutorial en inglés a tu Excel.
+5. Sumar o contar con condiciones (SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO).
+6. Buscar un dato en otra hoja con BUSCARX o BUSCARV, sin errores si no está.
+7. Limpiar texto: espacios de más y mayúsculas mezcladas.
+8. Arreglar fechas que llegan como texto.
+9. Encontrar filas repetidas sin borrar nada.
+10. Hacer una tabla dinámica: los pasos, no los números.
+11. Analizar un archivo que subes, diciendo cómo ha calculado cada cosa.
+12. Lista desplegable y avisos en rojo.
+
+Si tus datos llegan de facturas en PDF o en foto, el paso anterior es pasarlas a una hoja: lo cuento en [pasar facturas a Excel con IA](/blog/pasar-facturas-a-excel-con-ia).
+
+## ¿Qué no haría con ChatGPT en Excel?
+
+- **Fiarme de un total escrito en el chat.** Si el número importa, tiene que salir de una fórmula o de una tabla dinámica de tu hoja.
+- **Pegar datos personales para pedir una fórmula.** No hacen falta. Tres filas inventadas con la misma forma bastan.
+- **Copiar una fórmula a mil filas sin probarla en tres.** Lleva un minuto y caza justo los errores que no avisan.
+
+## El kit
+
+Si te quieres llevar el kit completo, apúntate a la lista de aquí abajo y te lo mando. Lleva la ficha de la hoja para rellenar, los doce prompts listos para copiar, un libro de práctica en Excel con datos inventados, una hoja Control que marca OK o REVISAR y una tabla con los nombres de las funciones más usadas en español y en inglés, y la revisión antes de fiarte de una fórmula. Lo abres, pruebas la primera petición con los datos de práctica y en un rato lo estás usando con tu hoja.
