@@ -89,7 +89,7 @@ describe('identidad del autor', () => {
       ['content/posts/antes-del-tms-tu-inbox.mdx', '/calculadora-coste-tareas-repetitivas', '2026-11-24'],
       ['content/posts/antes-del-tms-tu-inbox.mdx', '/servicios/diagnostico-de-procesos', '2026-11-24'],
       ['content/posts/antes-del-tms-tu-inbox.mdx', '/transporte', '2026-11-24'],
-      ['content/posts/que-es-un-agente.mdx', '/guias/que-es-un-agente-de-ia', '2026-11-24'],
+      ['content/posts/que-es-un-agente.mdx', '/guias/que-es-un-agente-de-ia', '2026-12-19'],
       // 9-nov-2026: revisión del glosario / RAG (fila 7).
       ['content/posts/que-es-rag.mdx', '/guias/que-es-un-agente-de-ia', '2026-11-24'],
       ['content/posts/medir-un-sistema.mdx', '/guias/como-medir-si-una-automatizacion-funciona', '2026-10-11'],
