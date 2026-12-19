@@ -25,6 +25,13 @@ cta_inline:
   promesa: "Te aviso cuando publique el siguiente sistema con su banco de pruebas, y te llegan los números de verdad."
 draft: false
 premium: false
+faq:
+  - q: "¿Qué es un eval en una automatización con IA?"
+    a: "Es una prueba repetible formada por una lista corta de casos reales de tu tarea, un criterio claro de qué está bien y un número que mide cuántos pasan. Sirve para saber con datos si el sistema funciona, en lugar de fiarte de sensaciones."
+  - q: "¿Cómo elegir el umbral de aprobado de un sistema con IA?"
+    a: "Según lo que cueste un error en esa tarea. Un umbral demasiado bajo deja pasar fallos y uno demasiado alto descarta respuestas válidas: para responder consultas generales puede bastar un 80 %, mientras que para revisar o firmar un documento hace falta un 95 % o revisión humana."
+  - q: "¿Por qué no basta con probar la IA con dos o tres ejemplos antes de lanzarla?"
+    a: "Porque un eval mide si el modelo cumple tu tarea concreta con tu criterio, no si la IA es «buena» en general. Si cambias el tipo de documento, el prompt o el criterio, un sistema que parecía fiable puede empezar a fallar sin que lo notes."
 ---
 
 Montar una automatización con <Term id="hallucination">IA</Term> es fácil. Lo difícil es responder con datos a una pregunta incómoda: **¿funciona de verdad?** La respuesta no es «me parece que sí»; es un *eval*.
