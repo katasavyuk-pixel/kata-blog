@@ -1,7 +1,7 @@
 ---
 title: "Cómo crear una skill en Claude: plantilla en español, ejemplo listo para subir y pruebas"
-seoTitle: "Cómo crear una skill en Claude, con plantilla"
-description: "Cómo crear una skill en Claude paso a paso: qué lleva el SKILL.md, cómo escribir la descripción para que se active, cómo empaquetarla y cómo probarla."
+seoTitle: "Cómo crear una skill en Claude: SKILL.md, archivos y ZIP"
+description: "Crea una skill en Claude paso a paso, también a partir de tus archivos: qué lleva el SKILL.md, cómo añadir referencias, empaquetar el ZIP y probarla."
 kicker: Crear skills
 dek: "Una skill es una carpeta con instrucciones que Claude carga cuando la tarea encaja. Escribirla es fácil. Que se active cuando toca, y no invente, es lo que falla. Aquí va el método, con una de ejemplo para pymes."
 respuesta: "Para crear una skill en Claude, haz una carpeta con un SKILL.md que empiece por name y description, escribe debajo los pasos, las reglas y un ejemplo, comprime la carpeta entera en un ZIP y súbela en Customize > Skills. Después prueba peticiones que deberían activarla y otras que no."
@@ -10,6 +10,7 @@ te_llevas:
   - "El ZIP lleva la carpeta dentro, y la carpeta se llama igual que el campo name. Si no, la skill no carga."
   - "Una skill de empresa no inventa: si falta un precio o un dato, lo marca para que una persona lo revise."
 date: 2026-12-03
+updated: 2026-12-19
 tema: ia-aplicada
 formato: guia
 seccion: practica
@@ -125,6 +126,15 @@ Fíjate en tres decisiones, porque son las que separan una skill de empresa de u
 1. **Solo usa tus datos.** Los precios salen de la tarifa, no de lo que el modelo crea que vale algo.
 2. **Marca lo que no sabe.** [FALTA PRECIO] y [PREGUNTAR] te dicen dónde mirar, en vez de esconder el hueco.
 3. **No envía.** Prepara un borrador y termina con la lista de lo que tiene que revisar una persona.
+
+## Cómo crear una skill a partir de un archivo
+
+Si ya tienes un archivo que usas todos los días —una tarifa, una lista de comprobación, una plantilla de presupuesto o un documento con las reglas de tu negocio—, no hace falta que lo copies entero dentro del `SKILL.md`. Es mejor separar las instrucciones del archivo de apoyo:
+
+1. **Guarda tu archivo dentro de la carpeta de la skill.** Si es un documento que Claude tiene que consultar (tarifa, catálogo, criterios), mételo en `references/`. Si es un modelo que Claude tiene que rellenar (plantilla de oferta o informe), mételo en `assets/`. Cuando puedas, pásalo a texto plano o Markdown: se lee más limpio y ocupa menos.
+2. **Dile en `SKILL.md` cuándo abrirlo y qué hacer si falta un dato.** Por ejemplo: «Abre `references/tarifa.md` y usa solo los precios que aparezcan ahí; si falta algo, escribe `[FALTA PRECIO]`». Así Claude no mezcla tus datos con suposiciones.
+3. **Deja `SKILL.md` corto y centrado en los pasos.** La ventaja de separar el archivo es doble: Claude solo carga esas referencias cuando la skill se activa y, cuando actualices tu tarifa o tu plantilla el mes que viene, cambias ese archivo sin tocar las instrucciones.
+4. **Revisa qué no debe entrar en ese archivo.** Nunca metas contraseñas, claves de API ni datos confidenciales de clientes: cualquiera con quien compartas el ZIP recibe todos los ficheros de la carpeta.
 
 ## Empaquetar y subir la skill
 
