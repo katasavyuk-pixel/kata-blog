@@ -1,0 +1,155 @@
+---
+title: "Hacer informes con IA sin inventar datos: hoja cerrada, notas de contexto, instrucciones fijas y revisión"
+seoTitle: "Hacer informes con IA sin inventar datos"
+description: "Cómo hacer informes con IA sin datos inventados: Excel calcula tus indicadores, tú anotas el contexto y la IA redacta un informe fijo listo para Word."
+kicker: Informes con IA
+dek: "Pegar datos sueltos en ChatGPT y pedir «hazme el informe del mes» suele acabar igual: porcentajes mal hechos, causas inventadas y un formato distinto cada vez. El sistema que funciona separa cálculo, contexto humano y redacción. Aquí lo tienes listo para usar."
+respuesta: "Para hacer informes con IA sin errores, separa el cálculo de la redacción. Calcula los indicadores, variaciones y alertas en Excel, escribe una línea con el motivo real de cada desvío y pásale esa tabla cerrada a la IA con una plantilla fija que marca [FALTA EXPLICACIÓN] si algo no está documentado."
+te_llevas:
+  - "Excel calcula todos los números, porcentajes y semáforos; la IA solo lee una tabla cerrada y nunca hace operaciones."
+  - "Cada desvío relevante lleva una línea escrita por ti con la causa real; si falta, la IA escribe [FALTA EXPLICACIÓN] en vez de inventarla."
+  - "La salida sigue siempre las mismas cinco partes (resumen, tabla, logros, decisiones y acciones), lista para pegar en Word y revisar en tres minutos."
+date: 2026-12-22
+tema: operaciones
+formato: sistema
+seccion: practica
+tags:
+  - informes
+  - excel
+  - word
+  - operaciones
+  - chatgpt
+  - claude
+cta_inline:
+  gancho: "¿Quieres el sistema completo de informes en Excel, Word y skill para Claude? Apúntate a la lista"
+  promesa: "Deja tu correo y te mando el kit: hoja Excel con alertas, plantilla Word, instrucciones para cualquier IA, skill para Claude y revisión final. Entras en la Newsletter de NBI: como mucho, un correo a la semana."
+faq:
+  - q: "¿Qué IA sirve mejor para hacer informes de empresa?"
+    a: "Cualquier asistente de texto actual funciona bien (ChatGPT, Claude, Gemini o Copilot) siempre que no le pidas calcular ni adivinar motivos. Lo que marca la diferencia no es el modelo, sino entregarle una tabla cerrada con los porcentajes ya calculados en Excel y unas instrucciones fijas que le prohíban rellenar huecos."
+  - q: "¿Se pueden hacer informes con IA gratis?"
+    a: "Sí. El libro de Excel funciona en Excel de escritorio, en Excel para la web y en Hojas de cálculo de Google, y las instrucciones sirven en las versiones gratuitas de ChatGPT, Claude o Gemini. Lo único que debes cuidar en cuentas gratuitas es no pegar nombres de clientes, NIF ni datos bancarios que no necesites para redactar el informe."
+  - q: "¿Por qué no subir el Excel entero a ChatGPT y que haga él el informe?"
+    a: "Puedes subir hojas a ChatGPT o usar Copilot en Excel, pero cuando mezclas limpieza de datos, cálculo y redacción en un solo paso, cualquier columna mal interpretada o cualquier desvío sin explicar acaba convertido en una frase que suena convincente y no es cierta. Separar la tabla cerrada de la redacción hace que revisar el borrador lleve tres minutos."
+  - q: "¿Cómo paso el informe de la IA a Word o PDF sin perder el formato?"
+    a: "Con una plantilla fija de cinco apartados en Word. Como las instrucciones obligan a la IA a devolver siempre los mismos cinco bloques en el mismo orden, solo copias cada bloque en su apartado de la plantilla Word del kit y exportas a PDF."
+  - q: "¿Sirve para informes que no sean mensuales, como informes técnicos o de proyecto?"
+    a: "Sí. El mecanismo es el mismo: una tabla con métricas o hitos ya cerrados, una columna con notas humanas verificables y una estructura de salida fija. Si es un informe técnico o de proyecto, cambias los indicadores por entregas, desviaciones de plazo o incidencias abiertas."
+cover: /covers/hacer-informes-con-ia.webp
+coverAlt: "Portada: Hacer informes con IA sin inventar datos, con una tabla de indicadores en Excel marcada con OK, ATENCIÓN y CRÍTICO y una nota que muestra [FALTA EXPLICACIÓN]."
+draft: false
+premium: false
+---
+
+Si buscas cómo hacer informes con IA para tu negocio, lo habitual es abrir ChatGPT, pegar una tabla de ventas o un listado de datos y pedir «hazme el informe mensual». En diez segundos sale un documento largo, bien escrito y con pinta de consultora. El problema aparece cuando lo lees con calma: algún porcentaje no cuadra, la IA explica una bajada de ventas por «la estacionalidad del sector» que nadie ha dicho y el mes siguiente te entrega una estructura completamente distinta.
+
+El sistema que funciona en una pyme o en un departamento reparte el trabajo en cuatro piezas. Excel hace todas las cuentas y enciende el semáforo de alertas. Tú escribes una o dos líneas con la causa real de lo que se ha movido. La IA redacta el borrador con una estructura fija de cinco partes y marca lo que falta en vez de adivinarlo. Y tú pasas cinco comprobaciones en tres minutos antes de enviarlo. Puedes montar hoy mismo el sistema completo con el kit descargable.
+
+<figure>
+  <img src="/blog/capturas/hacer-informes-con-ia/sistema-informes-con-ia.webp" width="1440" height="660" loading="lazy" alt="Cuatro pasos en tarjetas: 1, Excel cierra las cifras y calcula variaciones y semáforo; 2, tú anotas el porqué en una o dos líneas por desvío; 3, la IA redacta sin calcular en cinco bloques fijos y marca [FALTA EXPLICACIÓN] si falta una nota; 4, revisión en tres minutos sobre la plantilla Word. Debajo: Excel calcula, tú pones el contexto, la IA ordena y redacta, tú revisas y envías." />
+  <figcaption>La IA solo entra en el tercer paso, y entra con los números cerrados y las causas escritas por ti.</figcaption>
+</figure>
+
+## Por qué falla pedir «hazme el informe» a una IA
+
+Cuando le pasas datos sin cerrar y un encargo abierto, pasan tres fallos silenciosos que cuestan caros delante de un socio, un cliente o un banco:
+
+- **Calcula o redondea a su manera.** Aunque herramientas como el [análisis de datos de ChatGPT](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) (consultado el 21 dic 2026) pueden ejecutar código sobre un archivo, cuando pegas texto o tablas en un chat normal el modelo estima o mezcla columnas con facilidad. Si quieres que una hoja calcule bien con ayuda de la IA, el método es pedir la fórmula y comprobarla, como expliqué en [ChatGPT para Excel](/blog/chatgpt-para-excel).
+- **Inventa el porqué de los números.** Un modelo de lenguaje no sabe si se retrasó un proveedor, si un comercial estuvo de baja o si dos pedidos pasaron al mes siguiente. Si ve una caída del 20 %, completa el hueco con una frase plausible («presión de precios», «menor demanda estacional»). Es la misma mecánica de [cuando la IA alucina](/blog/cuando-la-ia-alucina).
+- **Cambia el formato y cierra con relleno.** Sin una plantilla fija, un mes te da tres párrafos, al siguiente diez viñetas y casi siempre cierra con consejos vacíos tipo «conviene reforzar el seguimiento comercial» sin responsable ni fecha.
+
+La propia [guía de Anthropic para reducir alucinaciones](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/reduce-hallucinations) (consultada el 21 dic 2026) recomienda dos medidas directas: dar permiso explícito al modelo para decir que no tiene el dato y obligarle a ceñirse solo al contexto entregado. Eso es exactamente lo que hace este sistema.
+
+## Paso 1: cierra los números y el semáforo en Excel
+
+El primer paso no toca ninguna IA. En el libro `datos-informe-mensual.xlsx` del kit tienes una pestaña llamada `Datos_Mes` donde solo rellenas tus indicadores (entre 5 y 10 suele bastar para una pyme) con tres cifras por fila: **Mes anterior**, **Este mes** y **Objetivo**, además de una columna **Dirección** (`Mayor es mejor` o `Menor es mejor`).
+
+Las tres columnas de cálculo salen solas por fórmula:
+
+1. **Variación frente al mes anterior**: compara este mes con el pasado.
+2. **Desvío frente al objetivo**: aplica el signo correcto según la dirección del indicador. Si el plazo medio de cobro sube de 35 días (objetivo) a 47 días, el desvío es negativo (`-34,3 %`), no positivo.
+3. **Estado automático**: `OK` si iguala o mejora el objetivo, `ATENCIÓN` si queda entre el 0 % y el -10 %, y `CRÍTICO` si queda por debajo del -10 %.
+
+### Ejemplo inventado: cierre de noviembre de Suministros Norte, S.L.
+
+Para que veas el sistema completo en marcha, el libro del kit trae un **ejemplo inventado** de una pequeña distribuidora (Suministros Norte, S.L.) con seis indicadores de noviembre, todos recalculados con las fórmulas reales de la hoja:
+
+- **Facturación mensual**: 42.500 € el mes anterior, 41.400 € este mes, objetivo 45.000 €. Desvío frente a objetivo: `-8,0 %` → **ATENCIÓN**.
+- **Margen bruto**: 34,0 % → 35,5 % frente a objetivo 34,0 %. Desvío: `+4,4 %` → **OK**.
+- **Presupuestos enviados**: 28 → 34 frente a objetivo 30. Desvío: `+13,3 %` → **OK**.
+- **Tasa de cierre**: 32,1 % → 23,5 % frente a objetivo 30,0 %. Desvío: `-21,7 %` → **CRÍTICO**.
+- **Plazo medio de cobro**: 38 → 47 días frente a objetivo 35 días (menor es mejor). Desvío: `-34,3 %` → **CRÍTICO**.
+- **Incidencias de entrega**: 6 → 3 frente a objetivo 5 (menor es mejor). Desvío: `+40,0 %` → **OK**.
+
+Resultado del cierre automático en la fila de control: **3 en OK, 1 en ATENCIÓN y 2 en CRÍTICO**. Ni una sola de esas cuentas la hará la IA.
+
+## Paso 2: escribe una línea de contexto real por cada desvío
+
+En la segunda pestaña (`Notas_Contexto`), Excel trae los mismos seis indicadores y su estado automático. Tú solo escribes dos columnas cortas: **qué pasó de verdad** (un hecho verificable, en una o dos líneas) y **qué acción toca hacer, quién la lleva y para cuándo**.
+
+En el ejemplo inventado de Suministros Norte, S.L., el responsable rellena cinco notas (por ejemplo, que dos pedidos de 4.600 € pasaron a diciembre por retraso del proveedor, o que tres facturas de octubre por 7.800 € llevan 18 días vencidas) y deja **vacía a propósito la nota de Tasa de cierre** porque todavía no ha hablado con el equipo comercial.
+
+La tercera pestaña (`Resumen_Para_IA`) junta automáticamente cifras, estado, notas y acciones en una única tabla limpia. Donde dejaste una celda vacía, Excel escribe `[SIN NOTA]` o `[SIN ACCIÓN]`.
+
+<figure>
+  <img src="/blog/capturas/hacer-informes-con-ia/tabla-cerrada-y-notas.webp" width="1440" height="751" loading="lazy" alt="Tabla de la pestaña Resumen_Para_IA con datos inventados de Suministros Norte, S.L.: seis indicadores (Facturación mensual ATENCIÓN, Margen bruto OK, Presupuestos enviados OK, Tasa de cierre CRÍTICO con [SIN NOTA], Plazo medio de cobro CRÍTICO e Incidencias de entrega OK), con cifras ya calculadas y notas de contexto humanas." />
+  <figcaption>Esta es la única tabla que pegas en la IA: números ya cerrados y hechos escritos por ti. Si falta una nota, aparece [SIN NOTA].</figcaption>
+</figure>
+
+## Paso 3: instrucciones fijas (o skill) para redactar sin inventar
+
+Ahora sí entra el asistente de IA. Puedes guardar las instrucciones una sola vez en un Proyecto de ChatGPT, en Gemini o como skill en Claude (si usas Claude, aquí tienes [cómo crear una skill en Claude](/blog/como-crear-una-skill-en-claude), y si prefieres montarlo en ChatGPT o Gemini, en [cómo crear un GPT personalizado](/blog/como-crear-un-gpt-personalizado) explico cómo hacerlo portable).
+
+Estas son las instrucciones exactas que van en el kit (puedes copiarlas y usarlas hoy):
+
+```text
+Eres un analista de gestión encargado de redactar el informe mensual de una empresa en español de España, con tono claro, sobrio y directo.
+
+REGLAS OBLIGATORIAS:
+1. No calcules ni recalcules ninguna cifra, suma, media, porcentaje ni variación. Copia los números y el estado (OK, ATENCIÓN o CRÍTICO) exactamente tal como aparecen en la tabla que te entrego.
+2. No inventes causas, explicaciones ni contexto de mercado. Usa únicamente la columna "Nota de contexto".
+3. Si un indicador está en ATENCIÓN o CRÍTICO y su nota está vacía o dice [SIN NOTA], escribe literalmente [FALTA EXPLICACIÓN] y no propongas ninguna hipótesis.
+4. Si falta un responsable o una fecha en "Acción prevista", escribe literalmente [ASIGNAR RESPONSABLE / FECHA].
+5. Sin relleno ni adjetivos grandilocuentes.
+
+ESTRUCTURA FIJA DE SALIDA (5 PARTES):
+1. Resumen ejecutivo (máximo 3 líneas en un párrafo).
+2. Tabla de indicadores (Indicador | Mes anterior | Este mes | Objetivo | Desvío vs objetivo | Estado).
+3. Qué ha ido bien y por qué (solo indicadores OK).
+4. Qué requiere decisión esta semana (solo indicadores ATENCIÓN o CRÍTICO).
+5. Plan de acciones (Acción | Responsable | Fecha límite).
+
+Cierra con "Puntos pendientes de revisión humana:" listando cada corchete abierto.
+```
+
+Mira la diferencia real sobre el mismo mes del ejemplo inventado entre pedir «hazme el informe» y aplicar estas reglas:
+
+<figure>
+  <img src="/blog/capturas/hacer-informes-con-ia/informe-antes-y-despues.webp" width="1440" height="723" loading="lazy" alt="Comparativa sobre el ejemplo inventado de noviembre: a la izquierda, sin sistema, la IA calcula mal un porcentaje (-12 % en vez de -8,0 %), inventa una causa sobre la competencia y cierra sin responsables; a la derecha, con el sistema de NBI, copia -8,0 % y la nota real de los pedidos retrasados, marca [FALTA EXPLICACIÓN] en la tasa de cierre y pone acción, responsable y fecha límite." />
+  <figcaption>El mismo mes y los mismos datos: el sistema impide que un dato mal calculado o una causa inventada se cuele en el informe final.</figcaption>
+</figure>
+
+Si trabajas ya dentro de Microsoft 365 o Google Workspace, puedes aplicar la misma lógica apoyándote en [Copilot en Excel](https://support.microsoft.com/es-es/office/introducci%C3%B3n-a-copilot-en-excel-d7110502-0334-4b4f-a175-a73abdfc118a) o en [Gemini en Documentos de Google](https://support.google.com/docs/answer/14206696?hl=es) (ambas guías oficiales consultadas el 21 dic 2026), pero manteniendo siempre la separación: primero tabla cerrada con fórmulas y notas humanas, después borrador de texto con las cinco partes fijas.
+
+<SuscripcionInline />
+
+## Paso 4: pega en Word y pasa las cinco comprobaciones (3 minutos)
+
+El borrador que devuelve la IA se pega directamente en los cinco apartados de `plantilla-informe-ejecutivo.docx` (incluida en el kit) y se exporta a PDF. Antes de enviarlo a socios, dirección o clientes, pasa esta revisión rápida:
+
+1. **Cifras intactas.** Comprueba de un vistazo que los números de la tabla coinciden con la pestaña `Resumen_Para_IA` (sin signos invertidos ni redondeos cambiados).
+2. **Cero corchetes abiertos.** Usa `Ctrl + B` (o `Cmd + F`) y busca `[`. Si queda un `[FALTA EXPLICACIÓN]` o un `[ASIGNAR RESPONSABLE / FECHA]`, complétalo antes de enviar. En nuestro ejemplo inventado, ese aviso te obliga a preguntar a comercial por qué bajó la tasa de cierre al 23,5 % antes de mandar el documento.
+3. **Causas verificadas.** Lee los apartados 3 y 4 y borra cualquier explicación que no estuviera en tus notas.
+4. **Datos sensibles fuera.** Si usas una IA externa, recuerda no pegar nombres de clientes, NIF, IBAN ni teléfonos innecesarios; si necesitas criterios claros para tu equipo, los tienes en [política de uso de IA en la empresa](/blog/politica-de-uso-de-ia-en-la-empresa).
+5. **Acciones con dueño y día.** Nada de «revisar cobros próximamente»: cada fila del apartado 5 lleva acción concreta, persona y fecha.
+
+## Qué trae el kit descargable y cómo estrenarlo hoy
+
+Si te apuntas a la Newsletter de NBI desde el formulario de arriba (como mucho, un correo a la semana), te mando el paquete `hacer-informes-con-ia-nbi.zip` con cinco archivos listos para usar:
+
+- `datos-informe-mensual.xlsx`: el libro con `Datos_Mes`, `Notas_Contexto` y `Resumen_Para_IA`, fórmulas en marcha y el ejemplo inventado cargado para probar.
+- `plantilla-informe-ejecutivo.docx`: plantilla de Word con las cinco partes fijas lista para pegar el borrador y sacar el PDF.
+- `instrucciones-informe-ia.txt`: el bloque completo de instrucciones para ChatGPT, Gemini o Claude.
+- `skill-hacer-informe-mensual.zip`: la misma lógica empaquetada como skill lista para subir directamente a Claude.
+- `revision-antes-de-enviar.txt`: la lista de las cinco comprobaciones en tres minutos.
+
+Empieza con un solo informe real este mes: cinco o seis indicadores que ya mides, dos minutos de notas de contexto y el borrador en cinco bloques. En cuanto compruebes que el primer mes no se cuela ni un número inventado, el sistema ya se queda montado para todos los meses siguientes.

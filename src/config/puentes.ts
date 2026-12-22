@@ -66,6 +66,7 @@ export const PUENTE_POR_POST: Record<string, GuiaNbi> = {
   "pasar-facturas-a-excel-con-ia": "rpa",
   "hacer-presupuestos-con-ia": "rpa",
   "chatgpt-para-excel": "rpa",
+  "hacer-informes-con-ia": "medir",
 };
 
 /** The guide's URL with the blog's UTM convention (`utm_medium=puente`). */
