@@ -69,6 +69,7 @@ export const PUENTE_POR_POST: Record<string, GuiaNbi> = {
   "hacer-informes-con-ia": "medir",
   "redactar-correos-con-ia": "mapa",
   "presentaciones-con-ia": "mapa",
+  "resumir-pdf-con-ia": "medir",
 };
 
 /** The guide's URL with the blog's UTM convention (`utm_medium=puente`). */
